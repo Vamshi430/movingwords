@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an idea, a caption style or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem or the moment in your editing where Wordroom gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: How you imagine it working. A sketch or a reference video is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Captions and transcription
+        - Caption styles and text
+        - Sound effects
+        - Timeline and cuts
+        - Framing and face tracking
+        - Export
+        - Website or docs
+        - Other

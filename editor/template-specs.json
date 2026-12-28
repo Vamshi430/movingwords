@@ -1,0 +1,4674 @@
+{
+  "source": {
+    "url": "https://fluxocut.com/_next/static/chunks/5376-fab7ad1b7b1ecaad.js",
+    "extractedAt": "2026-10-15T17:12:27.510Z",
+    "kind": "public declarative template specifications",
+    "notes": "Resolved declarative template definitions and animation variants. No third-party executable renderer included."
+  },
+  "templates": [
+    {
+      "id": "plain",
+      "name": "None",
+      "uppercase": false,
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1
+    },
+    {
+      "id": "viral_minimalist",
+      "name": "Plainspoken",
+      "variantName": "Basic",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#22C55E"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 14px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5)"
+      },
+      "active": {
+        "fontWeight": 900,
+        "textTransform": "uppercase",
+        "letterSpacing": "-0.02em"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "layout": "stack",
+      "defaultMaxWords": 6,
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 200,
+        "blur": false
+      }
+    },
+    {
+      "id": "viral_minimalist_left",
+      "name": "Plainspoken · Slide Left",
+      "variantOf": "viral_minimalist",
+      "variantName": "Slide Left",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#22C55E"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 14px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5)"
+      },
+      "active": {
+        "fontWeight": 900,
+        "textTransform": "uppercase",
+        "letterSpacing": "-0.02em"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "layout": "stack",
+      "defaultMaxWords": 6,
+      "entrance": {
+        "kind": "slide-left",
+        "durationMs": 240,
+        "distanceEm": 0.55,
+        "blur": false
+      }
+    },
+    {
+      "id": "viral_minimalist_up",
+      "name": "Plainspoken · Slide Up",
+      "variantOf": "viral_minimalist",
+      "variantName": "Slide Up",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#22C55E"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 14px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5)"
+      },
+      "active": {
+        "fontWeight": 900,
+        "textTransform": "uppercase",
+        "letterSpacing": "-0.02em"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "layout": "stack",
+      "defaultMaxWords": 6,
+      "entrance": {
+        "kind": "slide-up",
+        "durationMs": 240,
+        "distanceEm": 0.55,
+        "blur": false
+      }
+    },
+    {
+      "id": "viral_minimalist_down",
+      "name": "Plainspoken · Slide Down",
+      "variantOf": "viral_minimalist",
+      "variantName": "Slide Down",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#22C55E"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 14px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5)"
+      },
+      "active": {
+        "fontWeight": 900,
+        "textTransform": "uppercase",
+        "letterSpacing": "-0.02em"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "layout": "stack",
+      "defaultMaxWords": 6,
+      "entrance": {
+        "kind": "slide-down",
+        "durationMs": 240,
+        "distanceEm": 0.55,
+        "blur": false
+      }
+    },
+    {
+      "id": "editorial",
+      "name": "Broadsheet",
+      "variantName": "None",
+      "uppercase": false,
+      "fontFamily": "'Poppins', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "letterSpacing": "0.01em",
+        "textShadow": "0 1px 6px rgba(0,0,0,0.6)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut",
+        "blur": false
+      },
+      "splitTwoLines": true,
+      "wordAlign": "justify",
+      "splitRowCss": {
+        "top": {
+          "textTransform": "lowercase"
+        },
+        "topFirst": {
+          "textTransform": "capitalize"
+        },
+        "bottom": {
+          "textTransform": "uppercase"
+        }
+      },
+      "defaultMaxWords": 7,
+      "defaultBoxWidthPct": 78,
+      "defaultLineSpacing": 1.35,
+      "fontSizeMul": 1.15,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "previewWords": [
+        "all",
+        "the",
+        "content",
+        "creators",
+        "out",
+        "there."
+      ]
+    },
+    {
+      "id": "editorial_down",
+      "name": "Broadsheet · Slide Down",
+      "variantOf": "editorial",
+      "variantName": "Slide Down",
+      "uppercase": false,
+      "fontFamily": "'Poppins', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "letterSpacing": "0.01em",
+        "textShadow": "0 1px 6px rgba(0,0,0,0.6)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-down",
+        "distanceEm": 0.35,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 300
+      },
+      "splitTwoLines": true,
+      "wordAlign": "justify",
+      "splitRowCss": {
+        "top": {
+          "textTransform": "lowercase"
+        },
+        "topFirst": {
+          "textTransform": "capitalize"
+        },
+        "bottom": {
+          "textTransform": "uppercase"
+        }
+      },
+      "defaultMaxWords": 7,
+      "defaultBoxWidthPct": 78,
+      "defaultLineSpacing": 1.35,
+      "fontSizeMul": 1.15,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "previewWords": [
+        "all",
+        "the",
+        "content",
+        "creators",
+        "out",
+        "there."
+      ]
+    },
+    {
+      "id": "editorial_blur",
+      "name": "Broadsheet · Blur In",
+      "variantOf": "editorial",
+      "variantName": "Blur In",
+      "uppercase": false,
+      "fontFamily": "'Poppins', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "letterSpacing": "0.01em",
+        "textShadow": "0 1px 6px rgba(0,0,0,0.6)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "easing": "out",
+        "blur": true,
+        "durationMs": 400
+      },
+      "splitTwoLines": true,
+      "wordAlign": "justify",
+      "splitRowCss": {
+        "top": {
+          "textTransform": "lowercase"
+        },
+        "topFirst": {
+          "textTransform": "capitalize"
+        },
+        "bottom": {
+          "textTransform": "uppercase"
+        }
+      },
+      "defaultMaxWords": 7,
+      "defaultBoxWidthPct": 78,
+      "defaultLineSpacing": 1.35,
+      "fontSizeMul": 1.15,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "previewWords": [
+        "all",
+        "the",
+        "content",
+        "creators",
+        "out",
+        "there."
+      ]
+    },
+    {
+      "id": "editorial_left",
+      "name": "Broadsheet · Slide Left",
+      "variantOf": "editorial",
+      "variantName": "Slide Left",
+      "uppercase": false,
+      "fontFamily": "'Poppins', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "letterSpacing": "0.01em",
+        "textShadow": "0 1px 6px rgba(0,0,0,0.6)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-left",
+        "distanceEm": 0.4,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 300
+      },
+      "splitTwoLines": true,
+      "wordAlign": "justify",
+      "splitRowCss": {
+        "top": {
+          "textTransform": "lowercase"
+        },
+        "topFirst": {
+          "textTransform": "capitalize"
+        },
+        "bottom": {
+          "textTransform": "uppercase"
+        }
+      },
+      "defaultMaxWords": 7,
+      "defaultBoxWidthPct": 78,
+      "defaultLineSpacing": 1.35,
+      "fontSizeMul": 1.15,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "previewWords": [
+        "all",
+        "the",
+        "content",
+        "creators",
+        "out",
+        "there."
+      ]
+    },
+    {
+      "id": "editorial_letter",
+      "name": "Broadsheet · By Letter",
+      "variantOf": "editorial",
+      "variantName": "By Letter",
+      "uppercase": false,
+      "fontFamily": "'Poppins', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "letterSpacing": "0.01em",
+        "textShadow": "0 1px 6px rgba(0,0,0,0.6)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut",
+        "blur": false
+      },
+      "charReveal": "slide",
+      "splitTwoLines": true,
+      "wordAlign": "justify",
+      "splitRowCss": {
+        "top": {
+          "textTransform": "lowercase"
+        },
+        "topFirst": {
+          "textTransform": "capitalize"
+        },
+        "bottom": {
+          "textTransform": "uppercase"
+        }
+      },
+      "defaultMaxWords": 7,
+      "defaultBoxWidthPct": 78,
+      "defaultLineSpacing": 1.35,
+      "fontSizeMul": 1.15,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "previewWords": [
+        "all",
+        "the",
+        "content",
+        "creators",
+        "out",
+        "there."
+      ]
+    },
+    {
+      "id": "magazine",
+      "name": "Cover Line",
+      "variantName": "Pop",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 200,
+        "scaleFrom": 0.92,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupFourRows": true,
+      "lockupRowCss": {
+        "top": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 700,
+          "textTransform": "capitalize",
+          "letterSpacing": "0em"
+        },
+        "top2": {
+          "textTransform": "uppercase",
+          "fontWeight": 800,
+          "letterSpacing": "-0.055em"
+        },
+        "middle": {
+          "fontFamily": "'Montserrat', sans-serif",
+          "fontWeight": 700,
+          "fontStyle": "italic",
+          "textTransform": "uppercase",
+          "letterSpacing": "-0.045em"
+        },
+        "bottom": {
+          "fontFamily": "var(--font-instrument-serif), Georgia, serif",
+          "fontWeight": 400,
+          "fontStyle": "italic",
+          "letterSpacing": "0em"
+        }
+      },
+      "lockupRowSizeMul": [
+        1.25,
+        0.85,
+        2.1,
+        0.7
+      ],
+      "lockupRowAlign": {
+        "top": "right",
+        "top2": "right",
+        "mid": "center",
+        "bot": "right"
+      },
+      "lockupTopIndentPct": 22,
+      "lockupMetricPack": true,
+      "defaultMaxWords": 6,
+      "defaultLineSpacing": 0.45,
+      "fontSizeMul": 1.3,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultHighlightRule": "longest3",
+      "previewWords": [
+        "and",
+        "then",
+        "everything",
+        "just",
+        "made",
+        "sense"
+      ]
+    },
+    {
+      "id": "magazine_up",
+      "name": "Cover Line · Slide Up",
+      "variantOf": "magazine",
+      "variantName": "Slide Up",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-up",
+        "durationMs": 300,
+        "distanceEm": 0.28,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupFourRows": true,
+      "lockupRowCss": {
+        "top": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 700,
+          "textTransform": "capitalize",
+          "letterSpacing": "0em"
+        },
+        "top2": {
+          "textTransform": "uppercase",
+          "fontWeight": 800,
+          "letterSpacing": "-0.055em"
+        },
+        "middle": {
+          "fontFamily": "'Montserrat', sans-serif",
+          "fontWeight": 700,
+          "fontStyle": "italic",
+          "textTransform": "uppercase",
+          "letterSpacing": "-0.045em"
+        },
+        "bottom": {
+          "fontFamily": "var(--font-instrument-serif), Georgia, serif",
+          "fontWeight": 400,
+          "fontStyle": "italic",
+          "letterSpacing": "0em"
+        }
+      },
+      "lockupRowSizeMul": [
+        1.25,
+        0.85,
+        2.1,
+        0.7
+      ],
+      "lockupRowAlign": {
+        "top": "right",
+        "top2": "right",
+        "mid": "center",
+        "bot": "right"
+      },
+      "lockupTopIndentPct": 22,
+      "lockupMetricPack": true,
+      "defaultMaxWords": 6,
+      "defaultLineSpacing": 0.45,
+      "fontSizeMul": 1.3,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultHighlightRule": "longest3",
+      "previewWords": [
+        "and",
+        "then",
+        "everything",
+        "just",
+        "made",
+        "sense"
+      ]
+    },
+    {
+      "id": "magazine_right",
+      "name": "Cover Line · Slide Right",
+      "variantOf": "magazine",
+      "variantName": "Slide Right",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-right",
+        "durationMs": 300,
+        "distanceEm": 0.28,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupFourRows": true,
+      "lockupRowCss": {
+        "top": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 700,
+          "textTransform": "capitalize",
+          "letterSpacing": "0em"
+        },
+        "top2": {
+          "textTransform": "uppercase",
+          "fontWeight": 800,
+          "letterSpacing": "-0.055em"
+        },
+        "middle": {
+          "fontFamily": "'Montserrat', sans-serif",
+          "fontWeight": 700,
+          "fontStyle": "italic",
+          "textTransform": "uppercase",
+          "letterSpacing": "-0.045em"
+        },
+        "bottom": {
+          "fontFamily": "var(--font-instrument-serif), Georgia, serif",
+          "fontWeight": 400,
+          "fontStyle": "italic",
+          "letterSpacing": "0em"
+        }
+      },
+      "lockupRowSizeMul": [
+        1.25,
+        0.85,
+        2.1,
+        0.7
+      ],
+      "lockupRowAlign": {
+        "top": "right",
+        "top2": "right",
+        "mid": "center",
+        "bot": "right"
+      },
+      "lockupTopIndentPct": 22,
+      "lockupMetricPack": true,
+      "defaultMaxWords": 6,
+      "defaultLineSpacing": 0.45,
+      "fontSizeMul": 1.3,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultHighlightRule": "longest3",
+      "previewWords": [
+        "and",
+        "then",
+        "everything",
+        "just",
+        "made",
+        "sense"
+      ]
+    },
+    {
+      "id": "magazine_down",
+      "name": "Cover Line · Slide Down",
+      "variantOf": "magazine",
+      "variantName": "Slide Down",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-down",
+        "durationMs": 300,
+        "distanceEm": 0.28,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupFourRows": true,
+      "lockupRowCss": {
+        "top": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 700,
+          "textTransform": "capitalize",
+          "letterSpacing": "0em"
+        },
+        "top2": {
+          "textTransform": "uppercase",
+          "fontWeight": 800,
+          "letterSpacing": "-0.055em"
+        },
+        "middle": {
+          "fontFamily": "'Montserrat', sans-serif",
+          "fontWeight": 700,
+          "fontStyle": "italic",
+          "textTransform": "uppercase",
+          "letterSpacing": "-0.045em"
+        },
+        "bottom": {
+          "fontFamily": "var(--font-instrument-serif), Georgia, serif",
+          "fontWeight": 400,
+          "fontStyle": "italic",
+          "letterSpacing": "0em"
+        }
+      },
+      "lockupRowSizeMul": [
+        1.25,
+        0.85,
+        2.1,
+        0.7
+      ],
+      "lockupRowAlign": {
+        "top": "right",
+        "top2": "right",
+        "mid": "center",
+        "bot": "right"
+      },
+      "lockupTopIndentPct": 22,
+      "lockupMetricPack": true,
+      "defaultMaxWords": 6,
+      "defaultLineSpacing": 0.45,
+      "fontSizeMul": 1.3,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultHighlightRule": "longest3",
+      "previewWords": [
+        "and",
+        "then",
+        "everything",
+        "just",
+        "made",
+        "sense"
+      ]
+    },
+    {
+      "id": "magazine_none",
+      "name": "Cover Line · None",
+      "variantOf": "magazine",
+      "variantName": "None",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupFourRows": true,
+      "lockupRowCss": {
+        "top": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 700,
+          "textTransform": "capitalize",
+          "letterSpacing": "0em"
+        },
+        "top2": {
+          "textTransform": "uppercase",
+          "fontWeight": 800,
+          "letterSpacing": "-0.055em"
+        },
+        "middle": {
+          "fontFamily": "'Montserrat', sans-serif",
+          "fontWeight": 700,
+          "fontStyle": "italic",
+          "textTransform": "uppercase",
+          "letterSpacing": "-0.045em"
+        },
+        "bottom": {
+          "fontFamily": "var(--font-instrument-serif), Georgia, serif",
+          "fontWeight": 400,
+          "fontStyle": "italic",
+          "letterSpacing": "0em"
+        }
+      },
+      "lockupRowSizeMul": [
+        1.25,
+        0.85,
+        2.1,
+        0.7
+      ],
+      "lockupRowAlign": {
+        "top": "right",
+        "top2": "right",
+        "mid": "center",
+        "bot": "right"
+      },
+      "lockupTopIndentPct": 22,
+      "lockupMetricPack": true,
+      "defaultMaxWords": 6,
+      "defaultLineSpacing": 0.45,
+      "fontSizeMul": 1.3,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultHighlightRule": "longest3",
+      "previewWords": [
+        "and",
+        "then",
+        "everything",
+        "just",
+        "made",
+        "sense"
+      ]
+    },
+    {
+      "id": "ink_flow",
+      "name": "Inkwell",
+      "variantName": "Slide Right",
+      "uppercase": false,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#F4EFE6"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.03em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 12px rgba(0,0,0,0.45)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-right",
+        "durationMs": 340,
+        "distanceEm": 0.3,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "spoken",
+      "lockupRowCss": {
+        "top": {},
+        "middle": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 400,
+          "textTransform": "capitalize",
+          "letterSpacing": "0em",
+          "textShadow": "0 2px 14px rgba(0,0,0,0.4)"
+        },
+        "bottom": {}
+      },
+      "lockupRowSizeMul": [
+        0.62,
+        2.6,
+        0.62
+      ],
+      "lockupNestEm": 0.35,
+      "lockupBotNestEm": 0.5,
+      "lockupPocketShift": true,
+      "lockupPocketShiftBottom": true,
+      "defaultMaxWords": 5,
+      "defaultLineSpacing": 1,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.2,
+      "defaultHighlightRule": "middle",
+      "previewWords": [
+        "felt",
+        "forever",
+        "in",
+        "a",
+        "moment"
+      ]
+    },
+    {
+      "id": "ink_flow_down",
+      "name": "Inkwell · Slide Down",
+      "variantOf": "ink_flow",
+      "variantName": "Slide Down",
+      "uppercase": false,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#F4EFE6"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.03em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 12px rgba(0,0,0,0.45)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-down",
+        "durationMs": 340,
+        "distanceEm": 0.3,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "spoken",
+      "lockupRowCss": {
+        "top": {},
+        "middle": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 400,
+          "textTransform": "capitalize",
+          "letterSpacing": "0em",
+          "textShadow": "0 2px 14px rgba(0,0,0,0.4)"
+        },
+        "bottom": {}
+      },
+      "lockupRowSizeMul": [
+        0.62,
+        2.6,
+        0.62
+      ],
+      "lockupNestEm": 0.35,
+      "lockupBotNestEm": 0.5,
+      "lockupPocketShift": true,
+      "lockupPocketShiftBottom": true,
+      "defaultMaxWords": 5,
+      "defaultLineSpacing": 1,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.2,
+      "defaultHighlightRule": "middle",
+      "previewWords": [
+        "felt",
+        "forever",
+        "in",
+        "a",
+        "moment"
+      ]
+    },
+    {
+      "id": "ink_flow_blend",
+      "name": "Inkwell · Blended",
+      "variantOf": "ink_flow",
+      "variantName": "Blended",
+      "uppercase": false,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#F4EFE6"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.03em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 12px rgba(0,0,0,0.45)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 360,
+        "easing": "out",
+        "blur": false
+      },
+      "defaultHighlightBlend": true,
+      "lockupLongestMiddle": true,
+      "lockupOrder": "spoken",
+      "lockupRowCss": {
+        "top": {},
+        "middle": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 400,
+          "textTransform": "capitalize",
+          "letterSpacing": "0em",
+          "textShadow": "0 2px 14px rgba(0,0,0,0.4)"
+        },
+        "bottom": {}
+      },
+      "lockupRowSizeMul": [
+        0.62,
+        2.6,
+        0.62
+      ],
+      "lockupNestEm": 0.35,
+      "lockupBotNestEm": 0.5,
+      "lockupPocketShift": true,
+      "lockupPocketShiftBottom": true,
+      "defaultMaxWords": 5,
+      "defaultLineSpacing": 1,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.2,
+      "defaultHighlightRule": "middle",
+      "previewWords": [
+        "felt",
+        "forever",
+        "in",
+        "a",
+        "moment"
+      ]
+    },
+    {
+      "id": "zyada",
+      "name": "Overflow",
+      "uppercase": false,
+      "fontFamily": "'Goldman', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent",
+        "secondary"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#86FF9E",
+        "secondary": "#0BFE34"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "textTransform": "uppercase",
+        "letterSpacing": "0.01em",
+        "textShadow": "0 0 0.12em rgba(255,255,255,0.55), 0 0.05em 0.12em rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut",
+        "blur": false
+      },
+      "splitTwoLines": true,
+      "splitRowCss": {
+        "top": {},
+        "bottom": {
+          "backgroundImage": "linear-gradient(180deg, {accent} 0%, {secondary} 100%)",
+          "WebkitBackgroundClip": "text",
+          "backgroundClip": "text",
+          "color": "transparent",
+          "filter": "drop-shadow(0 0 0.14em {secondary})"
+        }
+      },
+      "splitRowSizeMul": [
+        0.78,
+        1
+      ],
+      "defaultMaxWords": 4,
+      "defaultLineSpacing": 0.75,
+      "defaultWordSpacing": 2,
+      "defaultLetterSpacing": -0.07,
+      "fontSizeMul": 1.5,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "previewWords": [
+        "keep",
+        "it",
+        "hyper",
+        "clean"
+      ]
+    },
+    {
+      "id": "neon_script",
+      "name": "Night Script",
+      "variantName": "Slide Up",
+      "uppercase": false,
+      "fontFamily": "'Alfa Slab One', serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#6DFE2F",
+        "accent": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "textTransform": "lowercase",
+        "textShadow": "0 0 0.07em {text}, 0 0.05em 0.12em rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-up",
+        "durationMs": 300,
+        "distanceEm": 0.16,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "overlay",
+      "lockupRowCss": {
+        "middle": {},
+        "bottom": {
+          "fontFamily": "'Mea Culpa', cursive",
+          "color": "{accent}",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em",
+          "textShadow": "0 0 0.1em {accent}, 0 0 0.28em {accent}, 0 0.04em 0.08em rgba(0,0,0,0.9)"
+        }
+      },
+      "lockupRowSizeMul": [
+        1,
+        1.55,
+        1.31
+      ],
+      "lockupBotNestEm": 0.42,
+      "defaultMaxWords": 2,
+      "defaultLineSpacing": 1.75,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.2,
+      "previewWords": [
+        "glowing",
+        "vibes"
+      ]
+    },
+    {
+      "id": "neon_script_blur",
+      "name": "Night Script · Blur In",
+      "variantOf": "neon_script",
+      "variantName": "Blur In",
+      "uppercase": false,
+      "fontFamily": "'Alfa Slab One', serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#6DFE2F",
+        "accent": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "textTransform": "lowercase",
+        "textShadow": "0 0 0.07em {text}, 0 0.05em 0.12em rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 380,
+        "easing": "out",
+        "blur": true
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "overlay",
+      "lockupRowCss": {
+        "middle": {},
+        "bottom": {
+          "fontFamily": "'Mea Culpa', cursive",
+          "color": "{accent}",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em",
+          "textShadow": "0 0 0.1em {accent}, 0 0 0.28em {accent}, 0 0.04em 0.08em rgba(0,0,0,0.9)"
+        }
+      },
+      "lockupRowSizeMul": [
+        1,
+        1.55,
+        1.31
+      ],
+      "lockupBotNestEm": 0.42,
+      "defaultMaxWords": 2,
+      "defaultLineSpacing": 1.75,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.2,
+      "previewWords": [
+        "glowing",
+        "vibes"
+      ]
+    },
+    {
+      "id": "neon_script_right",
+      "name": "Night Script · Slide Right",
+      "variantOf": "neon_script",
+      "variantName": "Slide Right",
+      "uppercase": false,
+      "fontFamily": "'Alfa Slab One', serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#6DFE2F",
+        "accent": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "textTransform": "lowercase",
+        "textShadow": "0 0 0.07em {text}, 0 0.05em 0.12em rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-right",
+        "durationMs": 300,
+        "distanceEm": 0.16,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "overlay",
+      "lockupRowCss": {
+        "middle": {},
+        "bottom": {
+          "fontFamily": "'Mea Culpa', cursive",
+          "color": "{accent}",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em",
+          "textShadow": "0 0 0.1em {accent}, 0 0 0.28em {accent}, 0 0.04em 0.08em rgba(0,0,0,0.9)"
+        }
+      },
+      "lockupRowSizeMul": [
+        1,
+        1.55,
+        1.31
+      ],
+      "lockupBotNestEm": 0.42,
+      "defaultMaxWords": 2,
+      "defaultLineSpacing": 1.75,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.2,
+      "previewWords": [
+        "glowing",
+        "vibes"
+      ]
+    },
+    {
+      "id": "neon_script_letter",
+      "name": "Night Script · By Letter",
+      "variantOf": "neon_script",
+      "variantName": "By Letter",
+      "uppercase": false,
+      "fontFamily": "'Alfa Slab One', serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#6DFE2F",
+        "accent": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "textTransform": "lowercase",
+        "textShadow": "0 0 0.07em {text}, 0 0.05em 0.12em rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut",
+        "blur": false
+      },
+      "charReveal": "slide",
+      "lockupLongestMiddle": true,
+      "lockupOrder": "overlay",
+      "lockupRowCss": {
+        "middle": {},
+        "bottom": {
+          "fontFamily": "'Mea Culpa', cursive",
+          "color": "{accent}",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em",
+          "textShadow": "0 0 0.1em {accent}, 0 0 0.28em {accent}, 0 0.04em 0.08em rgba(0,0,0,0.9)"
+        }
+      },
+      "lockupRowSizeMul": [
+        1,
+        1.55,
+        1.31
+      ],
+      "lockupBotNestEm": 0.42,
+      "defaultMaxWords": 2,
+      "defaultLineSpacing": 1.75,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.2,
+      "previewWords": [
+        "glowing",
+        "vibes"
+      ]
+    },
+    {
+      "id": "neon_script_none",
+      "name": "Night Script · None",
+      "variantOf": "neon_script",
+      "variantName": "None",
+      "uppercase": false,
+      "fontFamily": "'Alfa Slab One', serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#6DFE2F",
+        "accent": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "textTransform": "lowercase",
+        "textShadow": "0 0 0.07em {text}, 0 0.05em 0.12em rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "overlay",
+      "lockupRowCss": {
+        "middle": {},
+        "bottom": {
+          "fontFamily": "'Mea Culpa', cursive",
+          "color": "{accent}",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em",
+          "textShadow": "0 0 0.1em {accent}, 0 0 0.28em {accent}, 0 0.04em 0.08em rgba(0,0,0,0.9)"
+        }
+      },
+      "lockupRowSizeMul": [
+        1,
+        1.55,
+        1.31
+      ],
+      "lockupBotNestEm": 0.42,
+      "defaultMaxWords": 2,
+      "defaultLineSpacing": 1.75,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.2,
+      "previewWords": [
+        "glowing",
+        "vibes"
+      ]
+    },
+    {
+      "id": "kinetic_stack",
+      "name": "Stacked",
+      "uppercase": false,
+      "fontFamily": "'Anton', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#D6FF3F"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "letterSpacing": "0.01em",
+        "textTransform": "uppercase",
+        "textShadow": "0 3px 14px rgba(0,0,0,0.6)"
+      },
+      "active": {},
+      "highlight": {
+        "color": "{accent}",
+        "textShadow": "0 0 14px {accent}, 0 3px 14px rgba(0,0,0,0.6)"
+      },
+      "entrance": {
+        "kind": "slide-right",
+        "durationMs": 360,
+        "distanceEm": 0.9,
+        "easing": "spring",
+        "blur": false
+      },
+      "perWordEntranceKind": [
+        "slide-right",
+        "slide-left"
+      ],
+      "oneWordPerLine": true,
+      "perWordAlign": [
+        "left",
+        "right"
+      ],
+      "perWordSizeMul": [
+        1,
+        1.35,
+        0.85
+      ],
+      "autoHighlightLongest": true,
+      "lineZoom": {
+        "to": 1.05
+      },
+      "defaultMaxWords": 3,
+      "defaultLineSpacing": 0.85,
+      "fontSizeMul": 1.6,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultShadow": true,
+      "previewWords": [
+        "pure",
+        "kinetic",
+        "energy"
+      ]
+    },
+    {
+      "id": "ekdam",
+      "name": "All In",
+      "uppercase": false,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent",
+        "secondary"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#FFD84D",
+        "secondary": "#F25C05"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600,
+        "letterSpacing": "-0.01em",
+        "textTransform": "capitalize",
+        "filter": "drop-shadow(0 0.06em 0.12em rgba(0,0,0,0.45))"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-right",
+        "durationMs": 340,
+        "distanceEm": 0.5,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "spoken",
+      "lockupRowEntranceKind": {
+        "top": "slide-right",
+        "middle": "slide-left",
+        "bottom": "slide-right"
+      },
+      "lockupRowCss": {
+        "top": {},
+        "middle": {
+          "fontWeight": 800,
+          "letterSpacing": "-0.02em",
+          "backgroundImage": "linear-gradient(180deg, {accent} 0%, #FB8B24 55%, {secondary} 100%)",
+          "WebkitBackgroundClip": "text",
+          "backgroundClip": "text",
+          "color": "transparent",
+          "filter": "drop-shadow(0 0.05em 0.1em rgba(0,0,0,0.5))"
+        },
+        "bottom": {
+          "fontStyle": "italic",
+          "fontWeight": 600
+        }
+      },
+      "lockupNestEm": 0.82,
+      "lockupRowSizeMul": [
+        0.8,
+        2,
+        0.95
+      ],
+      "defaultMaxWords": 3,
+      "defaultLineSpacing": 0.45,
+      "lockupSpacingBase": 0.65,
+      "fontSizeMul": 1.4,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultHighlightRule": "middle",
+      "previewWords": [
+        "so",
+        "incredibly",
+        "good"
+      ]
+    },
+    {
+      "id": "trio_lockup",
+      "name": "Three Up",
+      "variantName": "None",
+      "uppercase": false,
+      "fontFamily": "'Fira Sans', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textShadow": "0 2px 10px rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupPocketShift": true,
+      "lockupRowCss": {
+        "top": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 700,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em"
+        },
+        "middle": {
+          "fontFamily": "'Roboto', sans-serif",
+          "fontWeight": 700,
+          "textTransform": "capitalize",
+          "letterSpacing": "-0.08em"
+        },
+        "bottom": {
+          "fontWeight": 400,
+          "fontStyle": "italic",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.4em"
+        }
+      },
+      "lockupRowSizeMul": [
+        1.05,
+        1.7,
+        0.5
+      ],
+      "defaultMaxWords": 3,
+      "defaultLineSpacing": 0.75,
+      "fontSizeMul": 1.5,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultHighlightRule": "longest",
+      "previewWords": [
+        "just",
+        "unbelievable",
+        "right"
+      ]
+    },
+    {
+      "id": "trio_lockup_flow",
+      "name": "Three Up · Mixed Flow",
+      "variantOf": "trio_lockup",
+      "variantName": "Mixed Flow",
+      "uppercase": false,
+      "fontFamily": "'Fira Sans', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textShadow": "0 2px 10px rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 380,
+        "distanceEm": 0.45,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupRowEntranceKind": {
+        "top": "slide-down",
+        "middle": "slide-right",
+        "bottom": "blur-in"
+      },
+      "lockupLongestMiddle": true,
+      "lockupPocketShift": true,
+      "lockupRowCss": {
+        "top": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 700,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em"
+        },
+        "middle": {
+          "fontFamily": "'Roboto', sans-serif",
+          "fontWeight": 700,
+          "textTransform": "capitalize",
+          "letterSpacing": "-0.08em"
+        },
+        "bottom": {
+          "fontWeight": 400,
+          "fontStyle": "italic",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.4em"
+        }
+      },
+      "lockupRowSizeMul": [
+        1.05,
+        1.7,
+        0.5
+      ],
+      "defaultMaxWords": 3,
+      "defaultLineSpacing": 0.75,
+      "fontSizeMul": 1.5,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultHighlightRule": "longest",
+      "previewWords": [
+        "just",
+        "unbelievable",
+        "right"
+      ]
+    },
+    {
+      "id": "trio_lockup_down",
+      "name": "Three Up · Slide Down",
+      "variantOf": "trio_lockup",
+      "variantName": "Slide Down",
+      "uppercase": false,
+      "fontFamily": "'Fira Sans', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textShadow": "0 2px 10px rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-down",
+        "durationMs": 320,
+        "distanceEm": 0.4,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupLongestMiddle": true,
+      "lockupPocketShift": true,
+      "lockupRowCss": {
+        "top": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 700,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em"
+        },
+        "middle": {
+          "fontFamily": "'Roboto', sans-serif",
+          "fontWeight": 700,
+          "textTransform": "capitalize",
+          "letterSpacing": "-0.08em"
+        },
+        "bottom": {
+          "fontWeight": 400,
+          "fontStyle": "italic",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.4em"
+        }
+      },
+      "lockupRowSizeMul": [
+        1.05,
+        1.7,
+        0.5
+      ],
+      "defaultMaxWords": 3,
+      "defaultLineSpacing": 0.75,
+      "fontSizeMul": 1.5,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultHighlightRule": "longest",
+      "previewWords": [
+        "just",
+        "unbelievable",
+        "right"
+      ]
+    },
+    {
+      "id": "trio_lockup_zoom",
+      "name": "Three Up · Zoom Flow",
+      "variantOf": "trio_lockup",
+      "variantName": "Zoom Flow",
+      "uppercase": false,
+      "fontFamily": "'Fira Sans', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textShadow": "0 2px 10px rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 400,
+        "distanceEm": 0.45,
+        "easing": "out",
+        "blur": false
+      },
+      "lockupRowEntranceKind": {
+        "top": "slide-right",
+        "middle": "slide-left",
+        "bottom": "fade"
+      },
+      "lineZoom": {
+        "to": 1.06
+      },
+      "lockupTrackBottomEm": 0.25,
+      "lockupLongestMiddle": true,
+      "lockupPocketShift": true,
+      "lockupRowCss": {
+        "top": {
+          "fontFamily": "'Imperial Script', cursive",
+          "fontWeight": 700,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em"
+        },
+        "middle": {
+          "fontFamily": "'Roboto', sans-serif",
+          "fontWeight": 700,
+          "textTransform": "capitalize",
+          "letterSpacing": "-0.08em"
+        },
+        "bottom": {
+          "fontWeight": 400,
+          "fontStyle": "italic",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.4em"
+        }
+      },
+      "lockupRowSizeMul": [
+        1.05,
+        1.7,
+        0.5
+      ],
+      "defaultMaxWords": 3,
+      "defaultLineSpacing": 0.75,
+      "fontSizeMul": 1.5,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "defaultHighlightRule": "longest",
+      "previewWords": [
+        "just",
+        "unbelievable",
+        "right"
+      ]
+    },
+    {
+      "id": "script_duo",
+      "name": "Pen Pair",
+      "variantName": "None",
+      "badge": "Popular",
+      "uppercase": false,
+      "fontFamily": "'Bebas Neue', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#effe81",
+        "accent": "#fe2a2a"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "0.02em"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut",
+        "blur": false
+      },
+      "splitTwoLines": true,
+      "splitRowCss": {
+        "top": {
+          "textTransform": "uppercase"
+        },
+        "bottom": {
+          "fontFamily": "'Alex Brush', cursive",
+          "color": "{accent}",
+          "fontWeight": 900,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em"
+        },
+        "bottomFirst": {
+          "textTransform": "capitalize"
+        }
+      },
+      "splitRowSizeMul": [
+        1,
+        1.1
+      ],
+      "defaultMaxWords": 4,
+      "defaultShadow": true,
+      "defaultLineSpacing": 0.45,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.4
+    },
+    {
+      "id": "script_duo_up",
+      "name": "Pen Pair · Slide Up",
+      "variantOf": "script_duo",
+      "variantName": "Slide Up",
+      "badge": "Popular",
+      "uppercase": false,
+      "fontFamily": "'Bebas Neue', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#effe81",
+        "accent": "#fe2a2a"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "0.02em"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.5,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 300
+      },
+      "splitTwoLines": true,
+      "splitRowCss": {
+        "top": {
+          "textTransform": "uppercase"
+        },
+        "bottom": {
+          "fontFamily": "'Alex Brush', cursive",
+          "color": "{accent}",
+          "fontWeight": 900,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em"
+        },
+        "bottomFirst": {
+          "textTransform": "capitalize"
+        }
+      },
+      "splitRowSizeMul": [
+        1,
+        1.1
+      ],
+      "defaultMaxWords": 4,
+      "defaultShadow": true,
+      "defaultLineSpacing": 0.45,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.4
+    },
+    {
+      "id": "script_duo_left",
+      "name": "Pen Pair · Slide Left",
+      "variantOf": "script_duo",
+      "variantName": "Slide Left",
+      "badge": "Popular",
+      "uppercase": false,
+      "fontFamily": "'Bebas Neue', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#effe81",
+        "accent": "#fe2a2a"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "0.02em"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-left",
+        "distanceEm": 0.5,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 300
+      },
+      "splitTwoLines": true,
+      "splitRowCss": {
+        "top": {
+          "textTransform": "uppercase"
+        },
+        "bottom": {
+          "fontFamily": "'Alex Brush', cursive",
+          "color": "{accent}",
+          "fontWeight": 900,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em"
+        },
+        "bottomFirst": {
+          "textTransform": "capitalize"
+        }
+      },
+      "splitRowSizeMul": [
+        1,
+        1.1
+      ],
+      "defaultMaxWords": 4,
+      "defaultShadow": true,
+      "defaultLineSpacing": 0.45,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.4
+    },
+    {
+      "id": "script_duo_right",
+      "name": "Pen Pair · Slide Right",
+      "variantOf": "script_duo",
+      "variantName": "Slide Right",
+      "badge": "Popular",
+      "uppercase": false,
+      "fontFamily": "'Bebas Neue', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#effe81",
+        "accent": "#fe2a2a"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "0.02em"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-right",
+        "distanceEm": 0.5,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 300
+      },
+      "splitTwoLines": true,
+      "splitRowCss": {
+        "top": {
+          "textTransform": "uppercase"
+        },
+        "bottom": {
+          "fontFamily": "'Alex Brush', cursive",
+          "color": "{accent}",
+          "fontWeight": 900,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em"
+        },
+        "bottomFirst": {
+          "textTransform": "capitalize"
+        }
+      },
+      "splitRowSizeMul": [
+        1,
+        1.1
+      ],
+      "defaultMaxWords": 4,
+      "defaultShadow": true,
+      "defaultLineSpacing": 0.45,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.4
+    },
+    {
+      "id": "script_duo_down",
+      "name": "Pen Pair · Slide Down",
+      "variantOf": "script_duo",
+      "variantName": "Slide Down",
+      "badge": "Popular",
+      "uppercase": false,
+      "fontFamily": "'Bebas Neue', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#effe81",
+        "accent": "#fe2a2a"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "0.02em"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-down",
+        "distanceEm": 0.5,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 300
+      },
+      "splitTwoLines": true,
+      "splitRowCss": {
+        "top": {
+          "textTransform": "uppercase"
+        },
+        "bottom": {
+          "fontFamily": "'Alex Brush', cursive",
+          "color": "{accent}",
+          "fontWeight": 900,
+          "textTransform": "lowercase",
+          "letterSpacing": "0em"
+        },
+        "bottomFirst": {
+          "textTransform": "capitalize"
+        }
+      },
+      "splitRowSizeMul": [
+        1,
+        1.1
+      ],
+      "defaultMaxWords": 4,
+      "defaultShadow": true,
+      "defaultLineSpacing": 0.45,
+      "defaultFontScale": 2.5,
+      "defaultXPct": 0,
+      "fontSizeMul": 1.4
+    },
+    {
+      "id": "pop_viral",
+      "name": "Fizz",
+      "uppercase": false,
+      "fontFamily": "'Anton', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#888888",
+        "accent": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "-0.05em",
+        "textTransform": "lowercase",
+        "textShadow": "2px 2px 4px rgba(0,0,0,0.8)"
+      },
+      "active": {
+        "color": "{accent}"
+      },
+      "highlight": {
+        "color": "#99FF00"
+      },
+      "entrance": {
+        "kind": "fade",
+        "scaleFrom": 0.8,
+        "easing": "bounce",
+        "blur": false,
+        "durationMs": 260,
+        "colorPop": true
+      },
+      "highlightSizeMul": 2,
+      "forceBreakOnHighlight": true,
+      "growFromCenter": true,
+      "autoHighlightLongest": true,
+      "defaultMaxWords": 4,
+      "defaultFontScale": 2.33,
+      "defaultFontWeight": 100,
+      "defaultYPct": 54,
+      "defaultLineSpacing": 1,
+      "defaultLetterSpacing": -0.03,
+      "defaultShadow": true
+    },
+    {
+      "id": "active_box",
+      "name": "Spoken Box",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#F59E0B"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.02em",
+        "textTransform": "lowercase",
+        "textShadow": "1px 1px 2px rgba(0,0,0,0.6)"
+      },
+      "active": {
+        "color": "#111111",
+        "background": "{accent}",
+        "borderRadius": "4px",
+        "padding": "0.1em 0.2em",
+        "textShadow": "0 0 0 rgba(0,0,0,0)"
+      },
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "scaleFrom": 0.9,
+        "easing": "spring",
+        "blur": false,
+        "durationMs": 180
+      },
+      "growFromCenter": true,
+      "defaultMaxWords": 4
+    },
+    {
+      "id": "italic_glow",
+      "name": "Lean Glow",
+      "badge": "New",
+      "uppercase": false,
+      "fontFamily": "'Playfair Display', Georgia, serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "fontStyle": "italic",
+        "letterSpacing": "0.01em",
+        "textShadow": "0 0 0.35em rgba(255,255,255,0.45), 0 0 0.1em rgba(255,255,255,0.5)"
+      },
+      "active": {},
+      "highlight": {
+        "color": "{accent}",
+        "fontStyle": "normal",
+        "fontWeight": 600,
+        "letterSpacing": "-0.01em"
+      },
+      "highlightFontFamily": "'Poppins', sans-serif",
+      "entrance": {
+        "kind": "cut"
+      },
+      "defaultHighlightRule": "longest",
+      "autoHighlightLongest": true,
+      "defaultMaxWords": 2,
+      "defaultWordSpacing": 4,
+      "fontSizeMul": 1.3,
+      "defaultXPct": 0,
+      "defaultYPct": 50,
+      "previewWords": [
+        "has",
+        "enough"
+      ]
+    },
+    {
+      "id": "center_script",
+      "name": "Midline Script",
+      "badge": "New",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#E8222C"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "letterSpacing": "-0.02em",
+        "textTransform": "lowercase",
+        "textShadow": "0 0.03em 0.12em rgba(0,0,0,0.5)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 220,
+        "blur": false,
+        "easing": "out"
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "around",
+      "lockupRowCss": {
+        "middle": {
+          "color": "{accent}",
+          "fontFamily": "'Satisfy', cursive",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
+          "letterSpacing": "0.01em",
+          "textShadow": "0 0 0.1em rgba(232,34,44,0.4), 0 0 0.32em rgba(232,34,44,0.22)"
+        }
+      },
+      "lockupRowAlign": {
+        "top": "left",
+        "mid": "center",
+        "bot": "right"
+      },
+      "lockupRowSizeMul": [
+        1,
+        2.6,
+        1
+      ],
+      "lockupRowOffsetEm": {
+        "top": -0.95,
+        "bot": 0.62
+      },
+      "lockupNestEm": 0.2,
+      "lockupBotNestEm": 0.5,
+      "defaultHighlightRule": "longest",
+      "defaultMaxWords": 5,
+      "defaultWordSpacing": 3,
+      "defaultLineSpacing": 1,
+      "lockupSpacingBase": 1,
+      "fontSizeMul": 1.2,
+      "defaultXPct": 0,
+      "defaultYPct": 62,
+      "previewWords": [
+        "tum",
+        "ek",
+        "video",
+        "banao"
+      ]
+    },
+    {
+      "id": "script_lessons",
+      "name": "Notebook",
+      "badge": "New",
+      "uppercase": false,
+      "fontFamily": "'Anton', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#E3141C"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "letterSpacing": "0em"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 220,
+        "blur": false,
+        "easing": "out"
+      },
+      "splitTwoLines": true,
+      "splitTopFixed": 1,
+      "splitRowAlign": [
+        "left",
+        "left"
+      ],
+      "splitBottomIndentEm": 1.2,
+      "splitBottomPullEm": 0.02,
+      "splitRowCss": {
+        "top": {
+          "color": "{text}",
+          "fontFamily": "'Great Vibes', cursive",
+          "fontWeight": 400,
+          "textTransform": "capitalize",
+          "letterSpacing": "0em",
+          "textShadow": "0 0.04em 0.12em rgba(0,0,0,0.75), 0 0 0.3em rgba(0,0,0,0.35)"
+        },
+        "bottom": {
+          "color": "{accent}",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.01em",
+          "textShadow": "0 0 0.08em rgba(227,20,28,0.55), 0 0.05em 0.14em rgba(0,0,0,0.85)"
+        }
+      },
+      "splitRowSizeMul": [
+        1.95,
+        1
+      ],
+      "defaultMaxWords": 4,
+      "defaultWordSpacing": 1,
+      "defaultLineSpacing": 1,
+      "fontSizeMul": 1.6,
+      "defaultXPct": 0,
+      "defaultYPct": 60,
+      "previewWords": [
+        "are",
+        "the",
+        "real",
+        "lessons"
+      ]
+    },
+    {
+      "id": "hand_wiggle",
+      "name": "Doodle",
+      "badge": "New",
+      "uppercase": false,
+      "fontFamily": "'Mansalva', cursive",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#E8392B"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "letterSpacing": "0.01em",
+        "textShadow": "0 0.04em 0.16em rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {
+        "WebkitTextStroke": "0.03em {text}"
+      },
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 160,
+        "blur": false,
+        "easing": "out"
+      },
+      "autoHighlightLongest": true,
+      "defaultHighlightRule": "longest",
+      "highlightSizeMul": 1.12,
+      "highlightFx": "wiggle",
+      "defaultMaxWords": 4,
+      "defaultWordSpacing": 4,
+      "fontSizeMul": 1.28,
+      "defaultXPct": 0,
+      "defaultYPct": 69,
+      "previewWords": [
+        "salpse",
+        "algorithm",
+        "views"
+      ]
+    },
+    {
+      "id": "hand_underline",
+      "name": "Marked Up",
+      "badge": "New",
+      "uppercase": false,
+      "fontFamily": "'Mansalva', cursive",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#E8392B"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "letterSpacing": "0.01em",
+        "textShadow": "0 0.04em 0.16em rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {
+        "WebkitTextStroke": "0.03em {text}"
+      },
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 160,
+        "blur": false,
+        "easing": "out"
+      },
+      "autoHighlightLongest": true,
+      "defaultHighlightRule": "longest",
+      "highlightSizeMul": 1.12,
+      "highlightFx": "underline",
+      "defaultMaxWords": 4,
+      "defaultWordSpacing": 4,
+      "fontSizeMul": 1.28,
+      "defaultXPct": 0,
+      "defaultYPct": 69,
+      "previewWords": [
+        "salpse",
+        "algorithm",
+        "views"
+      ]
+    },
+    {
+      "id": "red_signature",
+      "name": "Red Ink",
+      "variantName": "None",
+      "badge": "New",
+      "uppercase": false,
+      "fontFamily": "'Sofia Sans Extra Condensed', 'Anton', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#FF1414",
+        "accent": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "0em"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut"
+      },
+      "splitTwoLines": true,
+      "splitBottomCount": 2,
+      "splitBottomPullEm": 1.1,
+      "splitRowCss": {
+        "top": {
+          "textTransform": "uppercase",
+          "letterSpacing": "0em",
+          "--fx-scale-y": 1.55,
+          "textShadow": "0 0 0.06em rgba(255,20,20,0.95), 0 0 0.22em rgba(255,0,0,0.55), 0 0.03em 0.12em rgba(0,0,0,0.35)"
+        },
+        "bottom": {
+          "color": "{accent}",
+          "fontFamily": "'Allison', cursive",
+          "fontWeight": 400,
+          "textTransform": "capitalize",
+          "letterSpacing": "0.02em",
+          "WebkitTextStroke": "0.018em {accent}",
+          "textShadow": "0 0.02em 0.1em rgba(0,0,0,0.45)"
+        }
+      },
+      "splitRowSizeMul": [
+        1,
+        0.95
+      ],
+      "defaultMaxWords": 6,
+      "defaultBoxWidthPct": 96,
+      "defaultWordSpacing": 0,
+      "defaultLineSpacing": 1.25,
+      "fontSizeMul": 2.4,
+      "defaultXPct": 0,
+      "defaultYPct": 30,
+      "previewWords": [
+        "but",
+        "you",
+        "need",
+        "to",
+        "love",
+        "hard"
+      ]
+    },
+    {
+      "id": "red_signature_up",
+      "name": "Red Ink · Slide Up",
+      "variantOf": "red_signature",
+      "variantName": "Slide Up",
+      "uppercase": false,
+      "fontFamily": "'Sofia Sans Extra Condensed', 'Anton', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#FF1414",
+        "accent": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "0em"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.35,
+        "durationMs": 380,
+        "easing": "out",
+        "blur": false
+      },
+      "splitTwoLines": true,
+      "splitBottomCount": 2,
+      "splitBottomPullEm": 1.1,
+      "splitRowCss": {
+        "top": {
+          "textTransform": "uppercase",
+          "letterSpacing": "0em",
+          "--fx-scale-y": 1.55,
+          "textShadow": "0 0 0.06em rgba(255,20,20,0.95), 0 0 0.22em rgba(255,0,0,0.55), 0 0.03em 0.12em rgba(0,0,0,0.35)"
+        },
+        "bottom": {
+          "color": "{accent}",
+          "fontFamily": "'Allison', cursive",
+          "fontWeight": 400,
+          "textTransform": "capitalize",
+          "letterSpacing": "0.02em",
+          "WebkitTextStroke": "0.018em {accent}",
+          "textShadow": "0 0.02em 0.1em rgba(0,0,0,0.45)"
+        }
+      },
+      "splitRowSizeMul": [
+        1,
+        0.95
+      ],
+      "defaultMaxWords": 6,
+      "defaultBoxWidthPct": 96,
+      "defaultWordSpacing": 0,
+      "defaultLineSpacing": 1.25,
+      "fontSizeMul": 2.4,
+      "defaultXPct": 0,
+      "defaultYPct": 30,
+      "previewWords": [
+        "but",
+        "you",
+        "need",
+        "to",
+        "love",
+        "hard"
+      ]
+    },
+    {
+      "id": "red_signature_down",
+      "name": "Red Ink · Slide Down",
+      "variantOf": "red_signature",
+      "variantName": "Slide Down",
+      "uppercase": false,
+      "fontFamily": "'Sofia Sans Extra Condensed', 'Anton', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#FF1414",
+        "accent": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "0em"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-down",
+        "distanceEm": 0.35,
+        "durationMs": 380,
+        "easing": "out",
+        "blur": false
+      },
+      "splitTwoLines": true,
+      "splitBottomCount": 2,
+      "splitBottomPullEm": 1.1,
+      "splitRowCss": {
+        "top": {
+          "textTransform": "uppercase",
+          "letterSpacing": "0em",
+          "--fx-scale-y": 1.55,
+          "textShadow": "0 0 0.06em rgba(255,20,20,0.95), 0 0 0.22em rgba(255,0,0,0.55), 0 0.03em 0.12em rgba(0,0,0,0.35)"
+        },
+        "bottom": {
+          "color": "{accent}",
+          "fontFamily": "'Allison', cursive",
+          "fontWeight": 400,
+          "textTransform": "capitalize",
+          "letterSpacing": "0.02em",
+          "WebkitTextStroke": "0.018em {accent}",
+          "textShadow": "0 0.02em 0.1em rgba(0,0,0,0.45)"
+        }
+      },
+      "splitRowSizeMul": [
+        1,
+        0.95
+      ],
+      "defaultMaxWords": 6,
+      "defaultBoxWidthPct": 96,
+      "defaultWordSpacing": 0,
+      "defaultLineSpacing": 1.25,
+      "fontSizeMul": 2.4,
+      "defaultXPct": 0,
+      "defaultYPct": 30,
+      "previewWords": [
+        "but",
+        "you",
+        "need",
+        "to",
+        "love",
+        "hard"
+      ]
+    },
+    {
+      "id": "glow_caps",
+      "name": "Lit Caps",
+      "variantName": "Smooth Fade",
+      "badge": "New",
+      "uppercase": true,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "letterSpacing": "0.08em",
+        "textTransform": "uppercase",
+        "textShadow": "0 0 0.3em rgba(255,255,255,0.5), 0 0 0.08em rgba(255,255,255,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 320,
+        "blur": false,
+        "easing": "out"
+      },
+      "lineTrackEm": 0.3,
+      "lineTrackRate": 0.06,
+      "splitTwoLines": true,
+      "defaultMaxWords": 4,
+      "defaultBoxWidthPct": 90,
+      "defaultLineSpacing": 1.35,
+      "fontSizeMul": 1.3,
+      "defaultXPct": 0,
+      "defaultYPct": 50,
+      "previewWords": [
+        "what",
+        "do",
+        "you",
+        "all"
+      ]
+    },
+    {
+      "id": "glow_caps_blur",
+      "name": "Lit Caps · Blur In",
+      "variantOf": "glow_caps",
+      "variantName": "Blur In",
+      "uppercase": true,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "letterSpacing": "0.08em",
+        "textTransform": "uppercase",
+        "textShadow": "0 0 0.3em rgba(255,255,255,0.5), 0 0 0.08em rgba(255,255,255,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 420,
+        "blur": true,
+        "easing": "out"
+      },
+      "lineTrackEm": 0.3,
+      "lineTrackRate": 0.06,
+      "splitTwoLines": true,
+      "defaultMaxWords": 4,
+      "defaultBoxWidthPct": 90,
+      "defaultLineSpacing": 1.35,
+      "fontSizeMul": 1.3,
+      "defaultXPct": 0,
+      "defaultYPct": 50,
+      "previewWords": [
+        "what",
+        "do",
+        "you",
+        "all"
+      ]
+    },
+    {
+      "id": "glow_caps_red",
+      "name": "Lit Caps · Red Glow",
+      "variantOf": "glow_caps",
+      "variantName": "Red Glow",
+      "uppercase": true,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "letterSpacing": "0.08em",
+        "textTransform": "uppercase",
+        "textShadow": "0 0 0.3em rgba(255,255,255,0.5), 0 0 0.08em rgba(255,255,255,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 320,
+        "blur": false,
+        "easing": "out"
+      },
+      "lineTrackEm": 0.3,
+      "lineTrackRate": 0.06,
+      "autoHighlightLongest": true,
+      "defaultHighlightRule": "longest",
+      "randomGlowColors": [
+        "#FF3131"
+      ],
+      "splitTwoLines": true,
+      "defaultMaxWords": 4,
+      "defaultBoxWidthPct": 90,
+      "defaultLineSpacing": 1.35,
+      "fontSizeMul": 1.3,
+      "defaultXPct": 0,
+      "defaultYPct": 50,
+      "previewWords": [
+        "what",
+        "do",
+        "you",
+        "all"
+      ]
+    },
+    {
+      "id": "glow_caps_color",
+      "name": "Lit Caps · Color Pop",
+      "variantOf": "glow_caps",
+      "variantName": "Color Pop",
+      "uppercase": true,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "letterSpacing": "0.08em",
+        "textTransform": "uppercase",
+        "textShadow": "0 0 0.3em rgba(255,255,255,0.5), 0 0 0.08em rgba(255,255,255,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 320,
+        "blur": false,
+        "easing": "out"
+      },
+      "lineTrackEm": 0.3,
+      "lineTrackRate": 0.06,
+      "autoHighlightLongest": true,
+      "defaultHighlightRule": "longest",
+      "randomGlowColors": [
+        "#E8417F",
+        "#3D6BFF",
+        "#8B5CF6",
+        "#0EA5A0",
+        "#F2622E"
+      ],
+      "splitTwoLines": true,
+      "defaultMaxWords": 4,
+      "defaultBoxWidthPct": 90,
+      "defaultLineSpacing": 1.35,
+      "fontSizeMul": 1.3,
+      "defaultXPct": 0,
+      "defaultYPct": 50,
+      "previewWords": [
+        "what",
+        "do",
+        "you",
+        "all"
+      ]
+    },
+    {
+      "id": "mint_pop",
+      "name": "Mint",
+      "badge": "New",
+      "uppercase": false,
+      "fontFamily": "'Anton', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#67FFAF"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "letterSpacing": "0em",
+        "textShadow": "0 0 0.16em rgba(255,255,255,0.32), 0 0.05em 0.14em rgba(0,0,0,0.55)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut"
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "around",
+      "lockupRowCss": {
+        "middle": {
+          "color": "{accent}",
+          "textShadow": "0 0.03em 0.12em rgba(0,0,0,0.35)"
+        }
+      },
+      "lockupRowAlign": {
+        "top": "left",
+        "mid": "center",
+        "bot": "right"
+      },
+      "lockupRowSizeMul": [
+        0.9,
+        2.4,
+        0.9
+      ],
+      "lockupNestEm": 0.8,
+      "lockupBotNestEm": 0.55,
+      "lineVariants": [
+        {
+          "lockupRowAlign": {
+            "top": "left",
+            "mid": "center",
+            "bot": "right"
+          }
+        },
+        {
+          "lockupRowAlign": {
+            "top": "left",
+            "mid": "center",
+            "bot": "center"
+          }
+        },
+        {
+          "lockupRowAlign": {
+            "top": "left",
+            "mid": "center",
+            "bot": "center"
+          },
+          "lockupNestEm": 0.6,
+          "lockupBotNestEm": 0.5
+        },
+        {
+          "lockupRowAlign": {
+            "top": "left",
+            "mid": "center",
+            "bot": "right"
+          },
+          "lockupNestEm": 0.64,
+          "lockupBotNestEm": 0.44
+        },
+        {
+          "lockupRowAlign": {
+            "top": "center",
+            "mid": "center",
+            "bot": "left"
+          },
+          "lockupBotNestEm": 0.5
+        }
+      ],
+      "defaultHighlightRule": "longest",
+      "defaultMaxWords": 3,
+      "defaultWordSpacing": 3,
+      "defaultLineSpacing": 1,
+      "lockupSpacingBase": 1,
+      "fontSizeMul": 1.65,
+      "defaultXPct": 0,
+      "defaultYPct": 66,
+      "previewWords": [
+        "apne",
+        "school",
+        "me"
+      ]
+    },
+    {
+      "id": "paper_tags",
+      "name": "Torn Tags",
+      "badge": "New",
+      "uppercase": false,
+      "fontFamily": "'FX Paper Tag', 'Fraunces', Georgia, serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#F2E6D6",
+        "accent": "#D06A45"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "0.01em",
+        "background": "{accent}",
+        "padding": "0.26em 0.3em 0.22em",
+        "borderRadius": "0px"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut"
+      },
+      "paperTag": {
+        "tiltDeg": 1.8,
+        "nudgeEm": 0.07,
+        "boilDeg": 0.45,
+        "boilMs": 140,
+        "shadow": "2px 3px 5px rgba(40,15,5,0.38)"
+      },
+      "defaultMaxWords": 3,
+      "defaultWordSpacing": 0,
+      "defaultLineSpacing": 1.45,
+      "defaultYPct": 76,
+      "fontSizeMul": 1.15
+    },
+    {
+      "id": "typo_stairs",
+      "name": "Staircase",
+      "variantName": "Basic",
+      "uppercase": false,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.01em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 8px rgba(0,0,0,0.6)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "easing": "out",
+        "blur": false,
+        "durationMs": 380
+      },
+      "oneWordPerLine": true,
+      "staircaseIndentEm": 0.9,
+      "perWordCss": [
+        {
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        {},
+        {
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 800,
+          "letterSpacing": "0em"
+        }
+      ],
+      "perWordSizeMul": [
+        0.6,
+        0.9,
+        1.35
+      ],
+      "fontSizeMul": 2.2,
+      "defaultYPct": 50,
+      "defaultMaxWords": 3,
+      "defaultLineSpacing": 0.75
+    },
+    {
+      "id": "typo_stairs_blur",
+      "name": "Staircase · Blur Focus",
+      "variantOf": "typo_stairs",
+      "variantName": "Blur Focus",
+      "uppercase": false,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.01em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 8px rgba(0,0,0,0.6)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "easing": "out",
+        "blur": true,
+        "durationMs": 460
+      },
+      "oneWordPerLine": true,
+      "staircaseIndentEm": 0.9,
+      "perWordCss": [
+        {
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        {},
+        {
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 800,
+          "letterSpacing": "0em"
+        }
+      ],
+      "perWordSizeMul": [
+        0.6,
+        0.9,
+        1.35
+      ],
+      "fontSizeMul": 2.2,
+      "defaultYPct": 50,
+      "defaultMaxWords": 3,
+      "defaultLineSpacing": 0.75
+    },
+    {
+      "id": "typo_stairs_drift",
+      "name": "Staircase · Drift Up",
+      "variantOf": "typo_stairs",
+      "variantName": "Drift Up",
+      "uppercase": false,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.01em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 8px rgba(0,0,0,0.6)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.22,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 400
+      },
+      "oneWordPerLine": true,
+      "staircaseIndentEm": 0.9,
+      "perWordCss": [
+        {
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        {},
+        {
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 800,
+          "letterSpacing": "0em"
+        }
+      ],
+      "perWordSizeMul": [
+        0.6,
+        0.9,
+        1.35
+      ],
+      "fontSizeMul": 2.2,
+      "defaultYPct": 50,
+      "defaultMaxWords": 3,
+      "defaultLineSpacing": 0.75
+    },
+    {
+      "id": "typo_stairs_pop",
+      "name": "Staircase · Pop Bounce",
+      "variantOf": "typo_stairs",
+      "variantName": "Pop Bounce",
+      "uppercase": false,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.01em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 8px rgba(0,0,0,0.6)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "scaleFrom": 0.4,
+        "easing": "bounce",
+        "blur": false,
+        "durationMs": 420
+      },
+      "oneWordPerLine": true,
+      "staircaseIndentEm": 0.9,
+      "perWordCss": [
+        {
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
+          "letterSpacing": "0em"
+        },
+        {},
+        {
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 800,
+          "letterSpacing": "0em"
+        }
+      ],
+      "perWordSizeMul": [
+        0.6,
+        0.9,
+        1.35
+      ],
+      "fontSizeMul": 2.2,
+      "defaultYPct": 50,
+      "defaultMaxWords": 3,
+      "defaultLineSpacing": 0.75
+    },
+    {
+      "id": "word_stairs",
+      "name": "Landing",
+      "variantName": "Basic",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "-0.02em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 10px rgba(0,0,0,0.65)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "easing": "out",
+        "blur": false,
+        "durationMs": 380
+      },
+      "oneWordPerLine": true,
+      "perWordAlign": [
+        "left",
+        "right",
+        "left"
+      ],
+      "perWordSizeMul": [
+        0.85,
+        0.55,
+        1.5
+      ],
+      "defaultLineSpacing": 0.5,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 50,
+      "defaultMaxWords": 3
+    },
+    {
+      "id": "word_stairs_blur",
+      "name": "Landing · Blur Focus",
+      "variantOf": "word_stairs",
+      "variantName": "Blur Focus",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "-0.02em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 10px rgba(0,0,0,0.65)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "easing": "out",
+        "blur": true,
+        "durationMs": 460
+      },
+      "oneWordPerLine": true,
+      "perWordAlign": [
+        "left",
+        "right",
+        "left"
+      ],
+      "perWordSizeMul": [
+        0.85,
+        0.55,
+        1.5
+      ],
+      "defaultLineSpacing": 0.5,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 50,
+      "defaultMaxWords": 3
+    },
+    {
+      "id": "word_stairs_drift",
+      "name": "Landing · Drift Up",
+      "variantOf": "word_stairs",
+      "variantName": "Drift Up",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "-0.02em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 10px rgba(0,0,0,0.65)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.22,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 400
+      },
+      "oneWordPerLine": true,
+      "perWordAlign": [
+        "left",
+        "right",
+        "left"
+      ],
+      "perWordSizeMul": [
+        0.85,
+        0.55,
+        1.5
+      ],
+      "defaultLineSpacing": 0.5,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 50,
+      "defaultMaxWords": 3
+    },
+    {
+      "id": "word_stairs_pop",
+      "name": "Landing · Pop Bounce",
+      "variantOf": "word_stairs",
+      "variantName": "Pop Bounce",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "-0.02em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 10px rgba(0,0,0,0.65)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "fade",
+        "scaleFrom": 0.4,
+        "easing": "bounce",
+        "blur": false,
+        "durationMs": 420
+      },
+      "oneWordPerLine": true,
+      "perWordAlign": [
+        "left",
+        "right",
+        "left"
+      ],
+      "perWordSizeMul": [
+        0.85,
+        0.55,
+        1.5
+      ],
+      "defaultLineSpacing": 0.5,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 50,
+      "defaultMaxWords": 3
+    },
+    {
+      "id": "word_stairs_animated",
+      "name": "Landing · Animated",
+      "variantOf": "word_stairs",
+      "variantName": "Animated",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "-0.02em",
+        "textTransform": "lowercase",
+        "textShadow": "0 2px 10px rgba(0,0,0,0.65)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-down",
+        "distanceEm": 0.16,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 300
+      },
+      "perWordEntranceKind": [
+        "slide-down",
+        "slide-right",
+        "slide-up"
+      ],
+      "oneWordPerLine": true,
+      "perWordAlign": [
+        "left",
+        "right",
+        "left"
+      ],
+      "perWordSizeMul": [
+        0.85,
+        0.55,
+        1.5
+      ],
+      "defaultLineSpacing": 0.5,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 50,
+      "defaultMaxWords": 3
+    },
+    {
+      "id": "word_scatter",
+      "name": "Confetti",
+      "uppercase": false,
+      "fontFamily": "'Bangers', cursive",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textShadow": "0 2px 10px rgba(0,0,0,0.65)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.25,
+        "easing": "out",
+        "blur": true,
+        "durationMs": 380
+      },
+      "layout": "scatter",
+      "highlightSizeMul": 2.6,
+      "fontSizeMul": 1.4,
+      "defaultYPct": 50,
+      "defaultMaxWords": 4,
+      "defaultLineSpacing": 0.85,
+      "defaultLetterSpacing": 0.05,
+      "defaultWordSpacing": 4
+    },
+    {
+      "id": "slide_glow",
+      "name": "Glide Glow",
+      "variantName": "By Word",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 8px rgba(0,0,0,0.85)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-left",
+        "distanceEm": 0.5,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 480
+      },
+      "splitTwoLines": true,
+      "sizeByLineLength": true,
+      "autoHighlightLongest": true,
+      "randomGlowColors": [
+        "#FFD400",
+        "#22C55E",
+        "#3B82F6"
+      ],
+      "activeScale": 1,
+      "defaultMaxWords": 6,
+      "defaultFontScale": 2.82,
+      "defaultFontWeight": 400,
+      "defaultLineSpacing": 0.75,
+      "defaultLetterSpacing": -0.1,
+      "defaultBoxWidthPct": 98
+    },
+    {
+      "id": "slide_glow_letter",
+      "name": "Glide Glow · By Letter",
+      "variantOf": "slide_glow",
+      "variantName": "By Letter",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 8px rgba(0,0,0,0.85)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-left",
+        "distanceEm": 0.5,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 480
+      },
+      "charReveal": "slide",
+      "splitTwoLines": true,
+      "sizeByLineLength": true,
+      "autoHighlightLongest": true,
+      "randomGlowColors": [
+        "#FFD400",
+        "#22C55E",
+        "#3B82F6"
+      ],
+      "activeScale": 1,
+      "defaultMaxWords": 6,
+      "defaultFontScale": 2.82,
+      "defaultFontWeight": 400,
+      "defaultLineSpacing": 0.75,
+      "defaultLetterSpacing": -0.1,
+      "defaultBoxWidthPct": 98
+    },
+    {
+      "id": "slide_glow_together",
+      "name": "Glide Glow · Altogether",
+      "variantOf": "slide_glow",
+      "variantName": "Altogether",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 8px rgba(0,0,0,0.85)"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "slide-left",
+        "distanceEm": 0.5,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 480,
+        "staggerMs": 50
+      },
+      "splitTwoLines": true,
+      "sizeByLineLength": true,
+      "autoHighlightLongest": true,
+      "randomGlowColors": [
+        "#FFD400",
+        "#22C55E",
+        "#3B82F6"
+      ],
+      "activeScale": 1,
+      "defaultMaxWords": 6,
+      "defaultFontScale": 2.82,
+      "defaultFontWeight": 400,
+      "defaultLineSpacing": 0.75,
+      "defaultLetterSpacing": -0.1,
+      "defaultBoxWidthPct": 98
+    },
+    {
+      "id": "letter_slide",
+      "name": "Letterfall",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "textShadow": "0 2px 8px rgba(0,0,0,0.75)"
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "charReveal": "slide"
+    },
+    {
+      "id": "punch_line",
+      "name": "Knockout",
+      "uppercase": false,
+      "fontFamily": "'Chewy', cursive",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#FFD400"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 10px rgba(0,0,0,0.7)"
+      },
+      "active": {},
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 900,
+        "textTransform": "uppercase",
+        "textShadow": "0 0 18px {accent}, 0 2px 10px rgba(0,0,0,0.7)"
+      },
+      "entrance": {
+        "kind": "fade",
+        "scaleFrom": 0.85,
+        "easing": "spring",
+        "blur": false,
+        "durationMs": 220
+      },
+      "autoHighlightLast": true,
+      "forceBreakOnHighlight": true,
+      "highlightSizeMul": 1.9,
+      "fontSizeMul": 1.35,
+      "defaultYPct": 50,
+      "defaultMaxWords": 5,
+      "defaultLineSpacing": 0.9
+    },
+    {
+      "id": "bounce_up",
+      "name": "Hop Up",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.7,
+        "easing": "bounce",
+        "blur": false,
+        "durationMs": 480
+      }
+    },
+    {
+      "id": "fade_up",
+      "name": "Rise",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.32,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 300
+      }
+    },
+    {
+      "id": "fade_down",
+      "name": "Settle",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "entrance": {
+        "kind": "slide-down",
+        "distanceEm": 0.32,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 300
+      }
+    },
+    {
+      "id": "scale_fade",
+      "name": "Bloom",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "entrance": {
+        "kind": "fade",
+        "scaleFrom": 0.7,
+        "easing": "out",
+        "blur": false,
+        "durationMs": 300,
+        "unit": "line"
+      }
+    },
+    {
+      "id": "scale_rot_snap",
+      "name": "Twist Snap",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "entrance": {
+        "kind": "fade",
+        "scaleFrom": 1.5,
+        "rotateFrom": -10,
+        "easing": "spring",
+        "blur": false,
+        "durationMs": 400,
+        "unit": "line"
+      }
+    },
+    {
+      "id": "blur_in_up",
+      "name": "Focus Up",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.45,
+        "easing": "out",
+        "blur": true,
+        "durationMs": 350
+      }
+    },
+    {
+      "id": "blur_in_down",
+      "name": "Focus Down",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "entrance": {
+        "kind": "slide-down",
+        "distanceEm": 0.45,
+        "easing": "out",
+        "blur": true,
+        "durationMs": 350
+      }
+    },
+    {
+      "id": "color_slide_in",
+      "name": "Tint Slide",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "rgba(255,255,255,0.3)",
+        "fontWeight": 500
+      },
+      "active": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "highlight": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "wordFill": true,
+      "activeScale": 1
+    },
+    {
+      "id": "color_bounce_up",
+      "name": "Tint Hop Up",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#FFDE00"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.7,
+        "easing": "bounce",
+        "blur": false,
+        "durationMs": 480
+      }
+    },
+    {
+      "id": "color_bounce_down",
+      "name": "Tint Hop Down",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#FFDE00"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "entrance": {
+        "kind": "slide-down",
+        "distanceEm": 0.7,
+        "easing": "bounce",
+        "blur": false,
+        "durationMs": 480
+      }
+    },
+    {
+      "id": "characters",
+      "name": "Letter by Letter",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "charReveal": "fade"
+    },
+    {
+      "id": "characters_snap",
+      "name": "Letter Snap",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "charReveal": "snap"
+    },
+    {
+      "id": "characters_snap_color",
+      "name": "Letter Snap Tint",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "rgba(255,255,255,0.3)",
+        "fontWeight": 500
+      },
+      "active": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "highlight": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "charReveal": "color",
+      "activeScale": 1
+    },
+    {
+      "id": "type",
+      "name": "Typed Out",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500
+      },
+      "active": {},
+      "highlight": {},
+      "activeScale": 1,
+      "charReveal": "snap"
+    },
+    {
+      "id": "lyrical_pop",
+      "name": "Lyric",
+      "badge": "New",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text"
+      ],
+      "defaults": {
+        "text": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "letterSpacing": "-0.015em",
+        "textTransform": "lowercase",
+        "filter": "drop-shadow(0.012em 0.012em 0.02em rgba(0,0,0,0.5))"
+      },
+      "active": {},
+      "highlight": {},
+      "entrance": {
+        "kind": "cut",
+        "blur": false
+      },
+      "wordAlign": "justify",
+      "activeScale": 1,
+      "fontSizeMul": 4.5,
+      "defaultYPct": 50,
+      "defaultMaxWords": 4,
+      "previewWords": [
+        "zaroorat",
+        "hi",
+        "nahi",
+        "hai."
+      ],
+      "previewBoxWidthPct": 62
+    },
+    {
+      "id": "slide_up_words",
+      "name": "Word Lift",
+      "uppercase": false,
+      "fontFamily": "'Poppins', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#FFDE00"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "textShadow": "0 2px 8px rgba(0,0,0,0.85)"
+      },
+      "active": {
+        "color": "{accent}",
+        "fontWeight": 700
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 700
+      },
+      "entrance": {
+        "kind": "slide-up",
+        "durationMs": 300,
+        "distanceEm": 0.7,
+        "blur": false
+      },
+      "activeScale": 1,
+      "defaultMaxWords": 5
+    },
+    {
+      "id": "word_fill",
+      "name": "Fill",
+      "uppercase": false,
+      "fontFamily": "'Poppins', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#FFDE00"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "textShadow": "0 2px 8px rgba(0,0,0,0.85)"
+      },
+      "active": {
+        "color": "{accent}",
+        "fontWeight": 700
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 700
+      },
+      "wordFill": true,
+      "activeScale": 1,
+      "defaultMaxWords": 5
+    },
+    {
+      "id": "bold_pop",
+      "name": "Heavy Pop",
+      "uppercase": false,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#F8F8F8",
+        "accent": "#FFDE00"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "letterSpacing": "-0.02em",
+        "WebkitTextStroke": "3px #000",
+        "textShadow": "2px 4px 0 rgba(0,0,0,1)"
+      },
+      "active": {
+        "color": "{accent}"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "activeScale": 1.15,
+      "defaultMaxWords": 5
+    },
+    {
+      "id": "flux_glow",
+      "name": "Halo",
+      "badge": "Popular",
+      "uppercase": true,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textShadow": "0 2px 8px rgba(0,0,0,0.9)"
+      },
+      "active": {
+        "color": "{accent}",
+        "textShadow": "0 0 6px {accent}, 0 0 18px {accent}"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "textShadow": "0 0 14px {accent}"
+      },
+      "activeScale": 1.12
+    },
+    {
+      "id": "shadow_fade",
+      "name": "Soft Shadow",
+      "uppercase": true,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "accent",
+        "secondary"
+      ],
+      "base": {
+        "fontWeight": 800,
+        "backgroundImage": "linear-gradient(to bottom,#ffffff 0%,#ffffff 45%,{secondary} 100%)",
+        "WebkitBackgroundClip": "text",
+        "backgroundClip": "text",
+        "color": "transparent",
+        "filter": "drop-shadow(0 3px 6px rgba(0,0,0,0.8))"
+      },
+      "active": {
+        "backgroundImage": "linear-gradient(to bottom,{accent} 0%,{accent} 55%,#e8e8e8 100%)"
+      },
+      "highlight": {
+        "backgroundImage": "linear-gradient(to bottom,{accent},{accent})"
+      },
+      "activeScale": 1.08
+    },
+    {
+      "id": "pill_pop",
+      "name": "Capsule",
+      "uppercase": false,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "opacity": 0.75,
+        "fontWeight": 600
+      },
+      "active": {
+        "color": "#0a0a0a",
+        "background": "#ffffff",
+        "borderRadius": "6px",
+        "padding": "0 6px",
+        "opacity": 1
+      },
+      "highlight": {
+        "color": "#052e16",
+        "background": "{accent}",
+        "borderRadius": "6px",
+        "padding": "0 6px",
+        "opacity": 1
+      },
+      "line": {
+        "background": "rgba(0,0,0,0.45)",
+        "borderRadius": "12px",
+        "padding": "6px 14px",
+        "backdropFilter": "blur(6px)"
+      },
+      "activeScale": 1.04
+    },
+    {
+      "id": "bold_punch",
+      "name": "Hammer",
+      "uppercase": true,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "WebkitTextStroke": "1.5px rgba(0,0,0,0.85)",
+        "letterSpacing": "0.01em"
+      },
+      "active": {
+        "color": "{accent}",
+        "WebkitTextStroke": "1.5px rgba(0,0,0,0.9)"
+      },
+      "highlight": {
+        "color": "#facc15"
+      },
+      "activeScale": 1.18
+    },
+    {
+      "id": "karaoke",
+      "name": "Sing Along",
+      "uppercase": false,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "opacity": 0.5,
+        "fontWeight": 700,
+        "textShadow": "0 2px 6px rgba(0,0,0,0.85)"
+      },
+      "active": {
+        "color": "{accent}",
+        "opacity": 1
+      },
+      "highlight": {
+        "color": "#ffffff",
+        "opacity": 1
+      },
+      "activeScale": 1
+    },
+    {
+      "id": "minimal_clean",
+      "name": "Bare",
+      "uppercase": false,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "textShadow": "0 1px 4px rgba(0,0,0,0.7)"
+      },
+      "active": {
+        "fontWeight": 700,
+        "color": "#ffffff"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 700
+      },
+      "activeScale": 1
+    },
+    {
+      "id": "neon_night",
+      "name": "Night Sign",
+      "uppercase": true,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textShadow": "0 0 4px rgba(255,255,255,0.5), 0 0 14px {accent}"
+      },
+      "active": {
+        "color": "{accent}",
+        "textShadow": "0 0 8px {accent}, 0 0 26px {accent}"
+      },
+      "highlight": {
+        "color": "#fff",
+        "textShadow": "0 0 10px #fff"
+      },
+      "activeScale": 1.1
+    },
+    {
+      "id": "beast_mode",
+      "name": "Shout",
+      "uppercase": true,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "WebkitTextStroke": "1.6px #000",
+        "textShadow": "3px 3px 0 rgba(0,0,0,0.9)"
+      },
+      "active": {
+        "color": "#ffffff"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "activeScale": 1.15
+    },
+    {
+      "id": "serif_story",
+      "name": "Storybook",
+      "uppercase": false,
+      "fontFamily": "var(--font-instrument-serif), Georgia, serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "fontStyle": "italic",
+        "textShadow": "0 2px 8px rgba(0,0,0,0.85)"
+      },
+      "active": {
+        "color": "{accent}"
+      },
+      "highlight": {
+        "textDecoration": "underline",
+        "textUnderlineOffset": "4px",
+        "color": "{accent}"
+      },
+      "activeScale": 1.06
+    },
+    {
+      "id": "typewriter",
+      "name": "Keys",
+      "uppercase": false,
+      "fontFamily": "var(--font-jetbrains-mono), monospace",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "background": "rgba(0,0,0,0.55)",
+        "padding": "0 3px"
+      },
+      "active": {
+        "color": "#052e16",
+        "background": "{accent}"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "activeScale": 1
+    },
+    {
+      "id": "outline_ghost",
+      "name": "Hollow",
+      "uppercase": true,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "accent"
+      ],
+      "base": {
+        "color": "transparent",
+        "WebkitTextStroke": "1.3px rgba(255,255,255,0.9)",
+        "fontWeight": 800
+      },
+      "active": {
+        "color": "{accent}",
+        "WebkitTextStroke": "1.3px {accent}"
+      },
+      "highlight": {
+        "color": "#ffffff",
+        "WebkitTextStroke": "0px"
+      },
+      "activeScale": 1.1
+    },
+    {
+      "id": "gradient_wave",
+      "name": "Spectrum",
+      "uppercase": true,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "accent",
+        "secondary"
+      ],
+      "base": {
+        "fontWeight": 800,
+        "backgroundImage": "linear-gradient(90deg,{accent},{secondary})",
+        "WebkitBackgroundClip": "text",
+        "backgroundClip": "text",
+        "color": "transparent",
+        "filter": "drop-shadow(0 2px 6px rgba(0,0,0,0.8))"
+      },
+      "active": {
+        "backgroundImage": "linear-gradient(90deg,#ffffff,#ffffff)"
+      },
+      "highlight": {
+        "backgroundImage": "linear-gradient(90deg,#facc15,#f97316)"
+      },
+      "activeScale": 1.08
+    },
+    {
+      "id": "spotlight",
+      "name": "Stage Light",
+      "uppercase": true,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "opacity": 0.35,
+        "fontWeight": 800
+      },
+      "active": {
+        "color": "{accent}",
+        "opacity": 1,
+        "textShadow": "0 0 18px {accent}"
+      },
+      "highlight": {
+        "color": "#ffffff",
+        "opacity": 1
+      },
+      "activeScale": 1.22
+    },
+    {
+      "id": "chip_box",
+      "name": "Tab",
+      "uppercase": false,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "background": "rgba(0,0,0,0.6)",
+        "borderRadius": "5px",
+        "padding": "1px 6px"
+      },
+      "active": {
+        "color": "#052e16",
+        "background": "{accent}"
+      },
+      "highlight": {
+        "color": "#052e16",
+        "background": "{accent}"
+      },
+      "activeScale": 1.05
+    },
+    {
+      "id": "clean_sans",
+      "name": "Crisp",
+      "uppercase": false,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600,
+        "textShadow": "0 2px 10px rgba(0,0,0,0.6)"
+      },
+      "active": {
+        "color": "{accent}"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontStyle": "italic"
+      },
+      "activeScale": 1.03
+    },
+    {
+      "id": "impact_stroke",
+      "name": "Poster",
+      "uppercase": true,
+      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "WebkitTextStroke": "2.4px #000",
+        "letterSpacing": "-0.01em"
+      },
+      "active": {
+        "color": "{accent}",
+        "WebkitTextStroke": "2.4px #000"
+      },
+      "highlight": {
+        "color": "#facc15",
+        "WebkitTextStroke": "2.4px #000"
+      },
+      "activeScale": 1.14
+    },
+    {
+      "id": "mr_beast",
+      "name": "Thumbnail",
+      "badge": "Viral",
+      "uppercase": true,
+      "fontFamily": "'Luckiest Guy', cursive",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#FFD700"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "WebkitTextStroke": "1.1px #000",
+        "textShadow": "2px 2px 0 rgba(0,0,0,0.9)"
+      },
+      "active": {
+        "color": "{accent}"
+      },
+      "highlight": {
+        "color": "#FF3B30"
+      },
+      "activeScale": 1.25
+    },
+    {
+      "id": "hormozi",
+      "name": "Headline",
+      "badge": "Viral",
+      "uppercase": true,
+      "fontFamily": "'Anton', sans-serif",
+      "colorSlots": [
+        "accent",
+        "secondary"
+      ],
+      "defaults": {
+        "accent": "#a5fd4b",
+        "secondary": "#5f8f38"
+      },
+      "base": {
+        "fontWeight": 400,
+        "backgroundImage": "linear-gradient(to bottom,{secondary} 0%,{accent} 100%)",
+        "WebkitBackgroundClip": "text",
+        "backgroundClip": "text",
+        "color": "transparent",
+        "filter": "drop-shadow(0 2px 4px rgba(0,0,0,0.75))"
+      },
+      "active": {
+        "backgroundImage": "linear-gradient(to bottom,#ffffff,#ffffff)"
+      },
+      "highlight": {
+        "backgroundImage": "linear-gradient(to bottom,#FFD700,#FFA500)"
+      },
+      "activeScale": 1.2
+    },
+    {
+      "id": "read_along",
+      "name": "Follow Along",
+      "uppercase": false,
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "accent"
+      ],
+      "defaults": {
+        "accent": "#22C55E"
+      },
+      "base": {
+        "color": "#9CA3AF",
+        "fontWeight": 600,
+        "letterSpacing": "-0.01em"
+      },
+      "past": {
+        "color": "#141416",
+        "fontWeight": 700
+      },
+      "active": {
+        "color": "#141416",
+        "fontWeight": 700
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 700
+      },
+      "line": {
+        "background": "#ffffff",
+        "borderRadius": "14px",
+        "padding": "7px 15px",
+        "boxShadow": "0 6px 22px rgba(0,0,0,0.28)"
+      },
+      "activeScale": 1
+    },
+    {
+      "id": "tiktok_bold",
+      "name": "Feed Bold",
+      "badge": "Clean",
+      "uppercase": false,
+      "fontFamily": "'Montserrat', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#22C55E"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "background": "rgba(0,0,0,0.75)",
+        "padding": "2px 8px",
+        "borderRadius": "8px"
+      },
+      "active": {
+        "color": "{accent}"
+      },
+      "highlight": {
+        "background": "{accent}",
+        "color": "#052e16",
+        "borderRadius": "8px",
+        "padding": "2px 8px"
+      },
+      "activeScale": 1.06
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "wordroom",
+  "version": "0.1.0",
+  "description": "Browser-local caption and video editor with word-timed typography and AI transcription.",
+  "license": "AGPL-3.0-only",
+  "author": "Bellam Vamshi Krishna",
+  "homepage": "https://github.com/Vamshi430/wordroom#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vamshi430/wordroom.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Vamshi430/wordroom/issues"
+  },
+  "private": true,
+  "keywords": [
+    "captions",
+    "subtitles",
+    "video-editor",
+    "typography",
+    "reels",
+    "webcodecs"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@mediabunny/aac-encoder": "1.61.5",
+    "@mediapipe/tasks-vision": "^1.1.1",
+    "mediabunny": "^1.61.5",
+    "sarvamai": "^1.1.12"
+  },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:browser": "node tests/run-browser.mjs"
+  }
+}

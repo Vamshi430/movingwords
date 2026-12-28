@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in Wordroom does not work the way it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please search the open issues first.
+        Never paste your Sarvam key, and remove anything private from logs and screenshots.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the editor and load the demo project
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Captions and transcription
+        - Caption styles and text
+        - Audio and volume
+        - Timeline and cuts
+        - Framing and face tracking
+        - Export
+        - Website or docs
+        - Running or hosting the server
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Chrome 131 on Windows 11
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Wordroom version
+      description: The release, or the commit from `git rev-parse --short HEAD`.
+      placeholder: 0.1.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console errors, screenshots or a short screen recording
+      description: In Chrome, press F12 and open the Console tab.

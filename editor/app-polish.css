@@ -1,0 +1,250 @@
+/* Editor additions on top of style.css, identity.css and dark.css: the Sarvam key dialog,
+   the key button and the links back to the website. Loaded last. */
+
+/* Key button in the header */
+.key-button{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer}
+.key-button:hover{background:var(--surface-hover);color:var(--text-primary)}
+.key-button i{width:7px;height:7px;border-radius:999px;background:#f2b84b;box-shadow:0 0 0 3px #f2b84b26}
+.key-button.ready i{background:#5fd38a;box-shadow:0 0 0 3px #5fd38a26}
+.key-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);font-size:9px;font-weight:600;cursor:pointer;white-space:nowrap}
+.key-chip:hover{background:var(--surface-hover);color:var(--text-primary)}
+.key-chip.ready{border-color:#5fd38a55;color:#9ee7b8}
+
+/* Site links in the library header */
+.site-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.site-links a{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;color:var(--text-secondary);font-size:11px;font-weight:600;text-decoration:none}
+.site-links a:hover{background:var(--surface-hover);color:var(--text-primary)}
+.site-links svg{width:15px;height:15px}
+body:not(.in-library) .site-links{display:none}
+
+/* Key dialog */
+.key-dialog{width:520px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:28px 28px 22px;border-radius:18px;background:var(--surface-panel);border:1px solid var(--border);color:var(--text-primary)}
+.key-dialog::backdrop{background:#05060ac7;backdrop-filter:blur(6px)}
+.key-dialog .key-dialog-close .dialog-close{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:999px;font-size:20px;line-height:1;color:var(--text-secondary)}
+.key-dialog .key-dialog-close .dialog-close:hover{background:var(--surface-hover);color:var(--text-primary)}
+.key-dialog .eyebrow{color:var(--accent);font-size:9px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+.key-dialog h2{margin:8px 0 0;font-size:24px;letter-spacing:-.03em;line-height:1.15}
+.key-dialog a{color:var(--accent);font-weight:600}
+.key-dialog .key-video-toggle{display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text-primary);font-size:12px;font-weight:600;cursor:pointer}
+.key-dialog .key-video-toggle:hover{background:var(--surface-hover)}
+.key-dialog .key-video-toggle b{font-weight:600}
+.key-dialog .key-video-toggle span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:8px}
+.key-dialog .key-video-toggle[aria-expanded=true] span{font-size:0}.key-dialog .key-video-toggle[aria-expanded=true] span::after{content:'×';font-size:13px}
+.key-dialog .key-video{display:block;width:100%;aspect-ratio:16/9;margin:12px 0 2px;border-radius:10px;background:#000}
+.key-dialog .key-video[hidden]{display:none}
+.key-lead{margin:10px 0 0;color:var(--text-secondary);font-size:12.5px;line-height:1.6}
+.key-message{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:#f2b84b1f;border:1px solid #f2b84b55;color:#ffd98f;font-size:12px;line-height:1.5}
+.key-steps{display:grid;gap:8px;margin:18px 0 18px;padding:0;list-style:none}
+.key-steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:11px 12px;border-radius:12px;background:var(--surface-raised)}
+.key-steps li > span{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--accent-fill);color:#fff;font-size:12px;font-weight:700}
+.key-steps b{display:block;font-size:12.5px;font-weight:600}
+.key-steps small{display:block;margin-top:2px;color:var(--text-secondary);font-size:11.5px;line-height:1.5}
+.key-dialog .field{display:block;margin:0 0 6px;font-size:11px;font-weight:600;color:var(--text-secondary)}
+.key-input{display:flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-base)}
+.key-input:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #8ba2ff2e}
+.key-input input{flex:1;min-width:0;height:36px;border:0!important;background:transparent!important;color:var(--text-primary);font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;outline:none;box-shadow:none!important;padding:0}
+.key-input .text-button{height:32px;padding:0 12px;border-radius:9px;font-size:11px;font-weight:600}
+.key-dialog .check{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:12px;color:var(--text-secondary)}
+.key-privacy{margin:12px 0 0;color:var(--text-disabled);font-size:11px;line-height:1.6}
+.key-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.key-actions .primary{margin-left:auto;min-width:130px;height:40px;border-radius:999px;font-size:12px;font-weight:700}
+.key-actions .text-button{font-size:11.5px}
+.key-foot{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px}
+@media (max-width:620px){.key-dialog{padding:24px 18px 18px}.key-button{padding:0 10px}.key-button{font-size:0;gap:0;width:34px;justify-content:center}.site-links a span{display:none}}
+/* The editor header styles every button; keep the key button the same size as in the library header. */
+header .header-actions .key-button,header .site-links .key-button{height:34px;padding:0 13px;font-size:11px;font-weight:600;border-radius:999px;border:1px solid var(--border);background:transparent}
+header .header-actions .key-button:hover{background:var(--surface-hover)}
+
+/* ===================================================================================
+   Editor design system (December 2026 redesign).
+   One type scale and one set of sizes for every panel, from a beginner / intermediate /
+   pro review: 11 px small capitals, 12 px labels and numbers, 13 px base, 16 px panel
+   titles; 32 px controls (28 px chips and timeline tools); a 4 px spacing grid.
+   Two weights per block (400 and 600). Capitals get +0.08 em tracking.
+   =================================================================================== */
+:root{--ui-11:11px;--ui-12:12px;--ui-13:13px;--ui-16:16px;--ui-control:32px;--ui-compact:28px;--ui-radius:8px;--ui-gap:12px}
+html body #editor,html body header{font-size:var(--ui-13)}
+/* Base controls */
+html body #editor :is(button,.button,select),html body header :is(button,.button){font-size:var(--ui-13);min-height:var(--ui-control);border-radius:var(--ui-radius)}
+html body #editor :is(input[type=text],input[type=number],input[type=search],input:not([type]),textarea){font-size:var(--ui-13)}
+html body #editor :is(input[type=text],input[type=number],input[type=search],input:not([type])){min-height:var(--ui-control)}
+html body #editor input[type=number]{font-variant-numeric:tabular-nums}
+/* Labels and helper text */
+html body #editor :is(.field,.pair label,.check,.inspector .field,.inspector .check,.sync-labels){font-size:var(--ui-12);font-weight:500}
+html body #editor :is(.hint,#placementStatus,#sourceBalanceStatus,.transcription-controls output,#audioAnalysisStatus){font-size:var(--ui-12)}
+html body #editor .text-button{font-size:var(--ui-12);min-height:0}
+/* Titles: one per panel, sentence-case section headings */
+html body #editor .panel-title h2{font-size:var(--ui-16);font-weight:600;letter-spacing:-.01em}
+html body #editor :is(h3,.source-panel .sectionhead h3,.transcription-controls h3){font-size:var(--ui-13);font-weight:600;letter-spacing:0;text-transform:none}
+/* Small capitals: the smallest text in the editor */
+html body #editor :is(.eyebrow,.stagehead,.apply-row span,.track-labels button span,.service-tag:not(.key-chip),#templates .variant-count,#templateDetails,.resolutions small,.aspect-choices small){font-size:var(--ui-11);letter-spacing:.08em}
+html body #editor .stagehead{text-transform:uppercase}
+/* Numbers and times: tabular, never jumping */
+html body #editor :is(.time-readout,.times,.times input,#ruler span,#templateCount){font-size:var(--ui-12);font-variant-numeric:tabular-nums}
+html body #editor #ruler span{font-size:var(--ui-11)}
+/* Chips and compact controls */
+html body #editor :is(.word,.caption-depth){font-size:var(--ui-12);min-height:var(--ui-compact);padding:0 10px}
+html body #editor .times button{min-height:var(--ui-compact);min-width:var(--ui-compact)}
+html body #editor :is(.timeline-tools button,.timeline-tools .zoom){font-size:var(--ui-12);min-height:var(--ui-compact)}
+html body #editor :is(.caption-clip,.video-clip,.video-clip span){font-size:var(--ui-11)}
+html body #editor :is(.timeline-footer,.preview-footer,#status){font-size:var(--ui-12)}
+html body #editor .template b{font-size:var(--ui-12)}
+html body #editor :is(.inspector-tabs button){font-size:var(--ui-13);min-height:40px}
+html body #editor :is(.apply-row select,.collection-row select,#templateSearch,#templateVariantField select,.stagehead select,.stagehead button){font-size:var(--ui-12)}
+html body #editor :is(.transform-number span){font-size:var(--ui-12)}
+html body header #projectName{font-size:var(--ui-13);font-weight:600}
+html body header #saveState{font-size:var(--ui-11)}
+html body .export-sheet :is(h3,.export-meta,#exportStatus,.export-segments button,.export-tabs button,.container-choice,.container-choice select){font-size:var(--ui-12)}
+html body .export-sheet h3{letter-spacing:.08em}
+/* Primary actions: the one filled button per panel */
+html body #editor .primary,html body header .primary{font-weight:600}
+html body #editor .source-panel #generate,html body #editor #transcribe{min-height:36px;font-size:var(--ui-13)}
+
+/* ---- Redesign components (editor-redesign.js) ---- */
+/* Steps: number in a circle, name, and a tick once the step has work in it */
+html body #editor .rail button{gap:8px;padding:6px 14px 6px 8px;font-size:var(--ui-13);font-weight:500;min-height:36px;border-radius:999px}
+html body #editor .rail button .step-no{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--border);font:600 var(--ui-11)/1 'DM Sans',system-ui,sans-serif;letter-spacing:0;margin:0;color:var(--text-secondary)}
+html body #editor .rail button .step-name{font-size:var(--ui-13);margin:0;color:inherit;letter-spacing:0}
+html body #editor .rail button.active .step-no{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
+html body #editor .rail button .step-done{display:none;width:6px;height:10px;margin:0 0 3px 2px;border:solid #4ade80;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body #editor .rail button.done .step-done{display:inline-block}
+html body #editor .rail button .step-done:empty{font-size:0}
+
+/* Menus (Project, Smart framing): a quiet summary button and a small raised panel */
+.project-menu,.smart-framing{position:relative}
+.project-menu>summary,.smart-framing>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-raised);color:var(--text-primary);font:500 var(--ui-13)/1 'DM Sans',system-ui,sans-serif;cursor:pointer;user-select:none}
+.project-menu>summary::-webkit-details-marker,.smart-framing>summary::-webkit-details-marker{display:none}
+.project-menu>summary::after,.smart-framing>summary::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);opacity:.7}
+.project-menu[open]>summary::after{transform:translateY(1px) rotate(225deg)}
+.smart-framing>summary::after{transform:translateY(1px) rotate(225deg)}
+.smart-framing[open]>summary::after{transform:translateY(-2px) rotate(45deg)}
+.project-menu>summary:hover,.smart-framing>summary:hover{background:var(--surface-hover)}
+.project-menu>summary:focus-visible,.smart-framing>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.project-menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:220px;padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--surface-raised);box-shadow:0 12px 32px rgba(0,0,0,.45);display:grid;gap:2px}
+html body header .project-menu .menu-list :is(#save,.button){display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--text-primary);font:400 var(--ui-13)/1 'DM Sans',system-ui,sans-serif;text-align:left;cursor:pointer}
+html body header .project-menu .menu-list :is(#save,.button):hover{background:var(--surface-hover)}
+.smart-framing .sf-state{min-width:34px;padding:2px 6px;border-radius:999px;background:var(--surface-hover);color:var(--text-secondary);font-size:var(--ui-11);text-align:center}
+.smart-framing .sf-panel{position:absolute;left:0;bottom:calc(100% + 8px);z-index:40;width:340px;max-width:calc(100vw - 32px);padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-raised);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+html body #editor .sf-panel .subject-controls{position:static;display:grid;gap:4px;margin:0;padding:0;border:0;background:none;box-shadow:none;width:auto;inset:auto;transform:none}
+html body #editor .sf-panel .subject-controls .sectionhead{display:none}
+html body #editor .sf-panel .subject-controls .check{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:center;padding:8px 6px;border-radius:8px;font-size:var(--ui-13);font-weight:500;color:var(--text-primary);white-space:normal}
+html body #editor .sf-panel .subject-controls .check:hover{background:var(--surface-hover)}
+html body #editor .sf-panel .subject-controls .check input{grid-row:1/3;margin:0}
+html body #editor .sf-panel .check-note{grid-column:2;font-size:var(--ui-12);font-weight:400;color:var(--text-disabled);line-height:1.35}
+html body #editor .sf-panel .subject-adjust{margin-top:4px;padding:8px 6px 0;border-top:1px solid var(--border);font-size:var(--ui-12)}
+html body #editor .sf-panel .subject-adjust summary{cursor:pointer;color:var(--text-secondary)}
+html body #editor .preview-footer{display:flex;align-items:center;gap:12px}
+
+/* Closed sections: More caption options, Spacing and motion, Find quiet sections */
+html body #editor :is(.more-options,.quiet-finder){margin:4px 0 12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+html body #editor :is(.more-options,.quiet-finder)>summary{display:flex;align-items:center;justify-content:space-between;min-height:40px;list-style:none;cursor:pointer;font-size:var(--ui-13);font-weight:600;color:var(--text-primary)}
+html body #editor :is(.more-options,.quiet-finder)>summary::-webkit-details-marker{display:none}
+html body #editor :is(.more-options,.quiet-finder)>summary::after{content:'';width:7px;height:7px;border:solid var(--text-secondary);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+html body #editor :is(.more-options,.quiet-finder)[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+html body #editor :is(.more-options,.quiet-finder)[open]{padding-bottom:12px}
+html body #editor :is(.more-options,.quiet-finder)>:not(summary){margin-top:8px}
+html body #editor .quiet-finder .hint{margin:0 0 4px;color:var(--text-disabled)}
+
+/* Caption cards: words only; the selected card also shows its text box and timing */
+html body #editor #captions .caption{cursor:pointer}
+html body #editor #captions .caption:not(.selected)>input[type=text]{display:none}
+html body #editor #captions .caption:not(.selected) .times label{display:none}
+html body #editor #captions .caption:not(.selected) .times{justify-content:flex-end}
+html body #editor #captions .caption.selected{cursor:default}
+
+/* All captions | Selected */
+html body #editor .apply-row{display:block;padding:12px 16px 4px}
+html body #editor .apply-row>span,html body #editor .apply-row>select{display:none}
+.scope-switch{display:grid;grid-template-columns:1fr 1fr;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--surface-base)}
+html body #editor .scope-switch button{min-height:30px;border:0;border-radius:7px;background:none;color:var(--text-secondary);font-size:var(--ui-13);font-weight:500;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #editor .scope-switch button[aria-pressed=true]{background:var(--surface-hover);color:var(--text-primary);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+
+/* Text: groups, a colour row, numbers beside sliders */
+html body #editor #inspector-text .group-head{margin:16px 0 8px;font-size:var(--ui-13);font-weight:600;color:var(--text-primary)}
+html body #editor #inspector-text .group-head:first-child{margin-top:4px}
+html body #editor .colour-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+html body #editor .colour-row .colour-field{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:6px;margin:0;font-size:var(--ui-12);font-weight:500;line-height:1.25;color:var(--text-secondary)}
+html body #editor .colour-row input[type=color]{width:100%;height:36px;min-height:36px;padding:3px;border:1px solid var(--border);border-radius:8px;background:var(--surface-base);cursor:pointer}
+html body #editor .slider-field{display:grid;grid-template-columns:minmax(0,1fr) 68px;align-items:center;column-gap:8px;row-gap:4px}
+html body #editor .slider-field .field-name{font-size:var(--ui-12);font-weight:500;color:var(--text-secondary)}
+html body #editor .slider-field .field-name output{display:none}
+html body #editor .slider-field input[type=range]{grid-column:1/-1;width:100%}
+html body #editor .slider-field .slider-number{grid-column:2;grid-row:1;width:68px;min-height:28px;height:28px;padding:0 8px;text-align:right;font-size:var(--ui-12)}
+html body #editor .slider-field>output{display:none}
+
+/* Timeline: readable track names that fit their rows, a dot on captions with their own style */
+html body #editor .track-labels button{flex-direction:row;gap:5px;font-size:13px;min-height:0;padding:0 4px}
+html body #editor .track-labels button span{margin:0;font-size:9.5px;font-weight:600;letter-spacing:.06em}
+html body #editor #captionTrack .caption-clip.own-style::after{content:'';position:absolute;top:4px;right:6px;width:6px;height:6px;border-radius:50%;background:#ffc21a;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+html body #editor .time-readout{cursor:text}
+html body #editor .time-readout:hover{border-color:var(--accent)}
+html body #editor .clock-input{width:138px;min-height:32px;padding:0 10px;font:500 var(--ui-12)/1 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+html body #editor .rail button :is(.step-no,.step-name){font-family:'DM Sans',system-ui,sans-serif}
+html body #editor .rail button .step-name{display:inline}
+html body #editor .rail button .step-no{display:grid}
+html body #editor .inspector #templateSearch{min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-base);font-size:var(--ui-13);margin-bottom:12px}
+html body #editor .collection-row{gap:8px}
+@media(max-width:620px){html body #editor .rail button{padding:6px 10px;gap:4px}html body #editor .rail button .step-no{display:none}}
+/* Sliders that show their own value: name and value on one row, the slider under them */
+html body #editor label.field:has(>output):has(>input[type=range]){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:6px}
+html body #editor label.field:has(>output):has(>input[type=range])>input[type=range]{grid-column:1/-1;width:100%;margin-inline:0}
+html body #editor label.field:has(>output):has(>input[type=range])>output{grid-row:1;grid-column:2;font-size:var(--ui-12);font-variant-numeric:tabular-nums;color:var(--text-primary)}
+/* Phones: the key button shrinks to its status dot so the header never overlaps */
+@media(max-width:620px){html body header .header-actions .key-button{font-size:0;gap:0;width:34px;min-width:34px;padding:0;justify-content:center}html body header .project-menu>summary{padding:0 10px}}
+html body header .header-actions #export{font-size:var(--ui-13);font-weight:600}
+html body #editor .apply-row{padding:0;margin:16px 0}
+
+/* New project setup: the preview box is the media picker */
+#setupPreview{position:relative;cursor:pointer;border-style:dashed;transition:border-color .15s,background .15s}
+#setupPreview.has-media{border-style:solid}
+#setupPreview:hover,#setupPreview:focus-visible,#setupPreview.dragover{border-color:var(--accent);outline:none}
+#setupPreview.dragover{background:color-mix(in srgb,var(--accent) 10%,var(--surface-panel))}
+#setupPlaceholder{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 20px;max-width:100%;font:inherit;color:var(--text-secondary);text-align:center}
+#setupPlaceholder[hidden]{display:none}
+.setup-pick-icon{display:grid;place-items:center;width:46px;height:46px;margin-bottom:8px;border-radius:50%;background:var(--accent);color:#0c0f1a;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .15s}
+#setupPreview:hover .setup-pick-icon{transform:scale(1.06)}
+.setup-pick-icon svg{width:22px;height:22px}
+#setupPickTitle{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:600;color:var(--text-primary)}
+#setupPickHint{font-size:12px;color:var(--text-secondary)}
+.setup-change{position:absolute;right:10px;bottom:10px;padding:5px 11px;border-radius:999px;background:rgb(0 0 0/.65);color:#fff;font-size:12px;font-weight:600;pointer-events:none}
+.setup-change[hidden]{display:none}
+.color-field{display:flex;align-items:center;gap:10px}
+.color-field input[type=color]{flex:none;width:44px;height:36px;min-height:36px;padding:3px}
+.color-field input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.color-field input[type=color]::-webkit-color-swatch{border:1px solid rgb(255 255 255/.28);border-radius:5px}
+.color-field input[type=color]::-moz-color-swatch{border:1px solid rgb(255 255 255/.28);border-radius:5px}
+#setupBackgroundHex{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text-secondary);letter-spacing:.02em}
+
+/* Timeline: selected video pieces, split points and the box selection */
+.media-piece{position:absolute;top:0;bottom:0;z-index:3;pointer-events:none;border-radius:4px}
+.media-piece.selected{box-shadow:inset 0 0 0 2px var(--accent);background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.media-split{position:absolute;top:0;bottom:0;z-index:4;width:2px;margin-left:-1px;background:var(--surface-base,#0b0d12);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent);pointer-events:none}
+#timelineMarquee{position:absolute;z-index:20;pointer-events:none;border:1px solid var(--accent);border-radius:3px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#timelineMarquee[hidden]{display:none}
+
+/* Transcribe progress: the busy button stays blue with a spinner and clock, and a bar keeps moving under it. */
+html body #editor #transcribe.working:disabled{background:var(--accent-fill)!important;color:var(--text-primary)!important;cursor:progress}
+html body #editor #transcribe.working::before{border-color:color-mix(in srgb,var(--text-primary) 35%,transparent);border-top-color:var(--text-primary)}
+#transcribe .stt-clock{font-variant-numeric:tabular-nums;margin-left:2px}
+.stt-progress{margin:10px 0 0}
+.stt-progress[hidden]{display:none}
+.stt-bar{position:relative;height:6px;border-radius:3px;overflow:hidden;background:var(--surface-panel,#1b1f27)}
+.stt-bar i{position:absolute;inset:0 auto 0 0;width:2%;border-radius:3px;background:var(--accent-fill,#3453d8);transition:width .25s linear;overflow:hidden}
+.stt-bar i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,#fff 38%,transparent),transparent);transform:translateX(-100%);animation:stt-shimmer 1.4s ease-in-out infinite}
+@keyframes stt-shimmer{to{transform:translateX(100%)}}
+.stt-progress-text{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:var(--ui-12,12px);color:var(--text-secondary)}
+#transcriptionLeft{flex:none;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.stt-bar i{transition:none}.stt-bar i::after{animation:none}}
+
+/* Style drag: the tile follows the cursor, shrinks away from the gallery, and a label says what a drop does. */
+.template-drag-ghost{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;will-change:transform}
+.template-drag-ghost[hidden]{display:none}
+.template-drag-ghost .tdg-card{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .12s ease-out;filter:drop-shadow(0 14px 26px #00000080)}
+.template-drag-ghost .tdg-card>.template{display:block;width:100%;height:100%;margin:0;transform:none;opacity:.96;box-shadow:0 0 0 1px var(--selection-border,#92aaff)}
+.template-drag-ghost .template canvas{aspect-ratio:28/19}
+.template-drag-ghost .template b{font-size:var(--ui-12,12px)}
+.template-drag-ghost .variant-count{display:block;padding:0 8px 8px;font-size:var(--ui-11,11px);letter-spacing:.08em;color:var(--text-secondary)}
+.template-drag-ghost .tdg-badge{position:absolute;left:16px;top:18px;white-space:nowrap;padding:5px 10px;border-radius:999px;font-size:var(--ui-12,12px);font-weight:600;line-height:1.2;color:var(--text-primary);background:var(--surface-raised,#252a35);border:1px solid var(--border,#596170);box-shadow:0 8px 20px #00000059}
+.template-drag-ghost .tdg-badge.ready{background:var(--accent-fill,#3453d8);border-color:transparent}
+.template-drag-ghost .tdg-badge[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.template-drag-ghost .tdg-card{transition:none}}
