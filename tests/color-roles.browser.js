@@ -25,5 +25,5 @@ async () => {
  if(highlightIgnored.length)throw Error('Highlight colour ignored: '+highlightIgnored.join(', '));
  if(primaryIgnored.length)throw Error('Primary colour ignored: '+primaryIgnored.join(', '));
  if(secondaryIgnored.length)throw Error('Spoken-word colour ignored: '+secondaryIgnored.join(', '));
- return {styles:referenceCatalogue.templates.filter(s=>!s.variantOf).length,highlightEverywhere:true,primaryEverywhere:true,spokenWordColour:true,legacyProjectKeepsModel1,newProjectsUseModel2:studioDefaults.colorModel===2};
+ return {styles:referenceCatalogue.templates.filter(s=>!s.variantOf).length,highlightEverywhere:true,primaryEverywhere:true,spokenWordColour:true,legacyProjectKeepsModel1,newProjectsUseColourRoles:studioDefaults.colorModel>=2};
 }

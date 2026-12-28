@@ -44,11 +44,6 @@ $('captionDelay').oninput=()=>{
 $('resetCaptionDelay').onclick=()=>{checkpoint();settings.captionDelay=0;refreshOptions();renderTimeline();draw();};
 const optionsUpdateInspector=updateInspector;
 updateInspector=function(){optionsUpdateInspector();refreshOptions();};
-const optionsExportVideo=exportVideo;
-exportVideo=async function(){
- for(const c of captions){const style={...settings,...c.style};if(style.fontOverride&&style.font!=='CustomCaptionFont')await ensureTemplateFonts({fontFamily:style.font});}
- return optionsExportVideo();
-};
 populateFonts();refreshOptions();
 
 for(const key of ['lineSpacing','wordSpacing']){const original=$(key).oninput;$(key).oninput=()=>{original();refreshOptions();draw();};}

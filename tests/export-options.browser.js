@@ -9,7 +9,9 @@ async () => {
  exportChoice.resolution=2160;result.fourK=exportSize().width===2160&&exportSize().height===3840;
  settings.aspect='landscape';result.landscape=exportSize().width===3840&&exportSize().height===2160;settings.aspect='portrait';
  exportChoice.resolution=720;exportChoice.fps=30;
- result.formats={auto:getExportMime()};$('exportContainer').value='webm';result.formats.webm=getExportMime();
+ // The exporter picks MP4 (H.264 + AAC) when it can and WebM (VP9 + Opus) otherwise; WebM can be forced.
+ result.formats={auto:(await previewFrameFormat()).container};$('exportContainer').value='webm';result.formats.webm=(await previewFrameFormat()).container;
+ result.noRenderingChoice=!document.getElementById('exportEngine')&&![...document.querySelectorAll('#exportDialog label')].some(l=>/Rendering/.test(l.textContent));
  for(const color of ['#00ff00','#0000ff']){
   $('exportFormat').value='captions';exportChoice.chroma=color;let blob,name;
   download=(b,n)=>{blob=b;name=n;};await exportVideo();if(!blob)throw Error($('exportStatus').textContent);
@@ -24,8 +26,8 @@ async () => {
   result[color]={bytes:blob.size,name,width:v.videoWidth,height:v.videoHeight,background:pixel,cleanCorner:white===0,restoredCanvas:canvas.width===oldSize[0]&&canvas.height===oldSize[1]};
   URL.revokeObjectURL(url);
  }
- $('exportContainer').value='mp4';result.formats.mp4=getExportMime();
- if(getExportMime()){
+ $('exportContainer').value='mp4';result.formats.mp4=await previewFrameFormat().then(f=>f.container,()=>null);
+ if(result.formats.mp4){
   $('exportFormat').value='video';exportChoice.fps=60;let blob,name;download=(b,n)=>{blob=b;name=n;};await exportVideo();
   if(!blob)throw Error($('exportStatus').textContent);
   const v=document.createElement('video'),url=URL.createObjectURL(blob);v.src=url;await new Promise((resolve,reject)=>{v.onloadeddata=resolve;v.onerror=reject;});

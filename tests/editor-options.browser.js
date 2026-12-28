@@ -19,8 +19,16 @@ async () => {
  results.fontOverride=layout.items.every(i=>i.css.fontFamily===font.value);
  $('lineSpacing').value='2';$('lineSpacing').oninput();$('wordSpacing').value='12';$('wordSpacing').oninput();
  results.spacing=activeStyle().lineSpacing===2&&activeStyle().wordSpacing===12&&$('lineSpacingValue').value==='2.00';
- $('fontSearch').value='Telugu';populateFonts();results.fontSearch=[...$('font').options].some(o=>o.textContent==='Noto Sans Telugu');
+ // One font control: the list opens with its own search; a Telugu search also finds Telugu fonts without "Telugu" in the name.
+ results.oneFontControl=!!document.querySelector('.font-picker-button')&&$('font').hidden&&$('fontSearch').closest('label').hidden&&$('fontSample').hidden;
+ fontPicker.open();fontPicker.search.value='telugu';fontPicker.search.dispatchEvent(new Event('input'));
+ const found=[...fontPicker.panel.querySelectorAll('.font-option')].map(o=>o.dataset.name);
+ results.fontSearch=found.includes('Noto Sans Telugu')&&found.includes('Ramabhadra');
+ fontPicker.panel.querySelector('.font-option[data-name="Ramabhadra"]').click();
+ results.fontPicked=fontPicker.panel.hidden&&activeStyle().font.includes('Ramabhadra')&&activeStyle().fontOverride===true&&document.querySelector('.font-picker-name').textContent==='Ramabhadra';
+ fontPicker.open();fontPicker.panel.querySelector('.font-option[aria-selected="true"]')?.dataset.name==='Ramabhadra'&&(results.pickedIsMarked=true);
+ fontPicker.panel.querySelector('.font-option').click();results.ownFontRestores=activeStyle().fontOverride===false;
  const snap=studioSnapshot();settings.captionDelay=0;restoreSnapshot(snap);results.savedDelay=captionDelay()===.5;
- }finally{download=oldDownload;restoreSnapshot(saved);studioId=id;saveSignature=saved;$('styleScope').value='all';$('fontSearch').value='';populateFonts();updateInspector();setPanel('captions');setInspector('text');}
+ }finally{download=oldDownload;restoreSnapshot(saved);studioId=id;saveSignature=saved;$('styleScope').value='all';fontPicker.close(false);updateInspector();setPanel('captions');setInspector('text');}
  return results;
 }

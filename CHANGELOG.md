@@ -5,6 +5,32 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- `npm run build:static` writes a static copy to `dist/` for Cloudflare Pages and other static hosts, and `npm run deploy:pages` publishes it to Cloudflare Pages (free `pages.dev` address).
+- A light theme for the editor. It follows your system setting until you pick one with the new sun and moon button, and it shares that choice with the website.
+- The project library opens with a card that explains the Sarvam key and plays the how-to video, until a key is saved.
+- The big wordroom wordmark at the bottom of the home and Styles pages waves gently, and wiggles more under the cursor.
+- One font control: the list opens under the button with a search box at the top, and every name is shown in its own font (Indian fonts show a sample in their script). Searching a language, like Telugu, also finds its fonts. It replaces the browser dropdown, the separate font search and the sample box.
+
+### Changed
+
+- The editor sends your Sarvam key straight from the browser to Sarvam. No Wordroom server sees it, so Wordroom can be hosted as plain files. A self-hosted server with its own key is still used by visitors who have no key, and it uses the same requests (`editor/sarvam-api.mjs`); the `sarvamai` package is no longer needed.
+- The Current word colour works in Wordroom's own 10 styles too: the word being spoken takes that colour. It starts the same as the Words colour, so nothing looks different until you pick one, and older projects keep their look.
+- The Sarvam key video is now light, to match Sarvam's dashboard, and has music and sound effects made for Wordroom.
+- The free credit is stated the same way everywhere: new Sarvam accounts get 100 free credits, about 200 minutes of transcription.
+- Export has one way to render: every frame is drawn at its exact time and encoded in the browser. The Rendering choice and the old live-recording export are gone, so nothing depends on playback speed or the tab staying in front.
+- The editor's panels are frames with small gaps between them, like Premiere Pro and After Effects, so no lines are needed between or inside them. The panel you're working in gets a faint outline, and the resize handles sit in the gaps.
+- The Captions page lists captions as rows: each line shows its start time and its words, with highlighted words in colour. Only the selected row opens, with its text, word chips, Behind, its times as "1.26 → 2.52" and its buttons. Transcribe is a plain section, and the transcript folds into "Paste a transcript".
+- The Video and Cut pages have far fewer lines: space separates the sections, and buttons and rows are filled instead of outlined. The Video page's title now says Video, like its step.
+
+### Fixed
+
+- On phones, the key button in the project library header no longer spills its text over the buttons beside it.
+- Exported MP4 sound is no longer 21 ms behind the picture when the browser has no AAC encoder of its own (the bundled encoder's start-up delay is now trimmed in the file).
+- A video the browser can't play, such as HEVC from an iPhone, is named straight away in New project, the Video page and the export dialog, with how to fix it, instead of importing as a black picture and failing at export. Captions-only export still works for it.
+- The source frame rate is read exactly for WebM files (a 25 fps file was read as 25.2), and exports end on a whole frame.
+
 ## [0.1.0] - 2026-12-28
 
 First public release.

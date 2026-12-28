@@ -1,19 +1,9 @@
 import {requestKey,createLimiter,limiterClientId} from './request-guard.mjs';
+import {validateTranscriptInput} from '../editor/sarvam-api.mjs';
 // Shared handling for AI requests that read the caption transcript (today: AI placement).
 // No inference happens until an explicit POST; keys, transcripts and provider replies are never logged.
-const fail=message=>{throw Object.assign(Error(message),{statusCode:400});};
-export function validateTranscriptInput(body){
- if(!body||!Array.isArray(body.words)||body.words.length<3||body.words.length>1200)fail('Use a transcript of 3–1,200 words');
- if(!Number.isFinite(body.duration)||body.duration<=0||body.duration>600)fail('AI features support reels up to 10 minutes');
- const ids=new Set();let previous=-1,total=0;
- const words=body.words.map(w=>{
-  if(!w||typeof w.id!=='string'||!/^w\d+$/.test(w.id)||ids.has(w.id)||typeof w.text!=='string'||!w.text.trim()||w.text.length>120||!Number.isFinite(w.start)||!Number.isFinite(w.end)||w.start<0||w.end<=w.start||w.end>body.duration+.001||w.start<previous)fail('Invalid caption words or timing');
-  ids.add(w.id);previous=w.start;total+=w.text.length;
-  return {id:w.id,text:w.text,start:w.start,end:w.end};
- });
- if(total>18000)fail('Transcript is too long');
- return {words,duration:body.duration};
-}
+// The transcript check is shared with the browser (editor/sarvam-api.mjs).
+export {validateTranscriptInput};
 // key: the server's own Sarvam key, if it has one. A request may carry the visitor's own key instead
 // (X-Sarvam-Key), which always wins. Limits apply per key (or per address when the server key is used).
 export function aiRoute({key,generate,name,guard=null,limiter=createLimiter({perMinute:4,totalConcurrent:6})}){

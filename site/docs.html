@@ -84,9 +84,9 @@
 
   <h2 id="sarvam-key">Your Sarvam API key</h2>
   <p>Two features call <a href="https://www.sarvam.ai" rel="noopener">Sarvam AI</a>, a speech and language service built for Indian languages: <strong>Transcribe</strong> and <strong>AI placement</strong>. They run on your own Sarvam key, so you only pay for your own videos. Everything else in Wordroom works without a key.</p>
-  <p>New Sarvam accounts get ₹100 of free credits. At Sarvam's current speech-to-text price of ₹0.49 a minute, that is about 200 minutes of audio. Check <a href="https://www.sarvam.ai/api-pricing" rel="noopener">Sarvam's pricing page</a> for today's rates.</p>
+  <p>New Sarvam accounts get 100 free credits, worth ₹100. At Sarvam's current speech-to-text price of ₹0.49 a minute, that is about 200 minutes of audio. After that, you add credits in the Sarvam dashboard and pay only for what you use. Check <a href="https://www.sarvam.ai/api-pricing" rel="noopener">Sarvam's pricing page</a> for today's rates.</p>
   <h3>Get a key in four steps</h3>
-  <figure class="key-video"><video src="/site/media/sarvam-key.mp4" poster="/site/media/sarvam-key.jpg" controls playsinline preload="none" aria-label="Video: getting a Sarvam key and adding it to Wordroom"></video><figcaption>All four steps in about 30 seconds. The video has no sound.</figcaption></figure>
+  <figure class="key-video"><video src="/site/media/sarvam-key.mp4" poster="/site/media/sarvam-key.jpg" controls playsinline preload="none" aria-label="Video: getting a Sarvam key and adding it to Wordroom"></video><figcaption>All four steps in about 30 seconds.</figcaption></figure>
   <ol class="key-steps">
    <li><div><b>Sign up on Sarvam</b><span>Open the <a href="https://indus.sarvam.ai/key-management" rel="noopener">Sarvam dashboard</a> and create a free account.</span></div></li>
    <li><div><b>Create a key</b><span>Go to the <em>API Keys</em> section and create a new key.</span></div></li>
@@ -96,7 +96,7 @@
   <h3>Where your key is kept</h3>
   <ul>
    <li>The key is saved in this browser only. Untick <em>Remember on this device</em> and it is forgotten when you close the tab.</li>
-   <li>Each AI request sends the key to the Wordroom server you are using, which passes it to Sarvam for that one request. The server never stores or logs it.</li>
+   <li>Each AI request sends the key straight from your browser to Sarvam. No Wordroom server sees it.</li>
    <li>Remove it any time from the same dialog. To revoke it everywhere, delete it in the Sarvam dashboard.</li>
    <li>On a shared computer, untick <em>Remember on this device</em>.</li>
   </ul>
@@ -123,7 +123,7 @@
 
   <h2 id="export">Export</h2>
   <ul>
-   <li><strong>Video:</strong> MP4 or WebM at 720p, 1080p, 2K or 4K, 30 or 60 fps. Rendering happens frame by frame in your browser, so longer and larger exports take longer.</li>
+   <li><strong>Video:</strong> MP4 or WebM at your video's own size and frame rate (the default), or at 720p, 1080p, 2K or 4K and 30 or 60 fps. Every frame is drawn and encoded in your browser, so longer and larger exports take longer.</li>
    <li><strong>Captions only:</strong> your captions on a green or blue background, for keying in another editor.</li>
    <li><strong>SRT:</strong> a subtitle file with your final timings, for YouTube or any editor.</li>
   </ul>
@@ -182,7 +182,12 @@ $ npm start</code></pre>
   </table>
 
   <h3 id="hosting">Hosting publicly</h3>
-  <p>To share Wordroom with your team or audience, run it behind a reverse proxy that handles HTTPS. Example with <a href="https://caddyserver.com" rel="noopener">Caddy</a>:</p>
+  <p>The simplest way is as plain files, with no server to run. The editor sends each visitor's own Sarvam key straight to Sarvam, so any static host works. <a href="https://pages.cloudflare.com" rel="noopener">Cloudflare Pages</a> hosts it free on a <code>pages.dev</code> address, no domain needed:</p>
+<pre><code>$ npm ci
+$ npx wrangler login
+$ npm run deploy:pages</code></pre>
+  <p><code>npm run build:static</code> on its own writes the site to <code>dist/</code> for any other static host. If the project name <code>wordroom-app</code> is taken on Cloudflare, change it in <code>package.json</code>.</p>
+  <p>To run the Node server for your team instead, for example to share one Sarvam key, put it behind a reverse proxy that handles HTTPS. Example with <a href="https://caddyserver.com" rel="noopener">Caddy</a>:</p>
 <pre><code># .env
 PORT=4318
 WORDROOM_PUBLIC_HOSTS=wordroom.example.com
@@ -193,14 +198,14 @@ wordroom.example.com {
   reverse_proxy 127.0.0.1:4318
 }</code></pre>
   <div class="callout warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg><p>Do not set <code>SARVAM_API_KEY</code> on a public server unless you mean to pay for every visitor's transcriptions. Without it, visitors add their own key.</p></div>
-  <p>Each key gets one transcription at a time and up to 60 audio chunks a minute, and each visitor address up to 120. The AI features allow 4 requests a minute per key.</p>
+  <p>On the Node server, requests that use its key get one transcription at a time and up to 60 audio chunks a minute, and each visitor address up to 120. The AI features allow 4 requests a minute per key.</p>
 
   <h2 id="privacy">Privacy</h2>
   <ul>
    <li><strong>Your media stays on your device.</strong> Preview, face detection and export run in the browser. Video is never uploaded.</li>
-   <li><strong>Transcription</strong> sends 16 kHz mono audio of the selected range to Sarvam, in chunks of up to 30 seconds, through the Wordroom server.</li>
+   <li><strong>Transcription</strong> sends 16 kHz mono audio of the selected range straight from your browser to Sarvam, in chunks of up to 30 seconds.</li>
    <li><strong>AI placement</strong> sends caption text and word timings only, never media.</li>
-   <li><strong>Your Sarvam key</strong> stays in your browser and is sent with each AI request. The server passes it on and never stores or logs it.</li>
+   <li><strong>Your Sarvam key</strong> stays in your browser and goes straight to Sarvam with each AI request. No Wordroom server sees it.</li>
    <li><strong>Fonts:</strong> caption fonts you pick in the editor load from Google Fonts. The website itself loads nothing from third parties.</li>
    <li><strong>No accounts, no analytics, no cookies.</strong> Projects, settings and your key live in your browser's storage.</li>
   </ul>

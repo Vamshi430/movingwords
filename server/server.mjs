@@ -5,13 +5,14 @@ import {stat,realpath} from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {SarvamAIClient} from 'sarvamai';
+import {LANGUAGES,MODES,transcribeWithSarvam} from '../editor/sarvam-api.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
 try{process.loadEnvFile(path.join(root,'.env'));}catch(error){if(error.code!=='ENOENT')throw error;}
 // PORT and HOST: where to listen. 127.0.0.1 keeps Wordroom private to this machine.
 // WORDROOM_PUBLIC_HOSTS: domain names this server answers for when hosted, comma separated.
 // TRUST_PROXY=1: read the visitor's address from X-Forwarded-For (only behind your own reverse proxy).
-// SARVAM_API_KEY: optional key for this server. Requests that carry their own key (X-Sarvam-Key) use theirs.
+// SARVAM_API_KEY: optional key for this server, for visitors with no key of their own. The editor sends a visitor's own
+// key straight to Sarvam from the browser; older pages that send it here (X-Sarvam-Key) still work and theirs wins.
 // WORDROOM_SERVE_TESTS=1: serve tests/ (the browser test runner needs its fixtures). Never set it in production.
 const serveTests=process.env.WORDROOM_SERVE_TESTS==='1';
 const port=Number(process.env.PORT)||4318,bind=process.env.HOST||'127.0.0.1',serverKey=process.env.SARVAM_API_KEY?.trim()||'';
@@ -41,8 +42,7 @@ async function sendFile(req,res,name,code=200){
  if(req.method==='HEAD')res.end();else createReadStream(filename).on('error',()=>res.destroy()).pipe(res);
  return true;
 }
-const languages=new Set(['unknown','hi-IN','bn-IN','kn-IN','ml-IN','mr-IN','od-IN','pa-IN','ta-IN','te-IN','en-IN','gu-IN','as-IN','ur-IN','ne-IN','kok-IN','ks-IN','sd-IN','sa-IN','sat-IN','mni-IN','brx-IN','mai-IN','doi-IN']);
-const modes=new Set(['transcribe','translit','translate','codemix','verbatim']);
+const languages=LANGUAGES,modes=MODES;
 async function transcribe(req,res,url,host){
  if(req.method!=='POST'||req.headers['x-wordroom-request']!=='1'||!guard.originAllowed(req,host))return json(res,403,{error:'Request rejected'});
  const resolved=requestKey(req,serverKey);
@@ -60,12 +60,8 @@ async function transcribe(req,res,url,host){
   const chunks=[];let length=0;for await(const chunk of req){length+=chunk.length;if(length>1000000){json(res,413,{error:'Audio chunk too large'});return;}chunks.push(chunk);}
   const wav=Buffer.concat(chunks);
   if(wav.length<44||wav.toString('ascii',0,4)!=='RIFF'||wav.toString('ascii',8,12)!=='WAVE'||wav.toString('ascii',12,16)!=='fmt '||wav.readUInt32LE(16)!==16||wav.readUInt16LE(20)!==1||wav.readUInt16LE(22)!==1||wav.readUInt32LE(24)!==16000||wav.readUInt16LE(34)!==16||wav.toString('ascii',36,40)!=='data'||wav.readUInt32LE(40)!==wav.length-44||wav.length-44>16000*2*30)return json(res,400,{error:'Invalid 16 kHz mono WAV'});
-  const client=new SarvamAIClient({apiSubscriptionKey:resolved.key});
-  const response=await client.speechToText.transcribe({file:new File([wav],'audio.wav',{type:'audio/wav'}),model:'saaras:v4',mode,language_code:language,with_timestamps:true},{maxRetries:0,timeoutInSeconds:120,abortSignal:controller.signal});
-  const duration=(wav.length-44)/32000,ts=response.timestamps;
-  const segments=Array.isArray(ts?.words)?ts.words.map((text,i)=>({text,start:Number(ts.start_time_seconds?.[i]),end:Number(ts.end_time_seconds?.[i])})).filter(s=>s.text&&Number.isFinite(s.start)&&Number.isFinite(s.end)&&s.end>s.start):[{text:response.transcript||'',start:0,end:duration}];
-  json(res,200,{transcript:response.transcript||'',language:response.language_code,timestamps:response.timestamps||null,segments,timing:'estimated'});
- }catch(error){if(!res.writableEnded){const status=Number(error.statusCode)||502;json(res,status===403||status===401?401:status===429?429:status===402?402:502,{error:status===403||status===401?'Sarvam rejected this API key. Check your Sarvam key.':status===429?'Sarvam rate limit · try later':status===402?'Your Sarvam credits have run out. Add credits in the Sarvam dashboard.':'Transcription failed · try again',code:status===403||status===401?'KEY_REJECTED':status===402?'NO_CREDITS':undefined});}}
+  json(res,200,await transcribeWithSarvam(new Blob([wav],{type:'audio/wav'}),{key:resolved.key,language,mode,duration:(wav.length-44)/32000,signal:controller.signal}));
+ }catch(error){if(!res.writableEnded&&!controller.signal.aborted)json(res,error.status||502,{error:error.message||'Transcription failed · try again',code:error.code});}
  finally{slot.release();address.release();}
 }
 const server=http.createServer(async(req,res)=>{

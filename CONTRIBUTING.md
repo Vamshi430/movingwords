@@ -32,7 +32,7 @@ The code lives in three folders, and the files keep their names inside them.
 | Folder | What is in it |
 |---|---|
 | `editor/` | The editor: `app.html`, its scripts, its stylesheets and `template-specs.json` |
-| `server/` | The local server and the Sarvam proxy |
+| `server/` | The optional local server: serves the files and lends its Sarvam key to visitors without one |
 | `site/` | The website: home, Styles, Docs and 404 pages, with their stylesheet, script, fonts and media |
 | `assets/` | Fonts and face-tracking models used by the editor |
 | `tests/` | Offline tests (`*.test.mjs`) and browser tests (`*.browser.js`) |
@@ -46,11 +46,13 @@ The code lives in three folders, and the files keep their names inside them.
 | Your video's audio (volume, mute, even loudness) | `editor/source-audio.js`, `editor/loudness-meter.js`, `editor/audio-levels.js` |
 | Face tracking and safe captions | `editor/vision-*.js`, `editor/caption-safety.js`, `editor/ai-caption-placement.js`, `assets/models/` |
 | Export | `editor/export-options.js`, `editor/frame-export.js` |
-| Sarvam key in the browser | `editor/sarvam-key.js` |
-| Local server and Sarvam proxy | `server/server.mjs`, `server/request-guard.mjs`, `server/ai-route.mjs`, `server/caption-placement-server.mjs` |
+| Sarvam key in the browser, and calls to Sarvam | `editor/sarvam-key.js`, `editor/sarvam-api.mjs` (shared with the server) |
+| Captions page rows, panel frames, font picker | `editor/caption-rows.js`, `editor/panel-frames.js`, `editor/font-picker.js` |
+| Optional local server | `server/server.mjs`, `server/request-guard.mjs`, `server/ai-route.mjs`, `server/caption-placement-server.mjs` |
 | Editor styles | `editor/style.css`, `editor/identity.css`, `editor/dark.css`, `editor/app-polish.css` |
+| Light and dark themes | `editor/theme.js`, `editor/theme-light.css` (light values for the colour tokens in `editor/dark.css`; a new fixed colour in the dark styles needs a light one here, and `tests/theme.browser.js` checks every visible label is readable in both themes) |
 | Website | `site/index.html`, `site/styles.html`, `site/docs.html`, `site/404.html`, `site/site.css`, `site/site.js`, `site/fonts/`, `site/media/` |
-| Tools | `tools/render-site-media.mjs`, `tools/build-style-pages.mjs`, `tools/subset-site-fonts.py` |
+| Tools | `tools/build-static.mjs` (static copy for Cloudflare Pages), `tools/render-site-media.mjs`, `tools/build-style-pages.mjs`, `tools/subset-site-fonts.py` |
 
 The pages keep their addresses (`/`, `/app`, `/docs`, `/styles`), so paths inside them such as `editor/studio.js` or `assets/models/...` resolve from the top of the repository.
 A script that loads a file relative to itself, like `editor/vision-worker.js` or a dynamic `import()`, uses `../` to reach the top.

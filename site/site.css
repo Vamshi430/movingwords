@@ -317,6 +317,23 @@ figure.style-card{margin:0}
 .footer-bottom a{color:var(--ink-2)}
 .wordmark{margin:8px 0 0;padding-bottom:.02em;font-size:clamp(80px,18.6vw,280px);font-weight:800;letter-spacing:-.07em;line-height:.8;text-align:center;color:var(--ink);user-select:none;white-space:nowrap}
 .wordmark .serif{color:var(--blue-text);font-weight:700;letter-spacing:-.02em}
+/* The letters ride a slow wave, left to right. Over the word it wiggles more, and the letter under the cursor most.
+   --wiggle (the word) and --boost (one letter) are registered so the change eases in instead of jumping.
+   site.js pauses the wave while the footer is off screen; reduced motion stops it (see the rule near the top). */
+@property --wiggle{syntax:'<number>';inherits:true;initial-value:1}
+@property --boost{syntax:'<number>';inherits:false;initial-value:1}
+.wordmark{--wiggle:1;transition:--wiggle .6s cubic-bezier(.2,.7,.2,1)}
+.wordmark>span{display:inline-block;transform-origin:50% 88%;--boost:1;transition:--boost .35s cubic-bezier(.2,.7,.2,1);
+ animation:wordmark-wave 3.4s ease-in-out infinite paused;animation-delay:calc((8 - var(--i)) * -.2s)}
+.wordmark.in-view>span{animation-play-state:running}
+.wordmark:has(>span:hover){--wiggle:2.4}
+.wordmark>span:hover{--boost:1.7}
+@keyframes wordmark-wave{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 25%{transform:translateY(calc(var(--wiggle) * var(--boost) * -.013em)) rotate(calc(var(--wiggle) * var(--boost) * -1.1deg))}
+ 50%{transform:translateY(calc(var(--wiggle) * var(--boost) * -.026em)) rotate(0)}
+ 75%{transform:translateY(calc(var(--wiggle) * var(--boost) * -.013em)) rotate(calc(var(--wiggle) * var(--boost) * 1.1deg))}
+}
 
 /* Reveal on scroll */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}

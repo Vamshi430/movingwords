@@ -52,21 +52,32 @@ Everything else works without a key.
 - **In the browser:** click **Add Sarvam key** in the editor and paste your key. It is saved in that browser only.
 - **On the server:** put the key in `.env` as `SARVAM_API_KEY` and restart. A key added in the browser still takes priority.
 
-To get a key, sign up on the [Sarvam dashboard](https://indus.sarvam.ai/key-management) and create one under **API Keys**; new accounts get free credits.
+To get a key, sign up on the [Sarvam dashboard](https://indus.sarvam.ai/key-management) and create one under **API Keys**; new accounts get 100 free credits, about 200 minutes of transcription.
 Each feature runs only when you click its button.
 The docs page (`/docs` on your running copy) walks through it step by step, and [this 30-second video](site/media/sarvam-key.mp4) shows the whole thing.
 
 ### Hosting it for others
 
-Run Wordroom behind your own HTTPS reverse proxy, set `WORDROOM_PUBLIC_HOSTS` to your domain and `TRUST_PROXY=1`, and leave `SARVAM_API_KEY` empty so each visitor uses their own key.
-Every key and visitor address is rate limited.
+Wordroom can be hosted as plain files, with no server: the editor sends each visitor's own Sarvam key straight to Sarvam from the browser.
+Cloudflare Pages hosts it free on a `pages.dev` address, no domain needed:
+
+```sh
+npm ci
+npx wrangler login
+npm run deploy:pages
+```
+
+`npm run build:static` on its own writes the site to `dist/` for any other static host (Netlify, GitHub Pages).
+
+To run the Node server for others instead, for example to share one Sarvam key with your team, put it behind your own HTTPS reverse proxy and set `WORDROOM_PUBLIC_HOSTS` to your domain and `TRUST_PROXY=1`.
+Requests that use the server's key are rate limited per key and visitor address.
 All settings are listed in [`.env.example`](.env.example).
 
 ## Privacy
 
 - Preview, face detection and export run in the browser. Your video is never uploaded.
-- Transcription sends 16 kHz mono audio to Sarvam through the Wordroom server; the AI placement feature sends caption text and timings only.
-- A key added in the browser is sent with each AI request; the server passes it to Sarvam and never stores or logs it. A key in `.env` never reaches the browser.
+- Transcription sends 16 kHz mono audio straight from the browser to Sarvam; the AI placement feature sends caption text and timings only.
+- A key added in the browser goes straight to Sarvam with each AI request; no Wordroom server sees it. A key in `.env` never reaches the browser.
 - The website and editor load nothing from third parties, except the caption fonts you pick, which come from Google Fonts.
 - No accounts, no analytics, no cookies.
 

@@ -75,9 +75,7 @@ $('transcribe').onclick=async()=>{
    const wav=await extractSpeechChunk(M,track,from,end,signal);
    const pcm=new Int16Array((await wav.arrayBuffer()).slice(44)),samples=Float32Array.from(pcm,v=>v/32768);
    sttStep('Sarvam is transcribing');
-   const params=new URLSearchParams({language:settings.sttLanguage,mode:settings.sttMode});
-   const response=await fetch('/api/transcribe?'+params,{method:'POST',headers:{'Content-Type':'audio/wav','X-Wordroom-Request':'1',...sarvamKeyHeaders()},body:wav,signal});const data=await response.json().catch(()=>({}));
-   if(!response.ok){handleSarvamKeyError(data);throw Error(data.error||'Transcription failed');}
+   const data=await sarvamTranscribe(wav,{language:settings.sttLanguage,mode:settings.sttMode,duration:end-from,signal});
    generated.push(...transcriptionCaptions(data,mr.start+from-mr.input,end-from,samples));
    sttProgress.partTimes.push((performance.now()-sttProgress.partStart)/1000);sttProgress.done++;
   }

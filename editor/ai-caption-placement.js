@@ -42,8 +42,7 @@ async function generateCaptionPlacement(){
  captionPlacementBusy=true;$('generatePlacement').disabled=true;$('generatePlacement').textContent='Analyzing…';$('placementStatus').classList.add('working');$('placementStatus').textContent='Finding keywords…';$('applyPlacement').hidden=true;
  try{
   if(!await ensureSarvamKey('Add your Sarvam API key to use AI placement.'))throw Error('Add your Sarvam key to use AI placement.');
-  const response=await fetch('/api/caption-placement',{method:'POST',headers:{'Content-Type':'application/json','X-Wordroom-Request':'1',...sarvamKeyHeaders()},body:JSON.stringify({words:input.words,duration:input.duration})});
-  const result=await response.json().catch(()=>({}));if(!response.ok){handleSarvamKeyError(result);throw Error(result.error||'Placement failed.');}
+  let result;try{result=await sarvamPlacement(input.words,input.duration);}catch(error){throw Error((error.message||'Placement failed.')+' Existing captions are unchanged.');}
   const ids=new Set(input.words.map(w=>w.id));
   if(!Array.isArray(result.keywords)||result.keywords.length>Math.ceil(input.words.length*.2)||result.keywords.some(id=>!ids.has(id)))throw Error('Invalid keyword plan. Existing captions are unchanged.');
   if(exporting||signature!==captionPlacementSignature())throw Error('Captions changed. Generate again.');

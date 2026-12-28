@@ -1,0 +1,102 @@
+/* Light theme for the editor, on data-theme="light" (set before paint from the saved choice or the
+   system setting; see the first script in app.html and editor/theme.js). Loaded last.
+   The editor's base styles are dark. This file gives the shared tokens their light values, then
+   restyles the places where the dark styles use a fixed colour instead of a token. Colours here
+   follow the website's light theme: warm white, ink and Wordroom blue. The preview canvas, caption
+   styles and style tiles are content and keep their own colours in both themes. */
+
+:root[data-theme=light]{
+ color-scheme:light;
+ --surface-base:#f2f0ea;--surface-panel:#ffffff;--surface-raised:#f7f6f2;--surface-hover:#ebe9e2;
+ --text-primary:#101114;--text-secondary:#45474e;--text-disabled:#64666d;
+ --border:#d3cfc5;--accent:#100dd8;--accent-fill:#100dd8;--on-accent:#ffffff;
+ --selection:#e4e4fc;--selection-border:#100dd8;
+ --line:#e4e1d9;--muted:var(--text-secondary);--panel:var(--surface-panel);
+ --theme-shadow:0 1px 2px rgb(16 17 20/.05),0 12px 32px rgb(16 17 20/.12);
+ color:var(--text-primary);background:var(--surface-base);
+}
+[data-theme=light] select{color-scheme:light}
+[data-theme=light] input[type=range],[data-theme=light] input[type=checkbox],[data-theme=light] input[type=radio],[data-theme=light] progress{accent-color:var(--accent)}
+[data-theme=light] :is(input,button,select,textarea,summary):focus-visible{outline-color:var(--accent)}
+
+/* Filled buttons: white type on blue */
+[data-theme=light] .primary{color:#fff!important}
+[data-theme=light] .primary:hover{background:#0c0aae!important}
+[data-theme=light] .primary:disabled{background:var(--surface-hover)!important;color:var(--text-disabled)!important}
+html[data-theme=light] body #editor #transcribe.working:disabled{color:#fff!important}
+html[data-theme=light] body #editor #transcribe.working::before{border-color:rgb(255 255 255/.4);border-top-color:#fff}
+html[data-theme=light] body #editor .rail button.active .step-no{color:#fff}
+html[data-theme=light] body #editor .rail button .step-done{border-color:#1b8a4b}
+[data-theme=light] .key-steps li>span,[data-theme=light] .key-dialog .key-video-toggle span{color:#fff}
+[data-theme=light] .setup-pick-icon{color:#fff}
+
+/* Selected and active states: soft blue with ink type, blue edges */
+[data-theme=light] :is(.rail button.active,.word.on,.caption-depth.on,.aspect-choices .active,.export-tabs button.active,.export-segments button.active,.preview-targets button[aria-pressed=true],#reelView[aria-pressed=true],#marqueeTool[aria-pressed=true]){background:var(--selection);color:var(--text-primary);border-color:var(--selection-border)}
+[data-theme=light] .caption.selected{box-shadow:inset 3px 0 0 var(--accent)}
+[data-theme=light] .caption.playing{box-shadow:inset 3px 0 var(--accent)}
+[data-theme=light] .template.active{box-shadow:0 0 0 1px var(--accent)}
+[data-theme=light] #captions .word.on{background:var(--accent-fill);color:#fff;box-shadow:none}
+[data-theme=light] #captions .template-drop-target,[data-theme=light] #captionTrack .template-drop-target{outline-color:var(--accent);box-shadow:inset 0 0 0 3px rgb(16 13 216/.18);background-color:var(--selection)}
+html[data-theme=light] body #editor .scope-switch button[aria-pressed=true]{background:var(--surface-panel);box-shadow:0 1px 2px rgb(16 17 20/.14)}
+[data-theme=light] .project-card-actions button:hover{background:var(--surface-hover)}
+
+/* Fixed dark borders in panels, sheets and the font sample */
+[data-theme=light] :is(#fontSample,.export-tabs,.export-segments,.export-meta,.transcription-controls){border-color:var(--border)}
+[data-theme=light] #ruler{box-shadow:0 1px var(--border)}
+[data-theme=light] #timelineScroll{scrollbar-color:#bdb9ae var(--surface-hover)}
+[data-theme=light] .panel-divider:hover:after,[data-theme=light] .panel-divider:focus-visible:after{background:var(--accent)}
+[data-theme=light] .timeline:focus-visible{outline-color:var(--accent)}
+[data-theme=light] .working::before{border-color:var(--border);border-top-color:var(--accent)}
+
+/* Library poster card */
+[data-theme=light] .library-stats .type-poster{background:var(--accent-fill);box-shadow:3px 4px 0 #0a0880}
+[data-theme=light] .library-stats .type-poster>span,[data-theme=light] .poster-words{color:rgb(255 255 255/.78)}
+[data-theme=light] .poster-words em{color:#fff}
+
+/* Timeline clips */
+[data-theme=light] .caption-clip{background:#dcdffa;border-color:#b9bff2;color:var(--text-primary)}
+[data-theme=light] .caption-clip.selected{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
+[data-theme=light] .caption-clip.playing{outline-color:var(--accent);background:#c6cbf6}
+[data-theme=light] .caption-clip.selected.playing{background:#0c0aae;color:#fff}
+[data-theme=light] .video-clip span{background:rgb(255 255 255/.9);color:var(--text-primary)}
+[data-theme=light] .video-clip.dragging{outline-color:#1d8a6d}
+[data-theme=light] .video-clip .clip-handle{background:rgb(29 138 109/.45)}
+[data-theme=light] .video-clip:hover .clip-handle{background:#1d8a6d}
+[data-theme=light] #captionMarquee{background:rgb(16 13 216/.1);border-color:var(--accent)}
+
+/* Menus and floating panels: light shadows */
+[data-theme=light] :is(.project-menu .menu-list,.smart-framing .sf-panel){box-shadow:var(--theme-shadow)}
+[data-theme=light] .template-drag-ghost .tdg-badge{box-shadow:var(--theme-shadow)}
+[data-theme=light] .template-drag-ghost .tdg-badge.ready{color:#fff}
+
+/* Sarvam key dialog and chip */
+[data-theme=light] .key-dialog::backdrop{background:rgb(16 17 20/.42)}
+[data-theme=light] .key-input:focus-within{box-shadow:0 0 0 3px rgb(16 13 216/.14)}
+[data-theme=light] .key-message{background:#fff5df;border-color:#ecc56f;color:#6e4600}
+[data-theme=light] .key-chip.ready{border-color:#7fcf9f;color:#17703f}
+[data-theme=light] .color-field input[type=color]::-webkit-color-swatch{border-color:rgb(16 17 20/.18)}
+[data-theme=light] .color-field input[type=color]::-moz-color-swatch{border-color:rgb(16 17 20/.18)}
+
+/* Theme toggle, in both themes */
+.theme-toggle{display:grid;place-items:center;flex:none;width:34px;height:34px;min-width:34px;min-height:34px!important;padding:0!important;border-radius:999px!important;border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer}
+.theme-toggle:hover{background:var(--surface-hover);color:var(--text-primary)}
+.theme-toggle svg{width:16px;height:16px}
+.theme-toggle .moon{display:none}
+[data-theme=dark] .theme-toggle .sun{display:none}
+[data-theme=dark] .theme-toggle .moon{display:block}
+.site-links .theme-toggle{margin:0 6px 0 4px}
+
+/* Preview area: the stage is light too; its labels and toolbar use the theme */
+:root[data-theme=light]{--wave-bg:#d3e9e2;--wave-fill:#2b7a66;--fill-button:#efede7;--fill-input:#f4f2ed}
+[data-theme=light] .stagehead{color:var(--text-secondary)}
+[data-theme=light] :is(.stagehead select,.stagehead button){background:var(--surface-panel);border-color:var(--border);color:var(--text-primary);color-scheme:light}
+[data-theme=light] :is(.stagehead select,.stagehead button):hover{background:var(--surface-hover)}
+[data-theme=light] .preview-footer{color:var(--text-secondary);border-color:var(--border)}
+[data-theme=light] .preview-footer .text-button{color:var(--accent)}
+[data-theme=light] #templates .template.active .variant-count{color:var(--accent)}
+
+/* Project library */
+[data-theme=light] .library h1 em{color:var(--text-primary)}
+[data-theme=light] .dropzone:after{color:#b4b0a6}
+[data-theme=light] .inspector-tabs button.active{color:var(--text-primary)}
+[data-theme=light] :is(.media-warning,.setup-warning){background:#fff5df;border-color:#ecc56f;color:#6e4600}

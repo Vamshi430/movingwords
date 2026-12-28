@@ -5,15 +5,19 @@ const originalPaintCaption=paintCaption;
 const legacyTemplateList=[...presets];
 const templateFontLoads=new Map();
 let templateLibraryFilter='all',galleryObserver=null,galleryAnimation=null,gallerySignature='';
-// colorModel 2: highlight, primary and secondary colours apply to every style (see refColorRoles).
-// Projects saved before it load as colorModel 1 and keep their look until a style is applied again.
-Object.assign(studioDefaults,{templateVariant:'',secondary:'#ff875d',lineSpacing:1,letterSpacing:0,wordSpacing:0,colorModel:2});
-Object.assign(settings,{templateVariant:'',secondary:'#ff875d',lineSpacing:1,letterSpacing:0,wordSpacing:0,colorModel:2});
+// colorModel 2: highlight, primary and secondary colours apply to every catalogue style (see refColorRoles).
+// colorModel 3: Wordroom's own styles also paint the word being spoken in the secondary (Current word) colour.
+// Projects saved before a model keep their look until a style is applied again or Current word is changed.
+// The secondary colour starts as the Words colour, so the spoken word looks the same until someone picks another.
+Object.assign(studioDefaults,{templateVariant:'',secondary:'#ffffff',lineSpacing:1,letterSpacing:0,wordSpacing:0,colorModel:3});
+Object.assign(settings,{templateVariant:'',secondary:'#ffffff',lineSpacing:1,letterSpacing:0,wordSpacing:0,colorModel:3});
 styleKeys.push('templateVariant','secondary','lineSpacing','letterSpacing','wordSpacing','colorModel');
 // Wordroom's own styles carry a natural word gap, like catalogue styles carry their defaultWordSpacing.
 const ORIGINAL_WORD_SPACING=4;
 function originalTemplateValues(id,animation){return {template:id,templateVariant:'',wordSpacing:ORIGINAL_WORD_SPACING,animation:animation==='template'?'pop':animation};}
-function applyOriginalTemplate(id){const values=originalTemplateValues(id,$('animation').value);for(const [key,value] of Object.entries(values))if(key!=='animation'||value!==$('animation').value)setStyle(key,value);}
+// Applying one of Wordroom's own styles: Current word starts equal to Words, so nothing changes until it is picked.
+function originalStyleValues(id,animation,textColor){return {...originalTemplateValues(id,animation),colorModel:3,secondary:textColor||'#ffffff'};}
+function applyOriginalTemplate(id){const values=originalStyleValues(id,$('animation').value,($('styleScope').value==='selected'?activeStyle():settings).textColor);for(const [key,value] of Object.entries(values))if(key!=='animation'||value!==$('animation').value)setStyle(key,value);}
 // Style groups, in catalogue order (the same groups as the website's Styles page):
 // expressive lockups up to Knockout (punch_line), motion presets from Hop Up (bounce_up) to Word Lift (slide_up_words), then subtitles.
 function referenceGroup(spec){const ids=referenceCatalogue.bases.map(b=>b.id),at=ids.indexOf(spec.variantOf||spec.id),end=ids.indexOf('punch_line'),motionStart=ids.indexOf('bounce_up'),motionEnd=ids.indexOf('slide_up_words');if(spec.id==='plain')return 'subtitles';if(at>=0&&at<=end)return 'expressive';if(at>=motionStart&&at<=motionEnd)return 'motion';return 'subtitles';}
@@ -35,6 +39,7 @@ async function initializeReferenceLibrary(){try{const response=await fetch('edit
 $('templateSearch').oninput=()=>{gallerySignature='';renderTemplates();};
 $('templateCollection').onchange=()=>{templateLibraryFilter=$('templateCollection').value;gallerySignature='';renderTemplates();};
 $('templateVariant').onchange=()=>{const spec=referenceCatalogue.byId.get($('templateVariant').value);if(spec)applyReferenceTemplate(spec);};
-for(const key of ['secondary','lineSpacing','letterSpacing','wordSpacing'])$(key).oninput=()=>{checkpoint();setStyle(key,key==='secondary'?$(key).value:Number($(key).value));};
-const originalExportVideo=exportVideo;exportVideo=async function(){for(const c of captions){const spec=referenceSpec({...settings,...c.style});if(spec)await ensureTemplateFonts(spec);}return originalExportVideo();};
+for(const key of ['secondary','lineSpacing','letterSpacing','wordSpacing'])$(key).oninput=()=>{checkpoint();setStyle(key,key==='secondary'?$(key).value:Number($(key).value));
+ // Picking Current word in an older project switches Wordroom's own styles to colour the spoken word.
+ if(key==='secondary'){const style=$('styleScope').value==='selected'?activeStyle():settings;if(!style.template?.startsWith('ref:')&&(style.colorModel||1)<3)setStyle('colorModel',3);}};
 initializeReferenceLibrary();

@@ -190,7 +190,7 @@ html body #editor label.field:has(>output):has(>input[type=range]){display:grid;
 html body #editor label.field:has(>output):has(>input[type=range])>input[type=range]{grid-column:1/-1;width:100%;margin-inline:0}
 html body #editor label.field:has(>output):has(>input[type=range])>output{grid-row:1;grid-column:2;font-size:var(--ui-12);font-variant-numeric:tabular-nums;color:var(--text-primary)}
 /* Phones: the key button shrinks to its status dot so the header never overlaps */
-@media(max-width:620px){html body header .header-actions .key-button{font-size:0;gap:0;width:34px;min-width:34px;padding:0;justify-content:center}html body header .project-menu>summary{padding:0 10px}}
+@media(max-width:620px){html body header :is(.header-actions,.site-links) .key-button{font-size:0;gap:0;width:34px;min-width:34px;padding:0;justify-content:center}html body header .project-menu>summary{padding:0 10px}html body header .site-links .theme-toggle{margin:0 4px}}
 html body header .header-actions #export{font-size:var(--ui-13);font-weight:600}
 html body #editor .apply-row{padding:0;margin:16px 0}
 
@@ -248,3 +248,148 @@ html body #editor #transcribe.working::before{border-color:color-mix(in srgb,var
 .template-drag-ghost .tdg-badge.ready{background:var(--accent-fill,#3453d8);border-color:transparent}
 .template-drag-ghost .tdg-badge[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.template-drag-ghost .tdg-card{transition:none}}
+
+/* Key card on the project library: shown until a Sarvam key is saved (editor/sarvam-key.js). */
+.key-card{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:center;margin:0 0 30px;padding:18px 28px 18px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface-panel)}
+.key-card[hidden]{display:none}
+.key-card-video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#0e0f13;object-fit:cover}
+.key-card-body{min-width:0}
+.key-card .eyebrow{color:var(--accent);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.key-card h2{margin:8px 0 0;font-size:26px;line-height:1.15;letter-spacing:-.03em;font-weight:700;color:var(--text-primary)}
+.key-card p{margin:10px 0 0;max-width:560px;color:var(--text-secondary);font-size:14px;line-height:1.6}
+.key-card p a{color:var(--accent);font-weight:600}
+.key-card p b{color:var(--text-primary);font-weight:700}
+.key-card-actions{display:flex;align-items:center;gap:14px;margin-top:18px}
+.key-card-actions .primary{height:40px;padding:0 20px;border-radius:999px;font-size:13px;font-weight:700}
+.key-card-actions .text-button{font-size:13px}
+.key-card small{display:block;margin-top:12px;color:var(--text-disabled);font-size:12px;line-height:1.5}
+@media (max-width:820px){.key-card{grid-template-columns:1fr;gap:16px;padding:14px 14px 18px}.key-card-body{padding:0 4px}.key-card h2{font-size:22px}}
+.key-card-media{position:relative}
+.key-card-play{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:9px;height:38px;min-height:38px!important;padding:0 16px 0 6px;border-radius:999px!important;border:0;background:#fff;color:#101114;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgb(0 0 0/.28);cursor:pointer}
+.key-card-play:hover{background:#f2f0ea}
+.key-card-play span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent-fill)}
+.key-card-play span::after{content:'';margin-left:3px;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent #fff}
+.key-card-play[hidden]{display:none}
+
+/* Video and Cut pages: fewer lines. Space separates the sections; buttons, the media card and cut rows are
+   filled instead of outlined, and number boxes sit slightly inset. The primary button keeps its blue. */
+html body #editor .source-panel .panel-title{border-bottom-color:transparent}
+html body #editor :is(#panel-media,#panel-cuts) button.wide:not(.primary){border-color:transparent;background:var(--fill-button)}
+html body #editor :is(#panel-media,#panel-cuts) button.wide:not(.primary):hover{background:var(--surface-hover)}
+html body #editor :is(#panel-media,#panel-cuts) input[type=number]{border-color:transparent;background:var(--fill-input)}
+html body #editor :is(#panel-media,#panel-cuts) input[type=number]:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+html body #editor #panel-media .media-card{border-color:transparent}
+html body #editor #panel-cuts .quiet-finder{border-top:0;border-bottom:0}
+html body #editor #panel-cuts .quiet-finder[open]{padding-bottom:4px}
+html body #editor #panel-cuts .cut-item{border-color:transparent;background:var(--fill-button)}
+html body #editor #panel-cuts .cut-item button{border-color:transparent;background:transparent;color:var(--accent);font-weight:600}
+html body #editor #panel-cuts .cut-item button:hover{background:var(--surface-hover)}
+
+/* A video the browser can't play: said in New project and under the media card (editor/frame-export.js). */
+.media-warning,.setup-warning{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#f2b84b1f;border:1px solid #f2b84b55;color:#ffd98f;font-size:12px;line-height:1.5}
+.media-warning[hidden],.setup-warning[hidden]{display:none}
+
+/* Font picker (editor/font-picker.js): one button; the list opens under it with search at the top. */
+.font-picker{margin:6px 0 12px}
+.font-picker-button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:40px!important;padding:0 12px!important;border:1px solid var(--border)!important;border-radius:8px;background:var(--fill-input)!important;color:var(--text-primary)!important;font-size:16px!important;text-align:left;cursor:pointer}
+.font-picker-button:hover{border-color:var(--text-secondary)!important}
+.font-picker-button[aria-expanded=true]{border-color:var(--accent)!important}
+.font-picker-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.font-picker-chevron{flex:none;width:7px;height:7px;border:solid var(--text-secondary);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.font-picker-button[aria-expanded=true] .font-picker-chevron{transform:translateY(2px) rotate(225deg)}
+.font-picker-panel{position:fixed;z-index:80;display:grid;gap:6px;padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--surface-raised);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.font-picker-panel[hidden]{display:none}
+[data-theme=light] .font-picker-panel{box-shadow:var(--theme-shadow)}
+.font-picker-search{width:100%;min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-base);color:var(--text-primary);font:400 13px/1 'DM Sans',system-ui,sans-serif}
+.font-picker-search:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+.font-picker-list{overflow:auto;overscroll-behavior:contain;display:grid;gap:1px}
+.font-group-label{padding:10px 10px 4px;font:600 11px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+.font-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:38px!important;padding:0 10px!important;border:0!important;border-radius:8px;background:none!important;color:var(--text-primary)!important;text-align:left;cursor:pointer}
+.font-option.active{background:var(--surface-hover)!important}
+.font-option-preview{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px;line-height:1.3}
+.font-option-note{flex:none;font:400 12px/1 'DM Sans',system-ui,sans-serif;color:var(--text-secondary)}
+.font-option[aria-selected=true] .font-option-note::after{content:'✓';margin-left:8px;color:var(--accent);font-weight:700}
+.font-picker-empty{margin:0;padding:14px 10px;color:var(--text-secondary);font-size:13px}
+
+/* ===================================================================================
+   Panels as frames with gaps (his pick P1, 2026-12-28, after Premiere Pro and After Effects):
+   each panel is a rounded frame on a darker background with 6 px between frames, so no lines
+   are needed between or inside panels. The frame being worked in gets a faint outline
+   (editor/panel-frames.js). panel-resize.js puts the resize handles in the middle of the gaps.
+   =================================================================================== */
+:root{--app-bg:#08090b;--stage-bg:#141519}
+:root[data-theme=light]{--app-bg:#e3e0d7;--stage-bg:#f2f0ea}
+body:not(.in-library){background:var(--app-bg)}
+body:not(.in-library) header{border-bottom-color:transparent}
+html body #editor{gap:6px;padding:6px;background:var(--app-bg);box-sizing:border-box}
+html body #editor>:is(.rail,.source-panel,.stage,.inspector,.timeline){border:0!important;border-radius:10px}
+html body #editor>.stage{background:var(--stage-bg)}
+html body #editor>.stage .preview-footer{background:transparent}
+html body #editor>.frame-active{outline:1px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:-1px}
+/* No lines inside the frames either */
+html body #editor :is(.transport,.timeline-footer,.track-labels,.inspector-tabs,.panel-title,.stagehead,.preview-footer){border-color:transparent!important}
+html body #editor .inspector-tabs button{position:relative}
+html body #editor .inspector-tabs button.active{border-color:transparent;box-shadow:none;color:var(--text-primary)}
+html body #editor .inspector-tabs button.active::after{content:'';position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;background:var(--accent)}
+html body #editor :is(.more-options,.quiet-finder,.paste-transcript){border-top:0!important;border-bottom:0!important}
+html body #editor #ruler{box-shadow:none}
+html body #editor .panel-divider.x:after{left:3px}
+
+/* ===================================================================================
+   Captions page as rows (his pick C1): one line per caption, its time then its words, with
+   highlighted words in colour. Only the selected row opens: text box, word chips, Behind,
+   start and end as blue values, play and delete. Transcribe is a plain section; the transcript
+   folds into "Paste a transcript" (editor/caption-rows.js).
+   =================================================================================== */
+html body #editor .transcription-controls{border:0;padding:0;margin:0 0 14px;background:none}
+html body #editor .transcription-controls .sectionhead{margin:0 0 8px}
+html body #editor .transcription-controls select{border-color:transparent;background:var(--fill-input)}
+html body #editor #sttKey{height:auto;min-height:0!important;padding:0;border:0;background:none;color:var(--accent);font-size:var(--ui-12);font-weight:600}
+html body #editor #sttKey.ready{color:#5fd38a}
+[data-theme=light] html body #editor #sttKey.ready,html[data-theme=light] body #editor #sttKey.ready{color:#17703f}
+html body #editor .source-panel .panel-title .button{border-color:transparent;background:var(--fill-button)}
+html body #editor .paste-transcript{margin:0 0 4px}
+html body #editor .paste-transcript>summary{display:flex;align-items:center;justify-content:space-between;min-height:40px;list-style:none;cursor:pointer;font-size:var(--ui-13);font-weight:600;color:var(--text-primary)}
+html body #editor .paste-transcript>summary::-webkit-details-marker{display:none}
+html body #editor .paste-transcript>summary::after{content:'';width:7px;height:7px;border:solid var(--text-secondary);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+html body #editor .paste-transcript[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+html body #editor .paste-transcript[open]{padding-bottom:10px}
+html body #editor .paste-transcript textarea{border-color:transparent;background:var(--fill-input)}
+html body #editor .paste-transcript #generate{margin-top:8px}
+html body #editor #panel-captions>.sectionhead{margin:14px 0 4px}
+html body #editor #panel-captions>.sectionhead h3{font-size:var(--ui-12);font-weight:600;color:var(--text-secondary);letter-spacing:.02em}
+html body #editor .caption-add{min-height:0!important;padding:2px 4px;border:0;background:none;color:var(--accent);font-size:var(--ui-12);font-weight:600}
+/* Rows */
+html body #editor #captions{display:grid;gap:2px;margin:0 -8px}
+html body #editor #captions .caption{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:8px;row-gap:8px;align-items:baseline;margin:0;padding:7px 8px;border:0;border-radius:8px;background:transparent;box-shadow:none;cursor:pointer}
+html body #editor #captions .caption:hover{background:color-mix(in srgb,var(--surface-raised) 70%,transparent)}
+html body #editor #captions .caption>.cap-time{grid-column:1;grid-row:1;font:500 11px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+html body #editor #captions .caption>:not(.cap-time){grid-column:2;min-width:0}
+html body #editor #captions .caption.playing{background:transparent;box-shadow:inset 2px 0 var(--accent)}
+/* A row that isn't selected reads as a line of text; a click on it selects it. */
+html body #editor #captions .caption:not(.selected) .words{display:block;margin:0;line-height:1.6;pointer-events:none}
+html body #editor #captions .caption:not(.selected) .word{display:inline;min-height:0!important;margin:0 .3em 0 0;padding:0!important;border:0;border-radius:0;background:none!important;box-shadow:none!important;color:var(--text-primary);font-size:var(--ui-13);font-weight:400}
+html body #editor #captions .caption:not(.selected) .word.on{color:var(--accent);font-weight:700}
+html body #editor #captions .word.on::before{content:none}
+html body #editor #captions .caption:not(.selected) :is(.caption-depth,.times){display:none}
+/* The selected row opens */
+html body #editor #captions .caption.selected{background:var(--surface-raised);cursor:default}
+html body #editor #captions .caption.selected>input[type=text]{min-height:34px;padding:0 10px;border:0;border-radius:7px;background:var(--fill-input)}
+html body #editor #captions .caption.selected .words{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+html body #editor #captions .caption.selected .word{min-height:26px!important;padding:0 10px!important;border:0;border-radius:999px;background:var(--surface-hover);color:var(--text-primary);box-shadow:none}
+html body #editor #captions .caption.selected .word.on{background:var(--accent-fill);color:#fff;font-weight:700}
+html body #editor #captions .caption.selected .caption-depth{justify-self:start;min-height:24px!important;margin:0;padding:0 10px!important;border:0;border-radius:999px;background:var(--surface-hover);color:var(--text-secondary);font-size:var(--ui-12)}
+html body #editor #captions .caption.selected .caption-depth::before{content:'◐ ';}
+html body #editor #captions .caption.selected .caption-depth.on{background:var(--accent-fill);color:#fff;font-weight:700}
+html body #editor #captions .caption.selected .caption-depth.on::before{content:'✓ ';}
+html body #editor #captions .caption.selected .times{display:flex;flex-wrap:nowrap;align-items:center;gap:12px}
+/* Times read "1.26 → 2.52": the words start and end stay as the boxes' spoken labels. */
+html body #editor #captions .caption.selected .times{gap:8px}
+html body #editor #captions .caption.selected .times label{display:inline-flex;align-items:center;flex:none;margin:0;font-size:0;color:var(--text-secondary)}
+html body #editor #captions .caption.selected .times label:first-of-type::after{content:'→';margin-left:8px;font-size:12px}
+html body #editor #captions .caption.selected .times input{flex:none;width:40px;min-height:0!important;height:22px;padding:0;border:0;border-bottom:1px dotted var(--accent);border-radius:0;background:transparent;color:var(--accent);font:600 12px/22px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:left;appearance:textfield;-moz-appearance:textfield}
+html body #editor #captions .caption.selected .times input::-webkit-inner-spin-button,html body #editor #captions .caption.selected .times input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+html body #editor #captions .caption.selected .times input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html body #editor #captions .caption.selected .times button{min-width:28px;min-height:28px!important;padding:0;border:0;border-radius:6px;background:transparent;color:var(--text-secondary);font-size:15px;line-height:1}
+html body #editor #captions .caption.selected .times button:first-of-type{margin-left:auto}
+html body #editor #captions .caption.selected .times button:hover{background:var(--surface-hover);color:var(--text-primary)}

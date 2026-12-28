@@ -75,10 +75,23 @@ These timings are estimates, which is why every caption stays editable.
 SRT export retimes captions onto the kept timeline.
 Export choices live in `export-options.js`.
 
+## Sarvam requests
+
+`sarvam-api.mjs` holds the two Sarvam requests (speech to text with `saaras:v4`, and AI placement with `sarvam-105b`), the checks on what goes in and comes back, and what each failure means.
+The editor calls it straight from the browser with the visitor's own key; Sarvam accepts requests from any website, so no Wordroom server is involved and Wordroom can be hosted as static files.
+Visitors with no key of their own go through the Node server when it has a key in `.env`, and the server uses the same module.
+
+## Static hosting
+
+`tools/build-static.mjs` writes `dist/`: the pages at the top (`index.html`, `app.html`, `docs.html`, `styles.html`, `404.html`), the site, editor and models, the three browser libraries in `vendor/`, and `_headers` and `_redirects` for Cloudflare Pages.
+The editor copy is marked static, so it never asks for `/api/status`.
+
 ## The server
 
+The Node server is optional: it serves the same files locally (`npm start`) and lends its own Sarvam key to visitors who have none.
+
 - `server.mjs` maps `/`, `/app`, `/docs` and `/styles` to their pages, serves static files (never its own source files or `.env`), and exposes the API routes.
-- `request-guard.mjs` checks the `Host` and `Origin` headers, picks the Sarvam key (the visitor's `X-Sarvam-Key` first, then the server's own), and rate limits each key and visitor.
+- `request-guard.mjs` checks the `Host` and `Origin` headers, picks the Sarvam key (a visitor's `X-Sarvam-Key` from older pages first, then the server's own), and rate limits each key and visitor.
 - By default the server only answers on `127.0.0.1`. `WORDROOM_PUBLIC_HOSTS` and `TRUST_PROXY` open it up behind a reverse proxy.
 
 ## The website's media

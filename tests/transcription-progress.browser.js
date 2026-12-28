@@ -5,7 +5,7 @@ async () => {
  const check=(v,m)=>{if(!v)throw Error(m)},sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const until=async(ready,label,ms=5000)=>{const end=performance.now()+ms;while(performance.now()<end){const v=ready();if(v)return v;await sleep(50);}throw Error('Timed out: '+label);};
  const barWidth=()=>parseFloat($('transcriptionBar').style.width)||0;
- const pending=[];const results={};
+ const pending=[];const results={},directProblems=[];
  try{
   // 30 seconds of a quiet tone: two 25-second parts.
   const samples=Float32Array.from({length:30*16000},(_,i)=>.2*Math.sin(i/16000*2*Math.PI*220));
@@ -13,7 +13,9 @@ async () => {
   trimRange={start:0,end:sourceDuration()};cutRanges=[];showEditor();setPanel('captions');
   ensureSarvamKey=async()=>true;
   window.fetch=(url,options)=>{
-   if(!String(url).startsWith('/api/transcribe'))return oldFetch(url,options);
+   // With the visitor's key, each part goes straight to Sarvam from the browser.
+   if(!String(url).startsWith('https://api.sarvam.ai/speech-to-text'))return oldFetch(url,options);
+   const form=options.body;if(!(form instanceof FormData)||form.get('model')!=='saaras:v4'||!form.get('language_code')||!form.get('mode')||form.get('with_timestamps')!=='true'||!(form.get('file') instanceof Blob)||!options.headers?.['api-subscription-key'])directProblems.push('bad request');
    return new Promise((resolve,reject)=>{
     options.signal?.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')));
     pending.push(()=>resolve({ok:true,json:async()=>({transcript:'one two three',timestamps:{words:['one','two','three'],start_time_seconds:[.5,1.2,2],end_time_seconds:[1.1,1.9,3]}})}));
@@ -57,6 +59,7 @@ async () => {
   check($('transcriptionStatus').textContent==='Cancelled','Cancel status: '+$('transcriptionStatus').textContent);
   check($('transcriptionProgress').hidden&&$('transcribe').textContent==='Transcribe','Progress not cleared after cancel');
   results.cancelClears=true;
+  results.straightToSarvam=directProblems.length===0;
  }finally{
   transcriptionAbort?.abort();await until(()=>!transcriptionAbort,'cleanup',3000).catch(()=>{});
   window.fetch=oldFetch;ensureSarvamKey=oldEnsure;$('transcriptionStatus').textContent='';

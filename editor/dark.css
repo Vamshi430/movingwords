@@ -241,12 +241,15 @@ canvas#canvas{width:100%;height:100%;max-width:none;max-height:none;object-fit:c
  --text-primary:#ffffff;--text-secondary:#e0e4ed;--text-disabled:#a8afbd;
  --border:#596170;--accent:#a8bcff;--accent-fill:#3453d8;--on-accent:#111725;
  --selection:#294398;--selection-border:#a8bcff;
+ --wave-bg:#28443f;--wave-fill:#91cbb9;
+ --fill-button:#292c33;--fill-input:#121317;
  --line:var(--border);--muted:var(--text-secondary);--panel:var(--surface-panel);
  color:var(--text-primary);background:var(--surface-base);
 }
 body{color:var(--text-primary);background:var(--surface-base)}
 .primary{background:var(--accent-fill)!important;color:var(--text-primary)!important}
 .primary:hover{background:#2842b5!important}
+.play-controls button:not(.play){color:var(--text-secondary)}
 button:disabled{opacity:1;color:var(--text-disabled);background:var(--surface-panel);border-color:var(--border);cursor:not-allowed}
 .primary:disabled{background:var(--surface-raised)!important;color:var(--text-disabled)!important}
 input::placeholder,textarea::placeholder{color:var(--text-secondary);opacity:1}

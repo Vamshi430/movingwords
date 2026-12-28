@@ -86,9 +86,10 @@ function startMediaDrag(e,edge,clip){
 }
 paintWaveform=function(){
  const el=$('waveform'),w=$('timelineContent').clientWidth;el.width=Math.min(16000,Math.max(1,w));el.height=34;
- const c=el.getContext('2d'),r=mediaRange(),total=sourceDuration();
- c.fillStyle='#28443f';c.fillRect(r.start/total*el.width,0,(r.end-r.start)/total*el.width,34);
- c.fillStyle='#91cbb9';
+ const c=el.getContext('2d'),r=mediaRange(),total=sourceDuration(),css=getComputedStyle(el);
+ // Colours come from the theme (--wave-bg, --wave-fill), so the track follows light and dark.
+ c.fillStyle=css.getPropertyValue('--wave-bg').trim()||'#28443f';c.fillRect(r.start/total*el.width,0,(r.end-r.start)/total*el.width,34);
+ c.fillStyle=css.getPropertyValue('--wave-fill').trim()||'#91cbb9';
  if(!wavePeaks){c.font='10px sans-serif';c.fillText(sourceFile?'Audio':'Silent',r.start/total*el.width+10,22);return;}
  for(let x=0;x<el.width;x+=3){const t=x/el.width*total;if(t<r.start||t>=r.end)continue;const source=t-r.start+r.input,peak=wavePeaks[Math.min(wavePeaks.length-1,Math.floor(source/sourceSeconds*wavePeaks.length))],h=Math.max(1,Math.min(31,peak*110));c.fillRect(x,(34-h)/2,2,h);}
 };

@@ -11,7 +11,8 @@ async () => {
  check(split[1].start===3&&split[1].end===4,'Keyword timing drift');
  check(split.filter(c=>c.sfx).length===1,'Attached sound duplicated');
  check(split.flatMap(c=>c.words).map(w=>w.text).join(' ')===captions.flatMap(c=>c.words).map(w=>w.text).join(' '),'Words lost');
- window.fetch=async(url,...args)=>url==='/api/caption-placement'?{ok:true,json:async()=>({keywords:['w3']})}:realFetch(url,...args);
+ // With the visitor's key, AI placement asks Sarvam's chat model straight from the browser.
+ window.fetch=async(url,...args)=>String(url)==='https://api.sarvam.ai/v1/chat/completions'?{ok:true,json:async()=>({choices:[{finish_reason:'stop',message:{content:JSON.stringify({keywords:['w3']})}}]})}:realFetch(url,...args);
  await generateCaptionPlacement();check(!$('applyPlacement').hidden,'No apply action');
  const history=historyBack.length;applyCaptionPlacement();check(historyBack.length===history+1,'Not one undo checkpoint');
  check(captions[1].aiPlacement.keyword&&captions[1].style.behindSubject,'Behind subject not set');

@@ -8,10 +8,11 @@ Security fixes go into the latest release and the `main` branch.
 
 - `npm start` listens on `127.0.0.1` only, and the server rejects requests whose `Host` header is not that address or `localhost`.
 - Video preview, face detection, export and project storage all happen in the browser. Media is never uploaded.
-- A Sarvam key added in the editor is stored in that browser and sent with each AI request in the `X-Sarvam-Key` header. The server passes it to Sarvam and never stores or logs it.
+- A Sarvam key added in the editor is stored in that browser and sent with each AI request straight to Sarvam (`editor/sarvam-api.mjs`). No Wordroom server sees it.
 - A key in `.env` stays on the server and is never sent to the browser.
 
-To host Wordroom for other people, put it behind an HTTPS reverse proxy, list your domain in `WORDROOM_PUBLIC_HOSTS` and set `TRUST_PROXY=1`.
+Wordroom can be hosted as static files (`npm run build:static`), with no server at all.
+To host the Node server for other people instead, put it behind an HTTPS reverse proxy, list your domain in `WORDROOM_PUBLIC_HOSTS` and set `TRUST_PROXY=1`.
 Leave `SARVAM_API_KEY` empty on a public server, or every visitor's AI requests are paid with your key.
 The server checks hosts and origins, and rate limits each key and visitor address, but it has no accounts or authentication.
 

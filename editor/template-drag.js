@@ -24,7 +24,7 @@ function applyDroppedTemplate(id,index){
  const targets=templateDropCaptions(index);
  checkpoint();
  for(const caption of targets){
-  const values=spec?templateDefaults(spec):originalTemplateValues(id,activeStyleForDrop(caption).animation);
+  const values=spec?templateDefaults(spec):originalStyleValues(id,activeStyleForDrop(caption).animation,activeStyleForDrop(caption).textColor);
   caption.style={...caption.style,...values};
  }
  selected=index;if(targets.length===1){selectionAnchor=index;timelineSelection=new Set(targets);}

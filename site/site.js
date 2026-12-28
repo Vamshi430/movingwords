@@ -13,6 +13,12 @@
     });
   });
 
+  // The footer wordmark waves only while it is on screen.
+  const wordmark = $('.wordmark');
+  if (wordmark && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => wordmark.classList.toggle('in-view', entry.isIntersecting)).observe(wordmark);
+  } else if (wordmark) wordmark.classList.add('in-view');
+
   // Header border once the page scrolls.
   const header = $('.site-header');
   if (header) {

@@ -47,5 +47,5 @@ draw=function(){
  if(offlineRendering)return;
  previewSubject();const image=videoURL&&video.readyState>=2&&video.videoWidth?video:null;
  const subject=previewSubjectResult();
- renderStudioFrame(ctx,canvas.width,canvas.height,image,time,subject,exportRenderOptions?{...exportRenderOptions,animate:true}:{});
+ renderStudioFrame(ctx,canvas.width,canvas.height,image,time,subject,{});
 };
