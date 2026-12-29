@@ -265,6 +265,15 @@ figure.style-card{margin:0}
 .key-video{margin:18px 0 22px}
 .key-video video{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:#0e0f13}
 .key-video figcaption{margin-top:10px;color:var(--muted);font-size:14px}
+.steps-more{margin-top:34px;text-align:center}
+.chapters,.prose .chapters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.prose .chapters li{margin:0;font-size:inherit;line-height:1}
+.chapters button{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 5px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px/1 var(--sans);cursor:pointer;transition:border-color .15s,background .15s}
+.chapters button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue-soft);color:var(--blue-text);font-size:12px;font-weight:700}
+.chapters button:hover{border-color:var(--blue)}
+.chapters button.active{border-color:var(--blue);background:var(--blue-soft)}
+.chapters button.active b{background:var(--blue);color:#fff}
+.chapters button.loading{cursor:progress;opacity:.7}
 .maker{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;max-width:1000px}
 .maker-photo{display:block;width:clamp(150px,19vw,220px);aspect-ratio:1;padding:5px;border-radius:50%;background:conic-gradient(from 210deg,var(--blue),var(--red),#f5a524,var(--blue));transition:transform .25s}
 .maker-photo:hover{transform:rotate(-3deg) scale(1.02)}

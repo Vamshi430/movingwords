@@ -170,6 +170,32 @@
     }, {threshold: 0.35}).observe(framing);
   }
 
+  // Docs: the walkthrough's chapter buttons jump to their step and play from there.
+  const walkthrough = $('#walkthroughVideo');
+  if (walkthrough) {
+    const chapters = $$('.chapters button');
+    // Static hosts like Cloudflare Pages answer a video request whole, without byte ranges, so the browser cannot jump
+    // past what it has downloaded. The first chapter click fetches the video once and plays it from memory; after that
+    // every jump works.
+    let loaded = null;
+    const inMemory = () => loaded || (loaded = fetch(walkthrough.currentSrc || walkthrough.src).then((r) => r.blob()).then((blob) => new Promise((resolve) => {
+      walkthrough.addEventListener('loadedmetadata', resolve, {once: true});
+      walkthrough.src = URL.createObjectURL(blob);
+    })));
+    chapters.forEach((button) => button.addEventListener('click', async () => {
+      const t = Number(button.dataset.t) || 0;
+      button.classList.add('loading');
+      try { await inMemory(); } catch { loaded = null; } finally { button.classList.remove('loading'); }
+      walkthrough.currentTime = t;
+      walkthrough.play().catch(() => {});
+    }));
+    walkthrough.addEventListener('timeupdate', () => {
+      const now = walkthrough.currentTime;
+      const current = chapters.filter((button) => Number(button.dataset.t) <= now + 0.05).pop();
+      chapters.forEach((button) => button.classList.toggle('active', button === current));
+    });
+  }
+
   // Styles page: filter by group and search by name.
   const grid = $('#styleGrid');
   const search = $('#styleSearch');

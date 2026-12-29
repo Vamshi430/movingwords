@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- A how-to video on the Docs page shows the whole flow in about 80 seconds, from dropping in a video to the exported MP4, recorded in the real editor. Chapter buttons under it jump to each step, and the home page's How it works section links to it.
 - `npm run build:static` writes a static copy to `dist/` for any static host, and `npm run deploy` publishes it to Cloudflare Pages (free `pages.dev` address).
 - A light theme for the editor. It follows your system setting until you pick one with the new sun and moon button, and it shares that choice with the website.
 - The project library opens with a card that explains the Sarvam key and plays the how-to video, until a key is saved.

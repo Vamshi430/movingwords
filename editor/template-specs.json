@@ -1456,10 +1456,10 @@
       },
       "entrance": {
         "kind": "slide-up",
-        "durationMs": 400,
+        "durationMs": 340,
         "distanceEm": 0.35,
         "easing": "out",
-        "blur": true
+        "blur": false
       },
       "oneWordPerLine": true,
       "perWordAlign": [
@@ -1482,7 +1482,8 @@
         "pure",
         "kinetic",
         "energy"
-      ]
+      ],
+      "defaultYPct": 70
     },
     {
       "id": "ekdam",
