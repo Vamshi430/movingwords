@@ -1,0 +1,1249 @@
+{
+  "source": "Moving Words' own caption styles, made for Moving Words from Vamshi's reel typography (2026-12-29). Same format as template-specs.json; listed first in the editor as Moving Words originals.",
+  "templates": [
+    {
+      "id": "mw_behind",
+      "name": "Behind You",
+      "fontFamily": "'League Gothic', sans-serif",
+      "behindSubject": true,
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#f6f1e6"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "textTransform": "uppercase",
+        "letterSpacing": "0.01em",
+        "textShadow": "0 0.04em 0.4em rgba(0,0,0,0.35)"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "above",
+      "lockupRowSizeMul": [
+        0.46,
+        3.1,
+        0.46
+      ],
+      "lockupRowCss": {
+        "top": {
+          "fontFamily": "'Inter', sans-serif",
+          "fontWeight": 700,
+          "letterSpacing": "0.12em"
+        },
+        "bottom": {
+          "fontFamily": "'Inter', sans-serif",
+          "fontWeight": 700,
+          "letterSpacing": "0.12em"
+        }
+      },
+      "autoHighlightLongest": true,
+      "defaultHighlightRule": "longest",
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.25,
+        "durationMs": 420,
+        "easing": "out",
+        "blur": true
+      },
+      "defaultMaxWords": 4,
+      "defaultLineSpacing": 1.0,
+      "fontSizeMul": 2.6,
+      "defaultYPct": 34,
+      "previewWords": [
+        "this",
+        "changed",
+        "everything"
+      ],
+      "overHead": true,
+      "headOverlapPct": -11
+    },
+    {
+      "id": "mw_small_big_small",
+      "name": "Small Big Small",
+      "fontFamily": "'Inter', sans-serif",
+      "besideFace": true,
+      "sideSwingPct": 22,
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ffc21a"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600,
+        "textTransform": "lowercase",
+        "letterSpacing": "-0.02em",
+        "textShadow": "0 2px 12px rgba(0,0,0,0.55)"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "around",
+      "lockupRowSizeMul": [
+        0.95,
+        2.0,
+        0.95
+      ],
+      "lockupRowAlign": {
+        "top": "left",
+        "mid": "left",
+        "bot": "left"
+      },
+      "lockupRowCss": {
+        "middle": {
+          "fontWeight": 900,
+          "letterSpacing": "-0.035em"
+        }
+      },
+      "autoHighlightLongest": true,
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.35,
+        "durationMs": 300,
+        "easing": "out"
+      },
+      "defaultMaxWords": 4,
+      "defaultLineSpacing": 1.0,
+      "fontSizeMul": 2.1,
+      "defaultYPct": 42,
+      "previewWords": [
+        "nobody",
+        "talks",
+        "about",
+        "this"
+      ]
+    },
+    {
+      "id": "mw_packed",
+      "name": "Packed",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ff5a4e"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "textTransform": "lowercase",
+        "letterSpacing": "-0.04em",
+        "textShadow": "0 3px 18px rgba(0,0,0,0.5)"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "splitTwoLines": true,
+      "sizeByLineLength": true,
+      "splitRowAlign": [
+        "left",
+        "left"
+      ],
+      "wordAlign": "left",
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.2,
+        "durationMs": 260,
+        "easing": "out"
+      },
+      "defaultMaxWords": 5,
+      "defaultLineSpacing": 0.92,
+      "fontSizeMul": 3.0,
+      "defaultYPct": 64,
+      "previewWords": [
+        "build",
+        "it",
+        "before",
+        "you",
+        "are",
+        "ready"
+      ]
+    },
+    {
+      "id": "mw_side_block",
+      "name": "Side Block",
+      "fontFamily": "'Archivo', sans-serif",
+      "besideFace": true,
+      "sideSwingPct": 22,
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#121212",
+        "accent": "#e8361f"
+      },
+      "base": {
+        "color": "#121212",
+        "fontWeight": 700,
+        "textTransform": "uppercase",
+        "letterSpacing": "0.03em",
+        "textShadow": "none"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "around",
+      "lockupMetricPack": true,
+      "lockupRowSizeMul": [
+        0.78,
+        2.1,
+        0.78
+      ],
+      "lockupRowAlign": {
+        "top": "left",
+        "mid": "left",
+        "bot": "left"
+      },
+      "lockupRowCss": {
+        "middle": {
+          "fontWeight": 900,
+          "letterSpacing": "-0.01em"
+        }
+      },
+      "autoHighlightLongest": true,
+      "entrance": {
+        "kind": "slide-right",
+        "distanceEm": 0.3,
+        "durationMs": 280,
+        "easing": "out"
+      },
+      "defaultMaxWords": 4,
+      "defaultLineSpacing": 1.0,
+      "fontSizeMul": 1.9,
+      "defaultYPct": 45,
+      "previewWords": [
+        "zero",
+        "to",
+        "first",
+        "offer"
+      ],
+      "line": {
+        "background": "#f4f1ea",
+        "padding": "0.5em 0.65em",
+        "borderRadius": "0"
+      }
+    },
+    {
+      "id": "mw_quiet",
+      "name": "Quiet Line",
+      "fontFamily": "'Playfair Display', serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ff6b6b"
+      },
+      "base": {
+        "color": "{text}",
+        "fontStyle": "italic",
+        "fontWeight": 400,
+        "letterSpacing": "0.005em",
+        "textShadow": "0 1px 10px rgba(0,0,0,0.6)"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 700
+      },
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 420,
+        "easing": "out",
+        "blur": true
+      },
+      "defaultMaxWords": 7,
+      "defaultBoxWidthPct": 86,
+      "fontSizeMul": 1.8,
+      "defaultYPct": 78,
+      "previewWords": [
+        "and",
+        "that",
+        "night",
+        "I",
+        "decided"
+      ]
+    },
+    {
+      "id": "mw_one_line",
+      "name": "One Line",
+      "fontFamily": "'Playfair Display', serif",
+      "highlightFontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ff4d3d"
+      },
+      "base": {
+        "color": "{text}",
+        "fontStyle": "italic",
+        "fontWeight": 400,
+        "textShadow": "0 2px 12px rgba(0,0,0,0.55)"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontStyle": "normal",
+        "fontWeight": 900,
+        "letterSpacing": "-0.025em"
+      },
+      "highlightSizeMul": 1.06,
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.25,
+        "durationMs": 300,
+        "easing": "out"
+      },
+      "defaultMaxWords": 6,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 70,
+      "previewWords": [
+        "the",
+        "one",
+        "skill",
+        "that",
+        "pays"
+      ]
+    },
+    {
+      "id": "mw_chest",
+      "name": "Chest Line",
+      "fontFamily": "'Reddit Sans', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent",
+        "secondary"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ffc21a",
+        "secondary": "#ffffff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textTransform": "lowercase",
+        "letterSpacing": "-0.02em",
+        "textShadow": "0 2px 14px rgba(0,0,0,0.6)"
+      },
+      "active": {
+        "color": "{secondary}"
+      },
+      "activeScale": 1.06,
+      "highlight": {
+        "color": "{accent}"
+      },
+      "entrance": {
+        "kind": "fade",
+        "scaleFrom": 0.82,
+        "durationMs": 220,
+        "easing": "spring"
+      },
+      "defaultMaxWords": 4,
+      "fontSizeMul": 2.3,
+      "defaultYPct": 66,
+      "previewWords": [
+        "save",
+        "this",
+        "for",
+        "later"
+      ]
+    },
+    {
+      "id": "mw_struck",
+      "name": "Struck Out",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ff3b30"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "letterSpacing": "-0.015em",
+        "textShadow": "0 2px 12px rgba(0,0,0,0.55)"
+      },
+      "highlight": {},
+      "highlightFx": "strike",
+      "fxDelayMs": 220,
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 200,
+        "easing": "out"
+      },
+      "defaultMaxWords": 5,
+      "defaultWordSpacing": 6,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 64,
+      "previewWords": [
+        "degree",
+        "guarantees",
+        "a",
+        "job"
+      ]
+    },
+    {
+      "id": "mw_loop",
+      "name": "Red Loop",
+      "fontFamily": "'Reddit Sans', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ff3b30"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 12px rgba(0,0,0,0.55)"
+      },
+      "highlight": {
+        "fontWeight": 800
+      },
+      "highlightFx": "loop",
+      "fxDelayMs": 160,
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 200,
+        "easing": "out"
+      },
+      "defaultMaxWords": 4,
+      "defaultWordSpacing": 10,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 64,
+      "previewWords": [
+        "data",
+        "is",
+        "the",
+        "moat"
+      ]
+    },
+    {
+      "id": "mw_ruled",
+      "name": "Ruled",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#e8361f"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600,
+        "letterSpacing": "-0.015em",
+        "textShadow": "0 2px 10px rgba(0,0,0,0.55)"
+      },
+      "highlight": {
+        "fontWeight": 800
+      },
+      "highlightFx": "bar",
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.45,
+        "durationMs": 320,
+        "easing": "out"
+      },
+      "defaultMaxWords": 6,
+      "fontSizeMul": 2.1,
+      "defaultYPct": 70,
+      "previewWords": [
+        "what",
+        "nobody",
+        "tells",
+        "freshers"
+      ]
+    },
+    {
+      "id": "mw_word_mix",
+      "name": "Word Mix",
+      "fontFamily": "'Inter', sans-serif",
+      "highlightFontFamily": "'Playfair Display', serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#9cc3ff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 10px rgba(0,0,0,0.6)"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontStyle": "italic",
+        "fontWeight": 700
+      },
+      "highlightSizeMul": 1.22,
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 220,
+        "easing": "out"
+      },
+      "defaultMaxWords": 5,
+      "fontSizeMul": 2.1,
+      "defaultYPct": 72,
+      "previewWords": [
+        "find",
+        "your",
+        "first",
+        "internship"
+      ]
+    },
+    {
+      "id": "mw_slim",
+      "name": "Slim",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent",
+        "secondary"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#8ec5ff",
+        "secondary": "#ffffff"
+      },
+      "base": {
+        "color": "rgba(255,255,255,0.82)",
+        "fontWeight": 400,
+        "letterSpacing": "0",
+        "textShadow": "0 1px 6px rgba(0,0,0,0.7)"
+      },
+      "active": {
+        "color": "{secondary}"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 600
+      },
+      "entrance": {
+        "kind": "cut"
+      },
+      "defaultMaxWords": 8,
+      "defaultBoxWidthPct": 84,
+      "fontSizeMul": 1.6,
+      "defaultYPct": 82,
+      "previewWords": [
+        "most",
+        "people",
+        "quit",
+        "right",
+        "before",
+        "it",
+        "works"
+      ]
+    },
+    {
+      "id": "mw_tall_caps",
+      "name": "Tall Caps",
+      "fontFamily": "'League Gothic', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ffc21a"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "textTransform": "uppercase",
+        "letterSpacing": "0.02em",
+        "textShadow": "0 4px 18px rgba(0,0,0,0.5)"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.6,
+        "durationMs": 280,
+        "easing": "out",
+        "blur": true
+      },
+      "defaultMaxWords": 4,
+      "fontSizeMul": 3.4,
+      "defaultYPct": 62,
+      "previewWords": [
+        "four",
+        "years",
+        "one",
+        "decision"
+      ]
+    },
+    {
+      "id": "mw_note_print",
+      "name": "Note and Print",
+      "fontFamily": "'Caveat', cursive",
+      "highlightFontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ff4d3d"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 600,
+        "letterSpacing": "0.01em",
+        "textShadow": "0 2px 10px rgba(0,0,0,0.55)"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 900,
+        "textTransform": "uppercase",
+        "letterSpacing": "0.01em"
+      },
+      "highlightSizeMul": 0.82,
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 220,
+        "easing": "out"
+      },
+      "defaultMaxWords": 5,
+      "defaultWordSpacing": 6,
+      "fontSizeMul": 2.6,
+      "defaultYPct": 66,
+      "previewWords": [
+        "this",
+        "is",
+        "my",
+        "comeback"
+      ]
+    },
+    {
+      "id": "mw_chat",
+      "name": "Chat Bubble",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#5aa9ff"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 500,
+        "letterSpacing": "-0.005em"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 700
+      },
+      "line": {
+        "background": "rgba(38,42,49,0.94)",
+        "padding": "0.5em 0.75em",
+        "borderRadius": "0.95em"
+      },
+      "entrance": {
+        "kind": "fade",
+        "unit": "line",
+        "scaleFrom": 0.92,
+        "durationMs": 220,
+        "easing": "spring"
+      },
+      "defaultMaxWords": 7,
+      "defaultBoxWidthPct": 78,
+      "fontSizeMul": 1.9,
+      "defaultYPct": 74,
+      "previewWords": [
+        "bro",
+        "how",
+        "did",
+        "you",
+        "get",
+        "that",
+        "offer"
+      ]
+    },
+    {
+      "id": "mw_blue_label",
+      "name": "Blue Label",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#1b17e6"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "letterSpacing": "-0.015em",
+        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+      },
+      "highlight": {
+        "background": "{accent}",
+        "color": "#ffffff",
+        "padding": "0.06em 0.24em",
+        "borderRadius": "0",
+        "textShadow": "none"
+      },
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 200,
+        "easing": "out"
+      },
+      "defaultMaxWords": 5,
+      "defaultWordSpacing": 7,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 66,
+      "previewWords": [
+        "apply",
+        "before",
+        "the",
+        "deadline"
+      ]
+    },
+    {
+      "id": "mw_marker",
+      "name": "Marker",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ffd23f"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textTransform": "lowercase",
+        "letterSpacing": "-0.02em",
+        "textShadow": "0 2px 12px rgba(0,0,0,0.55)"
+      },
+      "highlight": {
+        "background": "{accent}",
+        "color": "#141414",
+        "padding": "0.03em 0.18em",
+        "textShadow": "none"
+      },
+      "highlightFx": "marker",
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 180,
+        "easing": "out"
+      },
+      "defaultMaxWords": 5,
+      "defaultWordSpacing": 7,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 66,
+      "previewWords": [
+        "write",
+        "this",
+        "down",
+        "now"
+      ]
+    },
+    {
+      "id": "mw_redacted",
+      "name": "Redacted",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ff4d3d"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 700,
+        "textTransform": "uppercase",
+        "letterSpacing": "0.03em",
+        "textShadow": "0 2px 10px rgba(0,0,0,0.5)"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "wordFx": "redact",
+      "entrance": {
+        "kind": "cut",
+        "unit": "line"
+      },
+      "defaultMaxWords": 5,
+      "defaultWordSpacing": 7,
+      "fontSizeMul": 2.1,
+      "defaultYPct": 64,
+      "previewWords": [
+        "they",
+        "never",
+        "tell",
+        "you",
+        "this"
+      ]
+    },
+    {
+      "id": "mw_light_heavy",
+      "name": "Light and Heavy",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ffdc91"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 300,
+        "textTransform": "lowercase",
+        "letterSpacing": "-0.02em",
+        "textShadow": "0 2px 12px rgba(0,0,0,0.55)"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 900,
+        "letterSpacing": "-0.035em"
+      },
+      "autoHighlightLongest": true,
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 300,
+        "easing": "out",
+        "blur": true
+      },
+      "defaultMaxWords": 4,
+      "fontSizeMul": 2.5,
+      "defaultYPct": 64,
+      "previewWords": [
+        "stay",
+        "disconnected",
+        "longer"
+      ]
+    },
+    {
+      "id": "mw_memoir",
+      "name": "Memoir",
+      "fontFamily": "'Fraunces', serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#f3e8d2",
+        "accent": "#ffdc91"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 400,
+        "letterSpacing": "0.005em",
+        "textShadow": "0 2px 16px rgba(0,0,0,0.55)"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontStyle": "italic",
+        "fontWeight": 600
+      },
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 480,
+        "easing": "out",
+        "blur": true
+      },
+      "defaultMaxWords": 7,
+      "defaultBoxWidthPct": 80,
+      "defaultLineSpacing": 1.2,
+      "fontSizeMul": 2.2,
+      "defaultYPct": 72,
+      "previewWords": [
+        "in",
+        "2018",
+        "I",
+        "had",
+        "nothing"
+      ]
+    },
+    {
+      "id": "mw_poster",
+      "name": "Poster Block",
+      "fontFamily": "'Archivo', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ff5a36"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "textTransform": "uppercase",
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 4px 20px rgba(0,0,0,0.45)"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "oneWordPerLine": true,
+      "justifyRows": true,
+      "perWordAlign": [
+        "left"
+      ],
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.5,
+        "durationMs": 300,
+        "easing": "out"
+      },
+      "defaultMaxWords": 4,
+      "defaultLineSpacing": 1.12,
+      "fontSizeMul": 3.0,
+      "defaultYPct": 66,
+      "previewWords": [
+        "make",
+        "it",
+        "look",
+        "easy"
+      ]
+    },
+    {
+      "id": "mw_tape",
+      "name": "Tape",
+      "fontFamily": "'Barlow Condensed', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#111111",
+        "accent": "#ffc21a"
+      },
+      "base": {
+        "color": "#111111",
+        "fontWeight": 800,
+        "fontStyle": "italic",
+        "textTransform": "uppercase",
+        "letterSpacing": "0.01em",
+        "background": "#f4f1ea",
+        "padding": "0.04em 0.26em",
+        "borderRadius": "0"
+      },
+      "highlight": {
+        "background": "{accent}",
+        "color": "#111111"
+      },
+      "entrance": {
+        "kind": "slide-right",
+        "distanceEm": 0.3,
+        "durationMs": 220,
+        "easing": "out"
+      },
+      "defaultMaxWords": 5,
+      "defaultWordSpacing": 5.6,
+      "fontSizeMul": 2.4,
+      "defaultYPct": 66,
+      "previewWords": [
+        "grid",
+        "guides",
+        "the",
+        "eye"
+      ]
+    },
+    {
+      "id": "mw_echo",
+      "name": "Echo",
+      "fontFamily": "'Archivo', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ff5a36"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textTransform": "uppercase",
+        "letterSpacing": "0.01em",
+        "textShadow": "0 3px 14px rgba(0,0,0,0.5)"
+      },
+      "highlight": {},
+      "highlightFx": "echo",
+      "autoHighlightLongest": true,
+      "entrance": {
+        "kind": "fade",
+        "durationMs": 200,
+        "easing": "out"
+      },
+      "defaultMaxWords": 4,
+      "defaultWordSpacing": 6,
+      "fontSizeMul": 2.3,
+      "defaultYPct": 64,
+      "previewWords": [
+        "again",
+        "and",
+        "again"
+      ]
+    },
+    {
+      "id": "mw_big_number",
+      "name": "Big Number",
+      "fontFamily": "'Inter', sans-serif",
+      "highlightFontFamily": "'League Gothic', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ffc21a"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "textTransform": "uppercase",
+        "letterSpacing": "0.06em",
+        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+      },
+      "highlight": {
+        "color": "{accent}",
+        "fontWeight": 400,
+        "letterSpacing": "0"
+      },
+      "lockupLongestMiddle": true,
+      "lockupOrder": "around",
+      "lockupRowSizeMul": [
+        0.55,
+        3.4,
+        0.55
+      ],
+      "autoHighlightLongest": true,
+      "defaultHighlightRule": "number",
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.3,
+        "durationMs": 320,
+        "easing": "out"
+      },
+      "defaultMaxWords": 4,
+      "defaultLineSpacing": 1.0,
+      "fontSizeMul": 1.8,
+      "defaultYPct": 64,
+      "previewWords": [
+        "5",
+        "internships",
+        "done"
+      ]
+    },
+    {
+      "id": "mw_two_voices",
+      "name": "Two Voices",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ff8a5c"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "-0.03em",
+        "textShadow": "0 2px 14px rgba(0,0,0,0.55)"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "splitTwoLines": true,
+      "splitRowAlign": [
+        "left",
+        "right"
+      ],
+      "splitRowCss": {
+        "bottom": {
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 700,
+          "letterSpacing": "-0.01em"
+        }
+      },
+      "entrance": {
+        "kind": "slide-up",
+        "distanceEm": 0.3,
+        "durationMs": 300,
+        "easing": "out"
+      },
+      "defaultMaxWords": 6,
+      "defaultBoxWidthPct": 80,
+      "defaultLineSpacing": 1.0,
+      "fontSizeMul": 2.6,
+      "defaultYPct": 64,
+      "previewWords": [
+        "work",
+        "hard",
+        "in",
+        "silence"
+      ]
+    },
+    {
+      "id": "mw_one_word",
+      "name": "One at a Time",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ffc21a"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 900,
+        "textTransform": "lowercase",
+        "letterSpacing": "-0.03em",
+        "textShadow": "0 3px 16px rgba(0,0,0,0.55)"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "onlyActive": true,
+      "entrance": {
+        "kind": "fade",
+        "scaleFrom": 0.7,
+        "durationMs": 180,
+        "easing": "spring"
+      },
+      "defaultMaxWords": 5,
+      "fontSizeMul": 3.2,
+      "defaultYPct": 66,
+      "previewWords": [
+        "one",
+        "word",
+        "at",
+        "a",
+        "time"
+      ]
+    },
+    {
+      "id": "mw_desi",
+      "name": "Desi Bold",
+      "fontFamily": "'Baloo 2', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#ffffff",
+        "accent": "#ffd84d"
+      },
+      "base": {
+        "color": "{text}",
+        "fontWeight": 800,
+        "letterSpacing": "0",
+        "WebkitTextStroke": "0.14em #111111",
+        "textShadow": "0 0.08em 0 #111111"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "entrance": {
+        "kind": "fade",
+        "scaleFrom": 0.85,
+        "durationMs": 200,
+        "easing": "spring"
+      },
+      "defaultMaxWords": 4,
+      "defaultWordSpacing": 6,
+      "fontSizeMul": 2.5,
+      "defaultYPct": 66,
+      "previewWords": [
+        "nijam",
+        "ga",
+        "cheppu"
+      ]
+    },
+    {
+      "id": "mw_name_tag",
+      "name": "Name Tag",
+      "fontFamily": "'Inter', sans-serif",
+      "colorSlots": [
+        "text",
+        "accent"
+      ],
+      "defaults": {
+        "text": "#121212",
+        "accent": "#e8361f"
+      },
+      "base": {
+        "color": "#121212",
+        "fontWeight": 700,
+        "letterSpacing": "-0.01em"
+      },
+      "highlight": {
+        "color": "{accent}"
+      },
+      "line": {
+        "background": "#f7f5f0",
+        "padding": "0.42em 0.7em",
+        "borderRadius": "0.14em"
+      },
+      "wordAlign": "left",
+      "entrance": {
+        "kind": "slide-right",
+        "unit": "line",
+        "distanceEm": 0.4,
+        "durationMs": 260,
+        "easing": "out"
+      },
+      "defaultMaxWords": 6,
+      "defaultBoxWidthPct": 70,
+      "fontSizeMul": 1.6,
+      "defaultXPct": -18,
+      "defaultYPct": 82,
+      "previewWords": [
+        "founder",
+        "at",
+        "moving",
+        "words"
+      ]
+    }
+  ]
+}

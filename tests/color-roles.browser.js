@@ -12,8 +12,8 @@ async () => {
  for(const spec of referenceCatalogue.templates.filter(s=>!s.variantOf)){
   await ensureTemplateFonts(spec);
   const base={...settings,...templateDefaults(spec),size:52,textX:50,position:50,animation:'template'};
-  const ref=render(base,1.9);
-  if(diff(ref,render({...base,accent:flip(base.accent)},1.9))<30)highlightIgnored.push(spec.name);
+  const ref=render(base,1.9),hlAt=spec.onlyActive?.6:1.9;// one-word styles: while the highlighted word is on screen
+  if(diff(render(base,hlAt),render({...base,accent:flip(base.accent)},hlAt))<30)highlightIgnored.push(spec.name);
   if(diff(ref,render({...base,textColor:flip(base.textColor)},1.9))<30)primaryIgnored.push(spec.name);
   const marksSpoken=spec.wordFill||(spec.active&&(spec.active.color||spec.active.background||spec.active.backgroundImage));
   if(marksSpoken&&!noSpokenColour.has(spec.id)){const mid=render(base,1.0);if(diff(mid,render({...base,secondary:flip(base.secondary)},1.0))<30&&diff(ref,render({...base,secondary:flip(base.secondary)},1.9))<30)secondaryIgnored.push(spec.name);}

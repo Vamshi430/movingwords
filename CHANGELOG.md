@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- 28 new Moving Words original styles, made from Vamshi's own reel typography, and the editor now opens on them (with the ten built-in styles; the catalogue styles are under All styles and More styles).
+  Behind You puts one big word over the speaker's head so the head covers its lower edge, and cuts the person out by itself. Small Big Small and Side Block sit in the space beside the face, alternating sides, or at chest height when a 9:16 crop leaves no room.
+  Struck Out, Red Loop and Ruled draw a red line through, a hand-drawn ring around or a thick bar under the highlighted word; Marker swipes a highlighter behind it; Echo stacks outline copies above it; Redacted starts every word under a white bar that wipes away as it is said.
+  Also Packed, Quiet Line, One Line, Chest Line, Word Mix, Slim, Tall Caps, Note and Print, Chat Bubble, Blue Label, Memoir, Big Number (a number in the line becomes huge), One at a Time, Light and Heavy, Poster Block (every row the same width), Tape, Two Voices, Desi Bold and Name Tag.
 - A how-to video on the Docs page shows the whole flow in about 80 seconds, from dropping in a video to the exported MP4, recorded in the real editor. Chapter buttons under it jump to each step, and the home page's How it works section links to it.
 - `npm run build:static` writes a static copy to `dist/` for any static host, and `npm run deploy` publishes it to Cloudflare Pages (free `pages.dev` address).
 - A light theme for the editor. It follows your system setting until you pick one with the new sun and moon button, and it shares that choice with the website.

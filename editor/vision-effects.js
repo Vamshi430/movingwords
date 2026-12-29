@@ -3,7 +3,9 @@ Object.assign(studioDefaults,{faceTracking:false,textTracking:false,behindSubjec
 Object.assign(settings,{faceTracking:false,textTracking:false,behindSubject:false,trackingSmooth:.65,subjectEdge:.5,subjectFeather:1.5});
 const visionState={worker:null,pending:new Map(),sequence:0,generation:0,latest:null,busy:false,error:'',lastRequest:-Infinity,missingSince:null};
 styleKeys.push('behindSubject');
-function captionBehindSubject(caption){return !!(caption?.style?.behindSubject??settings.behindSubject);}
+// A caption's own Behind setting wins; otherwise the project setting, otherwise the style itself (Behind You sits
+// behind the person by design, and its Behind button turns that off for one caption).
+function captionBehindSubject(caption){const own=caption?.style?.behindSubject;if(own!==undefined)return !!own;if(settings.behindSubject)return true;return !!(caption&&typeof referenceSpec==='function'&&referenceSpec({...settings,...caption.style})?.behindSubject);}
 function behindSubjectAt(at){const t=at-captionDelay();const caption=captions.find(c=>t>=c.start&&t<c.end);return !!caption&&captionBehindSubject(caption);}
 function needsSubjectMask(){return captions.some(captionBehindSubject);}
 function visionEnabled(){return settings.faceTracking||settings.textTracking||settings.safeCaptions||needsSubjectMask();}

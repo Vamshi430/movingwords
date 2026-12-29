@@ -16,7 +16,7 @@ async () => {
  const styles=[];
  for(const spec of referenceCatalogue.templates){await ensureTemplateFonts(referenceCatalogue.byId.get(spec.variantOf)||spec);await ensureTemplateFonts(spec);
   const marks=spec.wordFill||(spec.active&&(spec.active.color||spec.active.background||spec.active.backgroundImage));
-  styles.push({name:spec.name+(spec.variantOf?' ('+spec.id+')':''),style:{...settings,...templateDefaults(spec),size:52,textX:50,position:50},spoken:!!marks&&!noSpokenColour.has(spec.variantOf||spec.id)&&!noSpokenColour.has(spec.id)});}
+  styles.push({name:spec.name+(spec.variantOf?' ('+spec.id+')':''),style:{...settings,...templateDefaults(spec),size:52,textX:50,position:50},spoken:!!marks&&!noSpokenColour.has(spec.variantOf||spec.id)&&!noSpokenColour.has(spec.id),oneWord:!!spec.onlyActive});}
  // The built-in styles colour the word being spoken (colour version 3). Applied fresh, Current word equals Words,
  // so they look exactly as before until another colour is picked; projects saved on version 2 keep their old look.
  const unchangedByDefault=[],oldProjectsUnchanged=[];
@@ -30,17 +30,18 @@ async () => {
  if(unchangedByDefault.length)throw Error('Looks different by default: '+unchangedByDefault.join(', '));
  if(oldProjectsUnchanged.length)throw Error('Old projects change: '+oldProjectsUnchanged.join(', '));
  const missed={words:[],highlight:[],spoken:[]};let checks=0;
- const check=(label,style,words,spoken)=>{
-  const ref=render(style,words,1.9);
-  if(diff(ref,render({...style,accent:flip(style.accent)},words,1.9))<30)missed.highlight.push(label);
+ // One-word styles show only the word being spoken, so their highlight is checked while the highlighted word is on screen.
+ const check=(label,style,words,spoken,oneWord)=>{
+  const ref=render(style,words,1.9),hlAt=oneWord?.6:1.9,hlRef=oneWord?render(style,words,hlAt):ref;
+  if(diff(hlRef,render({...style,accent:flip(style.accent)},words,hlAt))<30)missed.highlight.push(label);
   if(diff(ref,render({...style,textColor:flip(style.textColor)},words,1.9))<30)missed.words.push(label);
   if(spoken){const mid=render(style,words,1.0);if(diff(mid,render({...style,secondary:flip(style.secondary)},words,1.0))<30&&diff(ref,render({...style,secondary:flip(style.secondary)},words,1.9))<30)missed.spoken.push(label);}
   checks++;
  };
  try{
   for(const s of styles){
-   for(const font of fonts)check(s.name+' · '+(font?font.split(',')[0].replace(/"/g,''):'own font'),font?{...s.style,font,fontOverride:true}:s.style,latin,s.spoken);
-   check(s.name+' · Telugu',{...s.style,font:'"Noto Sans Telugu", sans-serif',fontOverride:true},telugu,s.spoken);
+   for(const font of fonts)check(s.name+' · '+(font?font.split(',')[0].replace(/"/g,''):'own font'),font?{...s.style,font,fontOverride:true}:s.style,latin,s.spoken,s.oneWord);
+   check(s.name+' · Telugu',{...s.style,font:'"Noto Sans Telugu", sans-serif',fontOverride:true},telugu,s.spoken,s.oneWord);
   }
  }finally{restoreSnapshot(original);}
  const report=Object.entries(missed).filter(([,v])=>v.length).map(([k,v])=>k+' colour ignored in '+v.length+': '+v.slice(0,12).join(', ')+(v.length>12?' …':''));

@@ -65,7 +65,9 @@ function aiCaptionPlacementStyle(W,H,caption,style,face,p){
 }
 function captionRenderPlacement(W,H,caption,style,face,p){
  const placed=aiCaptionPlacementStyle(W,H,caption,style,face,p);
- return safeCaptionPlacement(W,H,caption,placed,caption.aiPlacement?.keyword&&style.behindSubject?null:face,p);
+ // Styles made to sit behind the person (Behind You) overlap the head on purpose, so they are not moved off the face.
+ const behindByStyle=typeof referenceSpec==='function'&&referenceSpec(style)?.behindSubject&&captionBehindSubject(caption);
+ return safeCaptionPlacement(W,H,caption,placed,(caption.aiPlacement?.keyword&&style.behindSubject)||behindByStyle?null:face,p);
 }
 const placementSetStyle=setStyle;
 setStyle=function(key,value){

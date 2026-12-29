@@ -45,7 +45,8 @@ Small settings (the Sarvam key, theme, panel sizes, folds) live in `localStorage
 Preview, style thumbnails and export all draw through the same functions, so what you see is what you export.
 
 - `scene-renderer.js` (`renderStudioFrame`) draws one output frame: the source frame with its transform, then the captions.
-- `template-renderer.js` lays out and animates a caption on a Canvas from a declarative style in `template-specs.json`.
+- `template-renderer.js` lays out and animates a caption on a Canvas from a declarative style in `movingwords-styles.json` (Moving Words' own styles, listed first) or `template-specs.json` (the catalogue).
+  Highlight marks (`highlightFx`: strike, loop, bar, marker, echo) and redaction (`wordFx`) are drawn here; `besideFace` and `overHead` styles are placed from the face box in `scene-renderer.js`, and `behindSubject` styles go behind the person by default (`captionBehindSubject`).
   `refColorRoles` maps the three colour controls onto every style: Words, Highlighted words and Current word.
 - `studio.js` (`paintCaption`) draws the ten Moving Words original styles.
 - `caption-safety.js` measures the space a caption actually covers, across its animation, and moves it inside the frame and off the detected face.

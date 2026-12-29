@@ -58,6 +58,9 @@ Since 2026-12-29 every style uses Moving Words' own fonts and colours, and is sh
 Moving Words is an independent project and is not affiliated with or endorsed by Fluxocut.
 The Canvas renderer that draws these styles (`editor/template-renderer.js`) is this project's own code.
 
+The styles in `editor/movingwords-styles.json` (Behind You, Small Big Small and the other Moving Words originals) are not from that catalogue.
+They were made for Moving Words from the author's own reel typography and are covered by this project's licence.
+
 ### Test fixture
 
 - `tests/fixtures/portrait.jpg`

@@ -8,6 +8,8 @@ async () => {
  const layouts=specs.map(spec=>{const style={...settings,...templateDefaults(spec)};return {spec,style,layout:refLayout(context,720,1280,c,spec,style,time-captionDelay(),false)};});
  await toggleWordHighlight(c,2,chip);check(time===.9,'Highlight moved playhead');check(c.words[2].highlight,'Highlight not set');check(captions.find(v=>time-captionDelay()>=v.start&&time-captionDelay()<v.end)===c,'Visible group changed');check($('captions').firstElementChild.querySelectorAll('.word')[2]===chip,'Caption editor rebuilt');
  let checked=0,reflowed=0;for(const {spec,style,layout} of layouts){const after=refLayout(context,720,1280,c,spec,style,time-captionDelay(),false);
+ // One-word styles have a single slot, the word at the playhead: highlighting another word must not change it.
+ if(spec.onlyActive){check(after.items.length===1&&after.items[0].i===layout.items[0].i,'One-word slot changed: '+spec.name);checked++;continue;}
  check(after.items.map(v=>v.i).join()===layout.items.map(v=>v.i).join(),'Word slots changed: '+spec.name);
  const donor=layout.items.reduce((best,item)=>!best||item.size>best.size+.001||(Math.abs(item.size-best.size)<.001&&item.highlight&&!best.highlight)?item:best,null);
  check(after.items.find(v=>v.i===2).size===donor.size,'Emphasis size not transferred: '+spec.name);
