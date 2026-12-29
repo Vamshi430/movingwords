@@ -65,7 +65,8 @@ header .header-actions .key-button:hover{background:var(--surface-hover)}
 :root{--ui-11:11px;--ui-12:12px;--ui-13:13px;--ui-16:16px;--ui-control:32px;--ui-compact:28px;--ui-radius:8px;--ui-gap:12px}
 html body #editor,html body header{font-size:var(--ui-13)}
 /* Base controls */
-html body #editor :is(button,.button,select),html body header :is(button,.button){font-size:var(--ui-13);min-height:var(--ui-control);border-radius:var(--ui-radius)}
+/* The brand is a button too, but keeps its own size (identity.css). */
+html body #editor :is(button,.button,select),html body header :is(button,.button):not(.brand){font-size:var(--ui-13);min-height:var(--ui-control);border-radius:var(--ui-radius)}
 html body #editor :is(input[type=text],input[type=number],input[type=search],input:not([type]),textarea){font-size:var(--ui-13)}
 html body #editor :is(input[type=text],input[type=number],input[type=search],input:not([type])){min-height:var(--ui-control)}
 html body #editor input[type=number]{font-variant-numeric:tabular-nums}
@@ -393,3 +394,12 @@ html body #editor #captions .caption.selected .times input:focus-visible{outline
 html body #editor #captions .caption.selected .times button{min-width:28px;min-height:28px!important;padding:0;border:0;border-radius:6px;background:transparent;color:var(--text-secondary);font-size:15px;line-height:1}
 html body #editor #captions .caption.selected .times button:first-of-type{margin-left:auto}
 html body #editor #captions .caption.selected .times button:hover{background:var(--surface-hover);color:var(--text-primary)}
+
+/* The name is the brand's last span, which an old style.css rule would make light and grey. */
+header .brand .brand-name{font-weight:inherit;color:inherit}
+/* Phones: with a project open the header needs its room for the buttons, so the brand shows only its mark
+   (still the button home). The library shows the full name. */
+@media(max-width:620px){
+ header .brand .brand-name{display:inline}
+ header:has(.header-actions:not([hidden])) .brand .brand-name{display:none}
+}

@@ -2,7 +2,7 @@
    system setting; see the first script in app.html and editor/theme.js). Loaded last.
    The editor's base styles are dark. This file gives the shared tokens their light values, then
    restyles the places where the dark styles use a fixed colour instead of a token. Colours here
-   follow the website's light theme: warm white, ink and Wordroom blue. The preview canvas, caption
+   follow the website's light theme: warm white, ink and Moving Words blue. The preview canvas, caption
    styles and style tiles are content and keep their own colours in both themes. */
 
 :root[data-theme=light]{

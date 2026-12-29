@@ -5,23 +5,23 @@ import {createGuard,createLimiter,keyFingerprint,parseHosts,requestKey} from '..
 const req=(headers={},remoteAddress='10.0.0.1')=>({headers,socket:{remoteAddress}});
 
 test('local hosts are always allowed; public hosts only when configured',()=>{
- const guard=createGuard({port:4318,publicHosts:parseHosts(' Wordroom.Example.com, www.wordroom.example.com ')});
+ const guard=createGuard({port:4318,publicHosts:parseHosts(' MovingWords.Example.com, www.movingwords.example.com ')});
  assert.equal(guard.hostAllowed('127.0.0.1:4318'),true);
  assert.equal(guard.hostAllowed('localhost:4318'),true);
- assert.equal(guard.hostAllowed('wordroom.example.com'),true);
- assert.equal(guard.hostAllowed('WORDROOM.EXAMPLE.COM'),true);
+ assert.equal(guard.hostAllowed('movingwords.example.com'),true);
+ assert.equal(guard.hostAllowed('MOVINGWORDS.EXAMPLE.COM'),true);
  assert.equal(guard.hostAllowed('evil.test'),false);
  assert.equal(guard.hostAllowed('127.0.0.1:9999'),false);
- assert.equal(createGuard({port:4318}).hostAllowed('wordroom.example.com'),false);
+ assert.equal(createGuard({port:4318}).hostAllowed('movingwords.example.com'),false);
 });
 
 test('origin must match the host; https is accepted only for public hosts',()=>{
- const guard=createGuard({port:4318,publicHosts:['wordroom.example.com']});
+ const guard=createGuard({port:4318,publicHosts:['movingwords.example.com']});
  assert.equal(guard.originAllowed(req(),'127.0.0.1:4318'),true);
  assert.equal(guard.originAllowed(req({origin:'http://127.0.0.1:4318'}),'127.0.0.1:4318'),true);
  assert.equal(guard.originAllowed(req({origin:'https://127.0.0.1:4318'}),'127.0.0.1:4318'),false);
- assert.equal(guard.originAllowed(req({origin:'https://wordroom.example.com'}),'wordroom.example.com'),true);
- assert.equal(guard.originAllowed(req({origin:'https://evil.test'}),'wordroom.example.com'),false);
+ assert.equal(guard.originAllowed(req({origin:'https://movingwords.example.com'}),'movingwords.example.com'),true);
+ assert.equal(guard.originAllowed(req({origin:'https://evil.test'}),'movingwords.example.com'),false);
 });
 
 test('client address comes from X-Forwarded-For only behind a trusted proxy',()=>{

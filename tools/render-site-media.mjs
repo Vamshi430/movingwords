@@ -1,4 +1,4 @@
-// Renders the website's demo clips with Wordroom itself: the real editor, styles and exporter,
+// Renders the website's demo clips with Moving Words itself: the real editor, styles and exporter,
 // driven in headless Chrome. Every caption on the home page comes from this script.
 //
 // Usage: node tools/render-site-media.mjs <config.json> [only-output-name ...]
@@ -11,8 +11,8 @@
 //      "words": [{"text": "Tier", "start": 0.1, "end": 0.3, "highlight": false}]}]}
 //   ]
 // }
-// "style" is a Wordroom original (stack, duo, glow, editorial, pop) or a catalogue id from editor/template-specs.json.
-// Set "original": true for Wordroom originals: "editorial" is also a catalogue id.
+// "style" is a Moving Words original (stack, duo, glow, editorial, pop) or a catalogue id from editor/template-specs.json.
+// Set "original": true for Moving Words originals: "editorial" is also a catalogue id.
 // Outputs are the editor's own MP4 exports; compress them for the web separately.
 import {spawn} from 'node:child_process';
 import {mkdtemp, readFile, writeFile, mkdir, rm} from 'node:fs/promises';
@@ -26,7 +26,7 @@ const [configPath, ...only] = process.argv.slice(2);
 if (!configPath) throw Error('Usage: node tools/render-site-media.mjs <config.json> [only ...]');
 const config = JSON.parse(await readFile(configPath, 'utf8'));
 const configDir = path.dirname(path.resolve(configPath));
-const port = Number(process.env.WORDROOM_RENDER_PORT) || 4393;
+const port = Number(process.env.MOVINGWORDS_RENDER_PORT) || 4393;
 const base = `http://127.0.0.1:${port}/`;
 
 function findChrome() {
@@ -70,10 +70,10 @@ class Page {
 }
 
 const server = spawn(process.execPath, ['server/server.mjs'], {cwd: root, env: {...process.env, PORT: String(port), SARVAM_API_KEY: ''}, stdio: ['ignore', 'ignore', 'inherit']});
-const profile = await mkdtemp(path.join(tmpdir(), 'wordroom-render-'));
+const profile = await mkdtemp(path.join(tmpdir(), 'movingwords-render-'));
 const chrome = spawn(findChrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--autoplay-policy=no-user-gesture-required', 'about:blank'], {stdio: 'ignore'});
 try {
-  await waitFor(async () => (await fetch(base + 'api/status')).ok, 'Wordroom server');
+  await waitFor(async () => (await fetch(base + 'api/status')).ok, 'Moving Words server');
   const devtoolsPort = await waitFor(async () => (await readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0], 'Chrome DevTools port');
   const targets = await waitFor(async () => (await fetch(`http://127.0.0.1:${devtoolsPort}/json/list`)).json(), 'Chrome tab');
   const page = await Page.connect(targets.find((target) => target.type === 'page').webSocketDebuggerUrl);
@@ -103,7 +103,7 @@ try {
       $('styleScope').value = 'all';
       Object.assign(settings, studioDefaults, {aspect: job.aspect || 'portrait'});
       captions = job.captions.map((c) => ({...c, manualHighlights: true, words: c.words.map((w) => ({...w}))}));
-      // "original": true forces a Wordroom original when a catalogue style has the same id (editorial).
+      // "original": true forces a Moving Words original when a catalogue style has the same id (editorial).
       const spec = job.original ? null : referenceCatalogue.byId.get(job.style);
       if (spec) applyReferenceTemplate(spec);
       else { applyOriginalTemplate(job.style); if (job.animation) setStyle('animation', job.animation); }

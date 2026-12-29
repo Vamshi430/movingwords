@@ -1,6 +1,6 @@
 async () => {
  // The three colours (Words, Highlighted words, Current word) reach the caption in every style: all catalogue styles
- // and their motion variants, and Wordroom's own styles; in the style's own font and in fonts picked from each font
+ // and their motion variants, and the built-in styles; in the style's own font and in fonts picked from each font
  // group, including Telugu text in a Telugu font. color-roles.browser.js covers the base styles in their own fonts.
  const original=studioSnapshot();
  const W=300,H=200,latin=[{text:'make',start:0,end:.4},{text:'every',start:.4,end:.8,highlight:true},{text:'word',start:.8,end:1.2},{text:'matter',start:1.2,end:1.6}];
@@ -17,7 +17,7 @@ async () => {
  for(const spec of referenceCatalogue.templates){await ensureTemplateFonts(referenceCatalogue.byId.get(spec.variantOf)||spec);await ensureTemplateFonts(spec);
   const marks=spec.wordFill||(spec.active&&(spec.active.color||spec.active.background||spec.active.backgroundImage));
   styles.push({name:spec.name+(spec.variantOf?' ('+spec.id+')':''),style:{...settings,...templateDefaults(spec),size:52,textX:50,position:50},spoken:!!marks&&!noSpokenColour.has(spec.variantOf||spec.id)&&!noSpokenColour.has(spec.id)});}
- // Wordroom's own styles colour the word being spoken (colour version 3). Applied fresh, Current word equals Words,
+ // The built-in styles colour the word being spoken (colour version 3). Applied fresh, Current word equals Words,
  // so they look exactly as before until another colour is picked; projects saved on version 2 keep their old look.
  const unchangedByDefault=[],oldProjectsUnchanged=[];
  for(const [id,name] of legacyTemplateList){
@@ -25,7 +25,7 @@ async () => {
   const before={...fresh,colorModel:2};
   if(diff(render(fresh,latin,1.0),render(before,latin,1.0))>0)unchangedByDefault.push(name);
   if(diff(render({...before,secondary:'#ff00aa'},latin,1.0),render(before,latin,1.0))>0)oldProjectsUnchanged.push(name);
-  styles.push({name:'Wordroom '+name,style:{...fresh,secondary:'#ff875d'},spoken:true});
+  styles.push({name:'Moving Words '+name,style:{...fresh,secondary:'#ff875d'},spoken:true});
  }
  if(unchangedByDefault.length)throw Error('Looks different by default: '+unchangedByDefault.join(', '));
  if(oldProjectsUnchanged.length)throw Error('Old projects change: '+oldProjectsUnchanged.join(', '));
@@ -45,5 +45,5 @@ async () => {
  }finally{restoreSnapshot(original);}
  const report=Object.entries(missed).filter(([,v])=>v.length).map(([k,v])=>k+' colour ignored in '+v.length+': '+v.slice(0,12).join(', ')+(v.length>12?' …':''));
  if(report.length)throw Error(report.join(' | '));
- return {styles:styles.length,fontsPerStyle:fonts.length+1,checks,wordsEverywhere:true,highlightEverywhere:true,currentWordEverywhere:true,wordroomStylesUnchangedByDefault:true,oldProjectsUnchanged:true};
+ return {styles:styles.length,fontsPerStyle:fonts.length+1,checks,wordsEverywhere:true,highlightEverywhere:true,currentWordEverywhere:true,builtInStylesUnchangedByDefault:true,oldProjectsUnchanged:true};
 }

@@ -16,7 +16,7 @@
   const sampleFor = (name) => SCRIPT_SAMPLES.find(([pattern]) => pattern.test(name))?.[1] || '';
   const styleNow = () => ($('styleScope').value === 'selected' ? activeStyle() : settings);
   // The font a style draws with when nobody picked one: the catalogue style's font, or what textFont() uses for
-  // Wordroom's own styles ("sans-serif" means Barlow Condensed in Impact stack and DM Sans elsewhere).
+  // The built-in styles ("sans-serif" means Barlow Condensed in Impact stack and DM Sans elsewhere).
   function ownFontName(style) {
     const spec = referenceSpec(style);
     if (spec) return nameOf(spec.fontFamily || fontFamiliesFor(spec)[0] || 'sans-serif');

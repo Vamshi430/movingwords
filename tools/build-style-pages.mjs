@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const {styles} = JSON.parse(await readFile(path.join(root, 'site/media/styles/styles.json'), 'utf8'));
 const groups = [
   ['all', 'All'],
-  ['original', 'Wordroom originals'],
+  ['original', 'Moving Words originals'],
   ['expressive', 'Expressive'],
   ['motion', 'Motion'],
   ['subtitles', 'Subtitles'],

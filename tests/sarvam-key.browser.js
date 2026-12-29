@@ -18,8 +18,8 @@ async () => {
   results.dialogOpens=dialog.open&&$('sarvamKeyMessage').textContent==='Add your key for this test.';
   $('sarvamKeyInput').value='not a key';$('sarvamKeySave').click();
   results.malformedKeyRejected=dialog.open&&!localStorage.getItem(store)&&!$('sarvamKeyMessage').hidden;
-  $('sarvamKeyInput').value='  sk_test_wordroom_1234567890  ';$('sarvamKeyRemember').checked=true;$('sarvamKeySave').click();
-  results.savedAndClosed=!dialog.open&&localStorage.getItem(store)==='sk_test_wordroom_1234567890';
+  $('sarvamKeyInput').value='  sk_test_movingwords_1234567890  ';$('sarvamKeyRemember').checked=true;$('sarvamKeySave').click();
+  results.savedAndClosed=!dialog.open&&localStorage.getItem(store)==='sk_test_movingwords_1234567890';
   results.keyCardHidesWithKey=card.hidden;
   results.headerShowsKey=$('sarvamKeyButton').textContent.includes('Sarvam key')&&$('sarvamKeyButton').classList.contains('ready');
   results.inlineChipReady=$('sttKey').classList.contains('ready');
@@ -28,8 +28,8 @@ async () => {
   let serverCalls=0;window.fetch=async(url,init={})=>{if(String(url).startsWith('/api/'))serverCalls++;if(String(url)==='https://api.sarvam.ai/v1/chat/completions'){sent=init.headers||{};return new Response(JSON.stringify({choices:[{finish_reason:'stop',message:{content:'{"keywords":[]}'}}]}),{status:200,headers:{'Content-Type':'application/json'}});}return originalFetch(url,init);};
   $('generatePlacement').click();
   for(let i=0;i<50&&!sent;i++)await new Promise(r=>setTimeout(r,20));
-  // The key goes straight to Sarvam; no Wordroom server is asked.
-  results.keySentStraightToSarvam=sent?.['api-subscription-key']==='sk_test_wordroom_1234567890'&&serverCalls===0;
+  // The key goes straight to Sarvam; no Moving Words server is asked.
+  results.keySentStraightToSarvam=sent?.['api-subscription-key']==='sk_test_movingwords_1234567890'&&serverCalls===0;
   window.fetch=originalFetch;
   openSarvamKeyDialog();$('sarvamKeyRemember').checked=false;$('sarvamKeyInput').value='sk_session_only_1234567890';$('sarvamKeySave').click();
   results.sessionOnlyWhenNotRemembered=!localStorage.getItem(store)&&sessionStorage.getItem(store)==='sk_session_only_1234567890';

@@ -12,9 +12,9 @@ import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const testsDir = path.join(root, 'tests');
 const filters = process.argv.slice(2);
-const port = Number(process.env.WORDROOM_TEST_PORT) || 4391;
+const port = Number(process.env.MOVINGWORDS_TEST_PORT) || 4391;
 const base = `http://127.0.0.1:${port}/`;
-const testTimeoutMs = Number(process.env.WORDROOM_TEST_TIMEOUT_MS) || 180_000;
+const testTimeoutMs = Number(process.env.MOVINGWORDS_TEST_TIMEOUT_MS) || 180_000;
 
 function findChrome() {
   const candidates = [
@@ -104,10 +104,10 @@ async function openDemo(page) {
 
 const server = spawn(process.execPath, ['server/server.mjs'], {
   cwd: root,
-  env: {...process.env, PORT: String(port), SARVAM_API_KEY: '', WORDROOM_SERVE_TESTS: '1'},
+  env: {...process.env, PORT: String(port), SARVAM_API_KEY: '', MOVINGWORDS_SERVE_TESTS: '1'},
   stdio: ['ignore', 'ignore', 'inherit'],
 });
-const profile = await mkdtemp(path.join(tmpdir(), 'wordroom-chrome-'));
+const profile = await mkdtemp(path.join(tmpdir(), 'movingwords-chrome-'));
 const chrome = spawn(findChrome(), [
   '--headless=new',
   '--remote-debugging-port=0',
@@ -125,7 +125,7 @@ const chrome = spawn(findChrome(), [
 
 let failures = 0;
 try {
-  await waitFor(async () => (await fetch(base + 'api/status')).ok, 'Wordroom server');
+  await waitFor(async () => (await fetch(base + 'api/status')).ok, 'Moving Words server');
   const devtoolsPort = await waitFor(async () => (await readFile(path.join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0], 'Chrome DevTools port');
   const targets = await waitFor(async () => (await fetch(`http://127.0.0.1:${devtoolsPort}/json/list`)).json(), 'Chrome tab');
   const page = await Page.connect(targets.find((target) => target.type === 'page').webSocketDebuggerUrl);

@@ -1,16 +1,16 @@
 {
-  "name": "wordroom",
+  "name": "movingwords",
   "version": "0.1.0",
   "description": "Browser-local caption and video editor with word-timed typography and AI transcription.",
   "license": "AGPL-3.0-only",
   "author": "Bellam Vamshi Krishna",
-  "homepage": "https://github.com/Vamshi430/wordroom#readme",
+  "homepage": "https://github.com/Vamshi430/movingwords#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Vamshi430/wordroom.git"
+    "url": "git+https://github.com/Vamshi430/movingwords.git"
   },
   "bugs": {
-    "url": "https://github.com/Vamshi430/wordroom/issues"
+    "url": "https://github.com/Vamshi430/movingwords/issues"
   },
   "private": true,
   "keywords": [
@@ -34,6 +34,6 @@
     "test": "node --test \"tests/*.test.mjs\"",
     "test:browser": "node tests/run-browser.mjs",
     "build:static": "node tools/build-static.mjs",
-    "deploy:pages": "node tools/build-static.mjs && npx --yes wrangler@4 pages deploy dist --project-name wordroom-app"
+    "deploy": "node tools/build-static.mjs && npx --yes wrangler@4 pages deploy dist --project-name movingwords --branch main"
   }
 }

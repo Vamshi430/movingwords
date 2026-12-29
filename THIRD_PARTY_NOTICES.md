@@ -1,6 +1,6 @@
 # Third-party notices
 
-The GNU AGPL-3.0 in [LICENSE](LICENSE) covers Wordroom's own source code.
+The GNU AGPL-3.0 in [LICENSE](LICENSE) covers this project's own source code.
 The files listed here come from other people and keep their own terms.
 They are not relicensed under the AGPL.
 
@@ -42,11 +42,11 @@ The Noto fonts are cut down to the letters the website uses, by `tools/subset-si
 - `site/vamshi.jpg` (the author's photo)
 
 The talking-head footage in `site/media/hero-*.mp4`, `site/media/hero-poster.jpg`, `site/media/sarvam-key.mp4` and `docs/demo.webp`, and the photo in `site/vamshi.jpg`, are the author's own, copyright Bellam Vamshi Krishna.
-They are not covered by Wordroom's licence and may not be reused outside this project.
+They are not covered by this project's licence and may not be reused outside this project.
 `site/media/sarvam-key.mp4` also shows screens of Sarvam's dashboard, to explain how to get a key; those screens are Sarvam's.
-Its music and sound effects were synthesized for Wordroom by the author, with no samples from other works.
-The captions in every clip, and the style tiles in `site/media/styles/`, were rendered by Wordroom with `tools/render-site-media.mjs`.
-Most style tiles in `site/media/styles/`, and the hero's default Bare clip, show styles from the caption style catalogue described below, so the same terms apply to them; the tiles named `wr-*` and the hero's Impact stack and Script overlap clips use Wordroom's own styles.
+Its music and sound effects were synthesized for Moving Words by the author, with no samples from other works.
+The captions in every clip, and the style tiles in `site/media/styles/`, were rendered by Moving Words with `tools/render-site-media.mjs`.
+Most style tiles in `site/media/styles/`, and the hero's default Bare clip, show styles from the caption style catalogue described below, so the same terms apply to them; the tiles named `wr-*` and the hero's Impact stack and Script overlap clips use the built-in styles.
 
 ### Caption style catalogue
 
@@ -54,10 +54,10 @@ Most style tiles in `site/media/styles/`, and the hero's default Bare clip, show
 
 The declarative style parameters in this file (colours, font choices, weights and animation settings) were derived from the caption-style catalogue publicly served by [Fluxocut](https://fluxocut.com).
 The source URL and extraction date are recorded at the top of the file.
-Wordroom shows these styles under its own names.
-The original designs belong to their owners and are not covered by Wordroom's licence.
-Wordroom is an independent project and is not affiliated with or endorsed by Fluxocut.
-The Canvas renderer that draws these styles (`editor/template-renderer.js`) is Wordroom's own code.
+Moving Words shows these styles under its own names.
+The original designs belong to their owners and are not covered by this project's licence.
+Moving Words is an independent project and is not affiliated with or endorsed by Fluxocut.
+The Canvas renderer that draws these styles (`editor/template-renderer.js`) is this project's own code.
 
 ### Test fixture
 
@@ -68,7 +68,7 @@ It is used only by the local face-detection tests.
 
 ## Installed by npm, not committed
 
-| Package | Licence | How Wordroom uses it |
+| Package | Licence | How Moving Words uses it |
 |---|---|---|
 | [mediabunny](https://github.com/Vanilagy/mediabunny) | MPL-2.0 | Served unmodified from `node_modules` for decoding, encoding and muxing in the browser |
 | [@mediabunny/aac-encoder](https://github.com/Vanilagy/mediabunny) | MPL-2.0 | Served unmodified from `node_modules` as the AAC fallback encoder |

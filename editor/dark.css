@@ -1,4 +1,4 @@
-/* Wordroom after hours: graphite surfaces, cobalt controls, warm white type. */
+/* Moving Words after hours: graphite surfaces, cobalt controls, warm white type. */
 :root{color-scheme:dark;--accent:#8ba2ff;--line:#30343e;--muted:#a0a6b5;--panel:#191d25;color:var(--text-primary);background:var(--surface-base)}
 body{background:var(--surface-base)}
 button,.button,select{background:var(--surface-raised);border-color:var(--border);color:var(--text-primary)}
@@ -226,8 +226,8 @@ canvas#canvas{width:100%;height:100%;max-width:none;max-height:none;object-fit:c
 .caption-depth.on::before{content:'✓ ';}
 
 /* Indeterminate activity while waiting; export retains its real frame progress. */
-.working::before{content:'';display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-2px;border:2px solid #536078;border-top-color:#bac9ff;border-radius:50%;animation:wordroom-working .8s linear infinite}
-@keyframes wordroom-working{to{transform:rotate(360deg)}}
+.working::before{content:'';display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-2px;border:2px solid #536078;border-top-color:#bac9ff;border-radius:50%;animation:movingwords-working .8s linear infinite}
+@keyframes movingwords-working{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.working::before{animation:none;border-color:var(--border)}}.ai-preview-lane{opacity:.65;border-style:dashed;pointer-events:none}
 
 /* Inspector contents follow the active editing page. */

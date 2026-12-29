@@ -1,5 +1,5 @@
 {
- "note": "Style tiles for the website. Rendered by tools/render-site-media.mjs; written into index.html and styles.html by tools/build-style-pages.mjs. wr-* are Wordroom originals; the rest come from template-specs.json.",
+ "note": "Style tiles for the website. Rendered by tools/render-site-media.mjs; written into index.html and styles.html by tools/build-style-pages.mjs. wr-* are Moving Words originals; the rest come from template-specs.json.",
  "styles": [
   {
    "file": "wr-stack",

@@ -12,7 +12,7 @@ const base=`http://127.0.0.1:${port}`;
 let server;
 
 test.before(async()=>{
- server=spawn(process.execPath,['server/server.mjs'],{cwd:root,env:{...process.env,PORT:String(port),HOST:'127.0.0.1',SARVAM_API_KEY:'',WORDROOM_PUBLIC_HOSTS:'wordroom.example.com',TRUST_PROXY:''},stdio:['ignore','ignore','inherit']});
+ server=spawn(process.execPath,['server/server.mjs'],{cwd:root,env:{...process.env,PORT:String(port),HOST:'127.0.0.1',SARVAM_API_KEY:'',MOVINGWORDS_PUBLIC_HOSTS:'movingwords.example.com',TRUST_PROXY:''},stdio:['ignore','ignore','inherit']});
  const end=Date.now()+10_000;
  while(Date.now()<end){try{if((await fetch(base+'/api/status')).ok)return;}catch{}await new Promise(r=>setTimeout(r,100));}
  throw Error('server did not start');
@@ -56,7 +56,7 @@ test('unknown pages get the 404 page; server files, tests and tools are never se
 const statusFor=(host)=>new Promise((resolve,reject)=>{http.get({host:'127.0.0.1',port,path:'/',headers:{host}},(res)=>{res.resume();resolve(res.statusCode);}).on('error',reject);});
 test('requests for other hosts are refused; configured public hosts are served',async()=>{
  assert.equal(await statusFor('evil.test'),403);
- assert.equal(await statusFor('wordroom.example.com'),200);
+ assert.equal(await statusFor('movingwords.example.com'),200);
 });
 
 test('status reports no server key and that visitor keys are accepted',async()=>{
@@ -64,7 +64,7 @@ test('status reports no server key and that visitor keys are accepted',async()=>
 });
 
 const wav=()=>{const b=Buffer.alloc(44+3200);b.write('RIFF',0);b.writeUInt32LE(36+3200,4);b.write('WAVE',8);b.write('fmt ',12);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(16000,24);b.writeUInt32LE(32000,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(3200,40);return b;};
-const transcribe=(headers)=>fetch(base+'/api/transcribe?language=te-IN&mode=translit',{method:'POST',headers:{'content-type':'audio/wav','x-wordroom-request':'1',...headers},body:wav()});
+const transcribe=(headers)=>fetch(base+'/api/transcribe?language=te-IN&mode=translit',{method:'POST',headers:{'content-type':'audio/wav','x-moving-words-request':'1',...headers},body:wav()});
 
 test('transcription without a key asks for one; malformed keys and foreign origins are refused',async()=>{
  let response=await transcribe({});
@@ -80,7 +80,7 @@ test('transcription without a key asks for one; malformed keys and foreign origi
 test('AI placement without a key asks for one',async()=>{
  const words=[{id:'w0',text:'nenu',start:0,end:1},{id:'w1',text:'try',start:1,end:2},{id:'w2',text:'chesa',start:2,end:3}];
  for(const path of ['/api/caption-placement']){
-  const response=await fetch(base+path,{method:'POST',headers:{'content-type':'application/json','x-wordroom-request':'1'},body:JSON.stringify({duration:3,words})});
+  const response=await fetch(base+path,{method:'POST',headers:{'content-type':'application/json','x-moving-words-request':'1'},body:JSON.stringify({duration:3,words})});
   assert.equal(response.status,401,path);
   assert.equal((await response.json()).code,'KEY_REQUIRED');
  }

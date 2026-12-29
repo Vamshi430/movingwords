@@ -1,5 +1,5 @@
 async () => {
- // Wordroom's own styles used to keep word spacing at 0, so words in Editorial and Colour pop nearly touched.
+ // The built-in styles used to keep word spacing at 0, so words in Editorial and Colour pop nearly touched.
  const saved=studioSnapshot(),scope=$('styleScope').value,results={};
  try{
   $('styleScope').value='all';settings.wordSpacing=0;

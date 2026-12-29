@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/demo.webp" width="100%" alt="The Wordroom editor playing a reel while it switches between caption styles">
+<img src="docs/demo.webp" width="100%" alt="The Moving Words editor playing a reel while it switches between caption styles">
 
-# Wordroom
+# Moving Words
 
 **Word-timed captions and animated styles for reels and shorts.**
 Free and open source. It runs in your browser, so your video never leaves your device.
@@ -11,7 +11,7 @@ Made by **Vamshi** · follow along on Instagram for new styles and features.
 
 [![Instagram @bellam_vamshi](https://img.shields.io/badge/Instagram-@bellam__vamshi-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/bellam_vamshi/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Vamshi-0A66C2?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDItMy4wNC0xLjg1LTMuMDQtMS44NSAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjh6TTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTN6TTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDV6TTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMHoiLz48L3N2Zz4%3D)](https://www.linkedin.com/in/vamshi3/)
-[![Tests](https://github.com/Vamshi430/wordroom/actions/workflows/test.yml/badge.svg)](https://github.com/Vamshi430/wordroom/actions/workflows/test.yml)
+[![Tests](https://github.com/Vamshi430/movingwords/actions/workflows/test.yml/badge.svg)](https://github.com/Vamshi430/movingwords/actions/workflows/test.yml)
 [![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue.svg)](LICENSE)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-3c873a.svg)](https://nodejs.org)
 
@@ -34,8 +34,8 @@ Made by **Vamshi** · follow along on Instagram for new styles and features.
 You need [Node.js](https://nodejs.org) 22 or newer and a desktop Chromium browser such as Chrome or Edge.
 
 ```sh
-git clone https://github.com/Vamshi430/wordroom.git
-cd wordroom
+git clone https://github.com/Vamshi430/movingwords.git
+cd movingwords
 npm ci
 cp .env.example .env
 npm start
@@ -58,18 +58,20 @@ The docs page (`/docs` on your running copy) walks through it step by step, and 
 
 ### Hosting it for others
 
-Wordroom can be hosted as plain files, with no server: the editor sends each visitor's own Sarvam key straight to Sarvam from the browser.
+Moving Words can be hosted as plain files, with no server: the editor sends each visitor's own Sarvam key straight to Sarvam from the browser.
 Cloudflare Pages hosts it free on a `pages.dev` address, no domain needed:
 
 ```sh
 npm ci
 npx wrangler login
-npm run deploy:pages
+npx wrangler pages project create movingwords --production-branch main --force   # once
+npm run deploy
 ```
 
+The project name is the address (`movingwords.pages.dev`): pick a free one and change it in `package.json` too. `--force` keeps the new project on Cloudflare Pages; without it, Wrangler now makes a Cloudflare Workers site on a `workers.dev` address instead.
 `npm run build:static` on its own writes the site to `dist/` for any other static host (Netlify, GitHub Pages).
 
-To run the Node server for others instead, for example to share one Sarvam key with your team, put it behind your own HTTPS reverse proxy and set `WORDROOM_PUBLIC_HOSTS` to your domain and `TRUST_PROXY=1`.
+To run the Node server for others instead, for example to share one Sarvam key with your team, put it behind your own HTTPS reverse proxy and set `MOVINGWORDS_PUBLIC_HOSTS` to your domain and `TRUST_PROXY=1`.
 Requests that use the server's key are rate limited per key and visitor address.
 All settings are listed in [`.env.example`](.env.example).
 
@@ -77,7 +79,7 @@ All settings are listed in [`.env.example`](.env.example).
 
 - Preview, face detection and export run in the browser. Your video is never uploaded.
 - Transcription sends 16 kHz mono audio straight from the browser to Sarvam; the AI placement feature sends caption text and timings only.
-- A key added in the browser goes straight to Sarvam with each AI request; no Wordroom server sees it. A key in `.env` never reaches the browser.
+- A key added in the browser goes straight to Sarvam with each AI request; no Moving Words server sees it. A key in `.env` never reaches the browser.
 - The website and editor load nothing from third parties, except the caption fonts you pick, which come from Google Fonts.
 - No accounts, no analytics, no cookies.
 
@@ -97,14 +99,14 @@ npm run test:browser   # tests inside the real editor, in headless Chrome
 ```
 
 [docs/architecture.md](docs/architecture.md) explains how the code fits together, and [CONTRIBUTING.md](CONTRIBUTING.md) covers the workflow, tests and pull requests.
-Bug reports and ideas are welcome in the [issues](https://github.com/Vamshi430/wordroom/issues).
+Bug reports and ideas are welcome in the [issues](https://github.com/Vamshi430/movingwords/issues).
 
 ## Made by
 
 <a href="https://www.instagram.com/bellam_vamshi/"><img src="site/vamshi.jpg" width="96" height="96" align="left" alt="Bellam Vamshi Krishna"></a>
 
 I'm **Bellam Vamshi Krishna**, an engineer from Hyderabad, and I make reels.
-I built Wordroom to caption my own videos, then made it free for everyone.
+I built Moving Words to caption my own videos, then made it free for everyone.
 
 Follow along on Instagram, [@bellam_vamshi](https://www.instagram.com/bellam_vamshi/), for new styles and features, or connect on [LinkedIn](https://www.linkedin.com/in/vamshi3/).
 
@@ -114,14 +116,14 @@ Follow along on Instagram, [@bellam_vamshi](https://www.instagram.com/bellam_vam
 
 Copyright (C) 2026 Bellam Vamshi Krishna.
 
-Wordroom is free software under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).
+Moving Words is free software under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).
 
 - Use it for anything, including client work and monetised channels. The videos you make are yours.
-- If you change Wordroom and share it, or run a changed copy as a service for other people, you must publish your changes under the same licence.
+- If you change Moving Words and share it, or run a changed copy as a service for other people, you must publish your changes under the same licence.
 
 ### Commercial licence
 
-To build Wordroom into a closed-source or paid product or service without publishing your code, you need a commercial licence.
+To build Moving Words into a closed-source or paid product or service without publishing your code, you need a commercial licence.
 Email [bellamvamshi3@gmail.com](mailto:bellamvamshi3@gmail.com) to ask for one.
 
 ### Credits
@@ -129,6 +131,6 @@ Email [bellamvamshi3@gmail.com](mailto:bellamvamshi3@gmail.com) to ask for one.
 - Transcription and AI features by [Sarvam AI](https://www.sarvam.ai).
 - Video encoding with [Mediabunny](https://mediabunny.dev), face tracking with Google's [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide).
 - Fonts from [Google Fonts](https://fonts.google.com), including the Noto family.
-- Many caption styles are based on the public catalogue of [Fluxocut](https://fluxocut.com), under Wordroom's own names. Wordroom is not affiliated with Fluxocut.
+- Many caption styles are based on the public catalogue of [Fluxocut](https://fluxocut.com), under names of its own. Moving Words is not affiliated with Fluxocut.
 
 Bundled third-party files keep their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

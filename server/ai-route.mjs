@@ -11,7 +11,7 @@ export function aiRoute({key,generate,name,guard=null,limiter=createLimiter({per
  const messages={OUTPUT_LIMIT:`Sarvam reached the output limit before completing the ${name}.`,INVALID_JSON:`Sarvam returned an unreadable ${name}.`,INVALID_PLAN:'Sarvam returned a plan with invalid keyword anchors.',TIMEOUT:'Sarvam did not finish within 90 seconds.',CONNECTION:'Could not connect to Sarvam.'};
  return async(req,res,host)=>{
   const send=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
-  if(req.method!=='POST'||req.headers['x-wordroom-request']!=='1'||!originAllowed(req,host))return send(403,{error:'Request rejected'});
+  if(req.method!=='POST'||req.headers['x-moving-words-request']!=='1'||!originAllowed(req,host))return send(403,{error:'Request rejected'});
   if(!req.headers['content-type']?.startsWith('application/json'))return send(415,{error:'JSON required'});
   const resolved=requestKey(req,key);
   if(resolved.error==='invalid')return send(400,{error:'That does not look like a Sarvam API key. Check your Sarvam key.',code:'KEY_INVALID'});

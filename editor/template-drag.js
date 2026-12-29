@@ -1,7 +1,7 @@
 'use strict';
 // Drag a style tile onto a caption. Dropping on a caption that is part of a multi-selection styles every selected
 // caption; dropping anywhere else styles only that caption. Independent of the All/Selected switch.
-const templateDragType='application/x-wordroom-template';
+const templateDragType='application/x-movingwords-template';
 let draggedTemplate=null,templateDropTargets=[];
 function clearTemplateDrop(){for(const element of templateDropTargets)element.classList.remove('template-drop-target');templateDropTargets=[];}
 function captionDropTarget(node){

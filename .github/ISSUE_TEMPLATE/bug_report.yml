@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Wordroom does not work the way it should.
+description: Something in Moving Words does not work the way it should.
 labels: [bug]
 body:
   - type: markdown
@@ -49,7 +49,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Wordroom version
+      label: Moving Words version
       description: The release, or the commit from `git rev-parse --short HEAD`.
       placeholder: 0.1.0
   - type: textarea

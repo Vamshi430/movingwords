@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security problem
-    url: https://github.com/Vamshi430/wordroom/security/advisories/new
+    url: https://github.com/Vamshi430/movingwords/security/advisories/new
     about: Please report vulnerabilities privately, not in a public issue.
   - name: Read the guide
-    url: https://github.com/Vamshi430/wordroom#readme
+    url: https://github.com/Vamshi430/movingwords#readme
     about: Setup, the Sarvam key, hosting and known limitations.

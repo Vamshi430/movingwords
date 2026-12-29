@@ -1,6 +1,6 @@
 'use strict';
 // The visitor's own Sarvam API key: kept in this browser only, and sent with each AI request straight to Sarvam
-// (editor/sarvam-api.mjs). No Wordroom server sees it. A self-hosted server with its own key is used only by
+// (editor/sarvam-api.mjs). No Moving Words server sees it. A self-hosted server with its own key is used only by
 // visitors who have no key of their own.
 const SARVAM_KEY_STORE='wordroom:sarvam-key';
 const SARVAM_KEYS_URL='https://indus.sarvam.ai/key-management';
@@ -8,8 +8,8 @@ const sarvamServer={serverKey:false,checked:false};
 function readSarvamKey(){try{return localStorage.getItem(SARVAM_KEY_STORE)||sessionStorage.getItem(SARVAM_KEY_STORE)||'';}catch{return '';}}
 function writeSarvamKey(key,remember){try{localStorage.removeItem(SARVAM_KEY_STORE);sessionStorage.removeItem(SARVAM_KEY_STORE);if(key)(remember?localStorage:sessionStorage).setItem(SARVAM_KEY_STORE,key);}catch{}updateSarvamKeyUI();}
 function sarvamKeyLooksValid(key){return /^[A-Za-z0-9._-]{16,256}$/.test(key);}
-// A static copy of Wordroom (Cloudflare Pages and the like) has no server to ask.
-const staticHosting=document.querySelector('meta[name="wordroom-hosting"]')?.content==='static';
+// A static copy of Moving Words (Cloudflare Pages and the like) has no server to ask.
+const staticHosting=document.querySelector('meta[name="movingwords-hosting"]')?.content==='static';
 async function checkSarvamServer(){
  if(sarvamServer.checked)return sarvamServer;
  if(!staticHosting)try{const response=await fetch('/api/status');if(response.ok){const data=await response.json();sarvamServer.serverKey=!!data.serverKey;}}catch{}
@@ -29,11 +29,11 @@ function handleSarvamKeyError(data){
  return false;
 }
 // Sarvam calls: with the visitor's own key, straight from this browser to Sarvam; without one, through this
-// Wordroom server if it has its own key. Errors carry the codes handleSarvamKeyError understands.
+// Moving Words server if it has its own key. Errors carry the codes handleSarvamKeyError understands.
 let sarvamApiModule;
 const sarvamApi=()=>sarvamApiModule??=import('./sarvam-api.mjs');
 async function viaServer(path,init){
- const response=await fetch(path,{...init,headers:{'X-Wordroom-Request':'1',...init.headers}});const data=await response.json().catch(()=>({}));
+ const response=await fetch(path,{...init,headers:{'X-Moving-Words-Request':'1',...init.headers}});const data=await response.json().catch(()=>({}));
  if(!response.ok)throw Object.assign(Error(data.error||'Request failed'),{code:data.code});return data;
 }
 async function sarvamTranscribe(wav,{language,mode,duration,signal}){
@@ -57,19 +57,19 @@ sarvamKeyDialog.innerHTML=`<form method="dialog" class="key-dialog-close"><butto
 <h2 id="sarvamKeyTitle">Your Sarvam API key</h2>
 <p class="key-lead">Transcription and AI placement run on <a href="https://www.sarvam.ai" target="_blank" rel="noopener">Sarvam AI</a> with your own key, so you pay Sarvam only for what you use. New Sarvam accounts get 100 free credits (₹100), enough for about 200 minutes of video.</p>
 <button id="sarvamKeyVideoToggle" type="button" class="key-video-toggle" aria-expanded="false" aria-controls="sarvamKeyVideo"><span aria-hidden="true">▶</span><b>Watch how, 30 seconds</b></button>
-<video id="sarvamKeyVideo" class="key-video" src="site/media/sarvam-key.mp4" poster="site/media/sarvam-key.jpg" controls playsinline preload="none" aria-label="Video: getting a Sarvam key and adding it to Wordroom" hidden></video>
+<video id="sarvamKeyVideo" class="key-video" src="site/media/sarvam-key.mp4" poster="site/media/sarvam-key.jpg" controls playsinline preload="none" aria-label="Video: getting a Sarvam key and adding it to Moving Words" hidden></video>
 <p id="sarvamKeyMessage" class="key-message" role="alert" hidden></p>
 <ol class="key-steps">
 <li><span>1</span><div><b>Sign up on Sarvam</b><small>Open the <a href="${SARVAM_KEYS_URL}" target="_blank" rel="noopener">Sarvam dashboard ↗</a> and create a free account.</small></div></li>
 <li><span>2</span><div><b>Create a key</b><small>Go to <em>API Keys</em> and choose to create a new key.</small></div></li>
 <li><span>3</span><div><b>Copy it straight away</b><small>Sarvam shows a key only once. If you lose it, delete it there and make a new one.</small></div></li>
-<li><span>4</span><div><b>Paste it below</b><small>That’s it. Every AI feature in Wordroom can now use it.</small></div></li>
+<li><span>4</span><div><b>Paste it below</b><small>That’s it. Every AI feature in Moving Words can now use it.</small></div></li>
 </ol>
 <label class="field" for="sarvamKeyInput">API key</label>
 <div class="key-input"><input id="sarvamKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Sarvam key"><button id="sarvamKeyReveal" type="button" class="text-button" aria-pressed="false">Show</button></div>
 <label class="check"><input id="sarvamKeyRemember" type="checkbox" checked> Remember on this device</label>
-<p class="key-privacy">Your key stays in this browser and goes straight to Sarvam with each request. No Wordroom server sees it. Your video never leaves your device; transcription sends only the audio.</p>
-<p id="sarvamServerNote" class="key-privacy" hidden>This server has its own key too. If you add yours, Wordroom uses yours.</p>
+<p class="key-privacy">Your key stays in this browser and goes straight to Sarvam with each request. No Moving Words server sees it. Your video never leaves your device; transcription sends only the audio.</p>
+<p id="sarvamServerNote" class="key-privacy" hidden>This server has its own key too. If you add yours, Moving Words uses yours.</p>
 <div class="key-actions"><button id="sarvamKeyRemove" type="button" class="text-button">Remove key</button><button id="sarvamKeySave" type="button" class="primary">Save key</button></div>
 <p class="key-foot"><a href="/docs#sarvam-key" target="_blank" rel="noopener">Read the full guide ↗</a></p>`;
 document.body.append(sarvamKeyDialog);
@@ -115,11 +115,11 @@ function updateSarvamKeyUI(){
 const KEY_CARD_HIDDEN='wordroom:key-card-hidden';
 const sarvamKeyCard=create('section',{id:'sarvamKeyCard',className:'key-card'});
 sarvamKeyCard.setAttribute('aria-labelledby','sarvamKeyCardTitle');sarvamKeyCard.hidden=true;
-sarvamKeyCard.innerHTML=`<div class="key-card-media"><video class="key-card-video" src="site/media/sarvam-key.mp4" poster="site/media/sarvam-key.jpg" playsinline preload="none" aria-label="Video: getting a Sarvam key and adding it to Wordroom"></video><button type="button" class="key-card-play"><span aria-hidden="true"></span>Watch how · 30 s</button></div>
+sarvamKeyCard.innerHTML=`<div class="key-card-media"><video class="key-card-video" src="site/media/sarvam-key.mp4" poster="site/media/sarvam-key.jpg" playsinline preload="none" aria-label="Video: getting a Sarvam key and adding it to Moving Words"></video><button type="button" class="key-card-play"><span aria-hidden="true"></span>Watch how · 30 s</button></div>
 <div class="key-card-body">
 <div class="eyebrow">Before you start · takes a minute</div>
 <h2 id="sarvamKeyCardTitle">Get your free Sarvam key</h2>
-<p>To turn your speech into captions, Wordroom uses <a href="https://www.sarvam.ai" target="_blank" rel="noopener">Sarvam AI</a> with your own key. You pay Sarvam only for what you use, and new Sarvam accounts get <b>100 free credits</b>: enough for about 200 minutes of video.</p>
+<p>To turn your speech into captions, Moving Words uses <a href="https://www.sarvam.ai" target="_blank" rel="noopener">Sarvam AI</a> with your own key. You pay Sarvam only for what you use, and new Sarvam accounts get <b>100 free credits</b>: enough for about 200 minutes of video.</p>
 <div class="key-card-actions"><button id="sarvamKeyCardAdd" type="button" class="primary">Add Sarvam key</button><button id="sarvamKeyCardLater" type="button" class="text-button">Not now</button></div>
 <small>The video shows every step. Styles, editing and export work without a key.</small>
 </div>`;

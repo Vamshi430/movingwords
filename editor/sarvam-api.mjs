@@ -1,6 +1,6 @@
 // Sarvam requests, shared by the browser and the optional server.
 // The editor calls Sarvam straight from the visitor's browser with their own key: Sarvam accepts requests from any
-// website, so no Wordroom server sits in between and hosting Wordroom needs only static files. A self-hosted server
+// website, so no Moving Words server sits in between and hosting Moving Words needs only static files. A self-hosted server
 // with its own key (SARVAM_API_KEY) uses these same functions for visitors who have no key of their own.
 // Nothing here stores or logs a key, a transcript or a reply.
 

@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 
 // Request checks shared by every API route.
-// Wordroom runs on your own machine by default (127.0.0.1), and can also be hosted publicly.
+// Moving Words runs on your own machine by default (127.0.0.1), and can also be hosted publicly.
 // A hosted copy normally has no Sarvam key of its own: each visitor sends their own key with the request.
 
 const KEY_PATTERN = /^[A-Za-z0-9._-]{16,256}$/;

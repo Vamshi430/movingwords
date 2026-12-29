@@ -1,10 +1,10 @@
-# Contributing to Wordroom
+# Contributing to Moving Words
 
 Thanks for helping.
 Bug reports, fixes and new caption styles are all welcome.
 
-- Found a bug? [Open a bug report](https://github.com/Vamshi430/wordroom/issues/new?template=bug_report.yml).
-- Have an idea? [Suggest a feature](https://github.com/Vamshi430/wordroom/issues/new?template=feature_request.yml) before building something large, so we can agree on the approach.
+- Found a bug? [Open a bug report](https://github.com/Vamshi430/movingwords/issues/new?template=bug_report.yml).
+- Have an idea? [Suggest a feature](https://github.com/Vamshi430/movingwords/issues/new?template=feature_request.yml) before building something large, so we can agree on the approach.
 - Found a security problem? Report it privately, as [SECURITY.md](SECURITY.md) explains.
 
 Everyone taking part agrees to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -52,7 +52,7 @@ The code lives in three folders, and the files keep their names inside them.
 | Editor styles | `editor/style.css`, `editor/identity.css`, `editor/dark.css`, `editor/app-polish.css` |
 | Light and dark themes | `editor/theme.js`, `editor/theme-light.css` (light values for the colour tokens in `editor/dark.css`; a new fixed colour in the dark styles needs a light one here, and `tests/theme.browser.js` checks every visible label is readable in both themes) |
 | Website | `site/index.html`, `site/styles.html`, `site/docs.html`, `site/404.html`, `site/site.css`, `site/site.js`, `site/fonts/`, `site/media/` |
-| Tools | `tools/build-static.mjs` (static copy for Cloudflare Pages), `tools/render-site-media.mjs`, `tools/build-style-pages.mjs`, `tools/subset-site-fonts.py` |
+| Tools | `tools/build-static.mjs` (static copy for Cloudflare Pages and other static hosts), `tools/render-site-media.mjs`, `tools/render-og-image.mjs` (the link preview `site/og.jpg`, from `tools/og-image.html`), `tools/build-style-pages.mjs`, `tools/subset-site-fonts.py` |
 
 The pages keep their addresses (`/`, `/app`, `/docs`, `/styles`), so paths inside them such as `editor/studio.js` or `assets/models/...` resolve from the top of the repository.
 A script that loads a file relative to itself, like `editor/vision-worker.js` or a dynamic `import()`, uses `../` to reach the top.
@@ -66,7 +66,7 @@ npm run test:browser -- timeline export   # only tests whose file name contains 
 ```
 
 The browser runner starts its own server on port 4391 without a Sarvam key, opens the demo project at `/app` in a fresh Chrome profile, and runs each test function inside the editor page.
-It sets `WORDROOM_SERVE_TESTS=1` so the server serves `tests/fixtures`, and stores a placeholder Sarvam key in the browser so AI features reach their (stubbed) requests.
+It sets `MOVINGWORDS_SERVE_TESTS=1` so the server serves `tests/fixtures`, and stores a placeholder Sarvam key in the browser so AI features reach their (stubbed) requests.
 It looks for Chrome in the usual places; set `CHROME_PATH` if yours lives elsewhere, and `CHROME_FLAGS` to pass extra Chrome flags (for example `--disable-gpu` to test without a GPU).
 
 A browser test is a single `async () => { ... }` function in `tests/<name>.browser.js`.
@@ -109,7 +109,7 @@ Never add sounds, footage or images whose source or licence you do not know.
 
 ## Licence and contributor agreement
 
-Wordroom is released under the [GNU AGPL-3.0](LICENSE), and is also offered under a commercial licence.
+Moving Words is released under the [GNU AGPL-3.0](LICENSE), and is also offered under a commercial licence.
 So that both stay possible, contributions are accepted under the [Contributor License Agreement](CLA.md).
 You keep the copyright to your work; the agreement lets the project distribute it under the AGPL and under commercial terms.
 Ticking the agreement box in the pull request template means you accept it.

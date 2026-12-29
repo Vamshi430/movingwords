@@ -1,11 +1,11 @@
-# How Wordroom works
+# How Moving Words works
 
 This is a map of the code for people who want to change it.
 For setup and features, see the [README](../README.md); for the workflow of a contribution, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## The big picture
 
-Wordroom is a website and an editor served by one small Node server.
+Moving Words is a website and an editor served by one small Node server.
 
 - **The website** (`site/`: `index.html`, `styles.html`, `docs.html`, `404.html`) is static HTML with one stylesheet and one script.
 - **The editor** (`editor/`, with `editor/app.html` served at `/app`) does all the work in the browser: preview, face detection, rendering and export. Your video never leaves the device.
@@ -38,6 +38,7 @@ A project is a plain object, saved in IndexedDB on every change.
 Projects can be downloaded and opened as JSON files.
 That file holds the edit only; source media and uploaded fonts stay in the browser that made them.
 `studioSnapshot()` serialises the editable state, and undo and redo keep a stack of snapshots.
+Small settings (the Sarvam key, theme, panel sizes, folds) live in `localStorage` under keys that start with `wordroom:`, the project's name before it became Moving Words. They keep that prefix on purpose: renaming them would lose everyone's saved settings and keys.
 
 ## Drawing a frame
 
@@ -46,7 +47,7 @@ Preview, style thumbnails and export all draw through the same functions, so wha
 - `scene-renderer.js` (`renderStudioFrame`) draws one output frame: the source frame with its transform, then the captions.
 - `template-renderer.js` lays out and animates a caption on a Canvas from a declarative style in `template-specs.json`.
   `refColorRoles` maps the three colour controls onto every style: Words, Highlighted words and Current word.
-- `studio.js` (`paintCaption`) draws the ten Wordroom original styles.
+- `studio.js` (`paintCaption`) draws the ten Moving Words original styles.
 - `caption-safety.js` measures the space a caption actually covers, across its animation, and moves it inside the frame and off the detected face.
 
 ## Face tracking and masks
@@ -73,19 +74,20 @@ These timings are estimates, which is why every caption stays editable.
 ## Export
 
 `frame-export.js` exports frame by frame with [Mediabunny](https://mediabunny.dev) and WebCodecs: decode a source frame, draw it with `renderStudioFrame`, encode it with an exact timestamp, and write the source audio in blocks through the same gain and limiter used for playback.
-Decoding and encoding use the browser's default, which picks the computer's hardware video engine first and falls back to the browser's own software codec only when there is none. A video the browser can't decode at all (most often HEVC on Linux, or on PCs without HEVC hardware) is named at import instead of importing as a black picture; Wordroom bundles no software HEVC decoder.
+Decoding and encoding use the browser's default, which picks the computer's hardware video engine first and falls back to the browser's own software codec only when there is none. A video the browser can't decode at all (most often HEVC on Linux, or on PCs without HEVC hardware) is named at import instead of importing as a black picture; Moving Words bundles no software HEVC decoder.
 SRT export retimes captions onto the kept timeline.
 Export choices live in `export-options.js`.
 
 ## Sarvam requests
 
 `sarvam-api.mjs` holds the two Sarvam requests (speech to text with `saaras:v4`, and AI placement with `sarvam-105b`), the checks on what goes in and comes back, and what each failure means.
-The editor calls it straight from the browser with the visitor's own key; Sarvam accepts requests from any website, so no Wordroom server is involved and Wordroom can be hosted as static files.
+The editor calls it straight from the browser with the visitor's own key; Sarvam accepts requests from any website, so no Moving Words server is involved and Moving Words can be hosted as static files.
 Visitors with no key of their own go through the Node server when it has a key in `.env`, and the server uses the same module.
 
 ## Static hosting
 
-`tools/build-static.mjs` writes `dist/`: the pages at the top (`index.html`, `app.html`, `docs.html`, `styles.html`, `404.html`), the site, editor and models, the three browser libraries in `vendor/`, and `_headers` and `_redirects` for Cloudflare Pages.
+`tools/build-static.mjs` writes `dist/`: the pages at the top (`index.html`, `app.html`, `docs.html`, `styles.html`, `404.html`), the site, editor and models, the three browser libraries in `vendor/`, and `_headers` and `_redirects` for Cloudflare Pages. `npm run deploy` publishes `dist/` to the Cloudflare Pages project `movingwords`.
+The library folders drop the `@` of scoped packages (`vendor/mediapipe-tasks-vision/`), because Cloudflare answers a path with `@` with a redirect to its `%40` spelling first.
 The editor copy is marked static, so it never asks for `/api/status`.
 
 ## The server
@@ -94,7 +96,7 @@ The Node server is optional: it serves the same files locally (`npm start`) and 
 
 - `server.mjs` maps `/`, `/app`, `/docs` and `/styles` to their pages, serves static files (never its own source files or `.env`), and exposes the API routes.
 - `request-guard.mjs` checks the `Host` and `Origin` headers, picks the Sarvam key (a visitor's `X-Sarvam-Key` from older pages first, then the server's own), and rate limits each key and visitor.
-- By default the server only answers on `127.0.0.1`. `WORDROOM_PUBLIC_HOSTS` and `TRUST_PROXY` open it up behind a reverse proxy.
+- By default the server only answers on `127.0.0.1`. `MOVINGWORDS_PUBLIC_HOSTS` and `TRUST_PROXY` open it up behind a reverse proxy.
 
 ## The website's media
 

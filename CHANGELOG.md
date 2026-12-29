@@ -1,23 +1,24 @@
 # Changelog
 
-All notable changes to Wordroom are listed here.
+All notable changes to Moving Words (called Wordroom up to 0.1.0) are listed here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
 ### Added
 
-- `npm run build:static` writes a static copy to `dist/` for Cloudflare Pages and other static hosts, and `npm run deploy:pages` publishes it to Cloudflare Pages (free `pages.dev` address).
+- `npm run build:static` writes a static copy to `dist/` for any static host, and `npm run deploy` publishes it to Cloudflare Pages (free `pages.dev` address).
 - A light theme for the editor. It follows your system setting until you pick one with the new sun and moon button, and it shares that choice with the website.
 - The project library opens with a card that explains the Sarvam key and plays the how-to video, until a key is saved.
-- The big wordroom wordmark at the bottom of the home and Styles pages waves gently, and wiggles more under the cursor.
+- The big wordmark at the bottom of the home and Styles pages waves gently, and wiggles more under the cursor.
 - One font control: the list opens under the button with a search box at the top, and every name is shown in its own font (Indian fonts show a sample in their script). Searching a language, like Telugu, also finds its fonts. It replaces the browser dropdown, the separate font search and the sample box.
 
 ### Changed
 
-- The editor sends your Sarvam key straight from the browser to Sarvam. No Wordroom server sees it, so Wordroom can be hosted as plain files. A self-hosted server with its own key is still used by visitors who have no key, and it uses the same requests (`editor/sarvam-api.mjs`); the `sarvamai` package is no longer needed.
-- The Current word colour works in Wordroom's own 10 styles too: the word being spoken takes that colour. It starts the same as the Words colour, so nothing looks different until you pick one, and older projects keep their look.
-- The Sarvam key video is now light, to match Sarvam's dashboard, and has music and sound effects made for Wordroom.
+- Wordroom is now called Moving Words, with a new logo and the address movingwords.pages.dev. Projects, settings and Sarvam keys saved in your browser carry over. Self-hosted servers read `MOVINGWORDS_PUBLIC_HOSTS`, and still accept the old `WORDROOM_PUBLIC_HOSTS`.
+- The editor sends your Sarvam key straight from the browser to Sarvam. No Moving Words server sees it, so Moving Words can be hosted as plain files. A self-hosted server with its own key is still used by visitors who have no key, and it uses the same requests (`editor/sarvam-api.mjs`); the `sarvamai` package is no longer needed.
+- The Current word colour works in the 10 built-in styles too: the word being spoken takes that colour. It starts the same as the Words colour, so nothing looks different until you pick one, and older projects keep their look.
+- The Sarvam key video is now light, to match Sarvam's dashboard, and has music and sound effects made for Moving Words.
 - The free credit is stated the same way everywhere: new Sarvam accounts get 100 free credits, about 200 minutes of transcription.
 - Export has one way to render: every frame is drawn at its exact time and encoded in the browser. The Rendering choice and the old live-recording export are gone, so nothing depends on playback speed or the tab staying in front.
 - The editor's panels are frames with small gaps between them, like Premiere Pro and After Effects, so no lines are needed between or inside them. The panel you're working in gets a faint outline, and the resize handles sit in the gaps.
@@ -51,5 +52,5 @@ First public release.
 - Visitors can bring their own Sarvam key, so a hosted copy needs no key of its own. A 30-second video shows how to get one.
 - An animated editor demo at the top of the README, and a "Made by" section with the author's Instagram and LinkedIn.
 
-[Unreleased]: https://github.com/Vamshi430/wordroom/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Vamshi430/wordroom/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Vamshi430/movingwords/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Vamshi430/movingwords/releases/tag/v0.1.0

@@ -8,15 +8,15 @@ import {fileURLToPath} from 'node:url';
 import {LANGUAGES,MODES,transcribeWithSarvam} from '../editor/sarvam-api.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
 try{process.loadEnvFile(path.join(root,'.env'));}catch(error){if(error.code!=='ENOENT')throw error;}
-// PORT and HOST: where to listen. 127.0.0.1 keeps Wordroom private to this machine.
-// WORDROOM_PUBLIC_HOSTS: domain names this server answers for when hosted, comma separated.
+// PORT and HOST: where to listen. 127.0.0.1 keeps Moving Words private to this machine.
+// MOVINGWORDS_PUBLIC_HOSTS: domain names this server answers for when hosted, comma separated (WORDROOM_PUBLIC_HOSTS, its name before the rename, still works).
 // TRUST_PROXY=1: read the visitor's address from X-Forwarded-For (only behind your own reverse proxy).
 // SARVAM_API_KEY: optional key for this server, for visitors with no key of their own. The editor sends a visitor's own
 // key straight to Sarvam from the browser; older pages that send it here (X-Sarvam-Key) still work and theirs wins.
-// WORDROOM_SERVE_TESTS=1: serve tests/ (the browser test runner needs its fixtures). Never set it in production.
-const serveTests=process.env.WORDROOM_SERVE_TESTS==='1';
+// MOVINGWORDS_SERVE_TESTS=1: serve tests/ (the browser test runner needs its fixtures). Never set it in production.
+const serveTests=process.env.MOVINGWORDS_SERVE_TESTS==='1';
 const port=Number(process.env.PORT)||4318,bind=process.env.HOST||'127.0.0.1',serverKey=process.env.SARVAM_API_KEY?.trim()||'';
-const guard=createGuard({port,publicHosts:parseHosts(process.env.WORDROOM_PUBLIC_HOSTS),trustProxy:process.env.TRUST_PROXY==='1'});
+const guard=createGuard({port,publicHosts:parseHosts(process.env.MOVINGWORDS_PUBLIC_HOSTS??process.env.WORDROOM_PUBLIC_HOSTS),trustProxy:process.env.TRUST_PROXY==='1'});
 const handlePlacement=captionPlacementRoute({key:serverKey,guard});
 const transcribeByKey=createLimiter({perMinute:60,totalConcurrent:8}),transcribeByAddress=createLimiter({perMinute:120,oneAtATime:false});
 setInterval(()=>{transcribeByKey.sweep();transcribeByAddress.sweep();},300000).unref();
@@ -44,7 +44,7 @@ async function sendFile(req,res,name,code=200){
 }
 const languages=LANGUAGES,modes=MODES;
 async function transcribe(req,res,url,host){
- if(req.method!=='POST'||req.headers['x-wordroom-request']!=='1'||!guard.originAllowed(req,host))return json(res,403,{error:'Request rejected'});
+ if(req.method!=='POST'||req.headers['x-moving-words-request']!=='1'||!guard.originAllowed(req,host))return json(res,403,{error:'Request rejected'});
  const resolved=requestKey(req,serverKey);
  if(resolved.error==='invalid')return json(res,400,{error:'That does not look like a Sarvam API key. Check your Sarvam key.',code:'KEY_INVALID'});
  if(resolved.error)return json(res,401,{error:'Add your Sarvam API key to transcribe.',code:'KEY_REQUIRED'});
@@ -83,4 +83,4 @@ const server=http.createServer(async(req,res)=>{
   json(res,404,{error:'Not found'});
  }catch{if(!res.headersSent)json(res,404,{error:'Not found'});else res.destroy();}
 });
-server.listen(port,bind,()=>console.log('Wordroom: http://'+(bind==='0.0.0.0'?'127.0.0.1':bind)+':'+port));
+server.listen(port,bind,()=>console.log('Moving Words: http://'+(bind==='0.0.0.0'?'127.0.0.1':bind)+':'+port));
