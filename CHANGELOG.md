@@ -35,6 +35,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A video the browser can't play, such as HEVC from an iPhone, is named straight away in New project, the Video page and the export dialog, with how to fix it, instead of importing as a black picture and failing at export. Captions-only export still works for it.
 - The source frame rate is read exactly for WebM files (a 25 fps file was read as 25.2), and exports end on a whole frame.
 - Face reframing no longer leaves an empty strip at the edge of the frame when the face sits high or near the side of the shot: the picture moves toward the face only as far as it still fills the frame.
+- Telugu, Hindi and other non-Latin captions are drawn in the font you picked from the first exported frame. Before, a project exported straight after opening could show its first captions in another font, or as empty boxes on computers without that script's fonts, because only the font's Latin letters had been loaded.
 
 ## [0.1.0] - 2026-12-28
 

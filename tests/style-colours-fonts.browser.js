@@ -12,7 +12,7 @@ async () => {
  const noSpokenColour=new Set(['characters_snap_color','pill_pop']);
  const fonts=[null,'"Anton", sans-serif','"Playfair Display", serif','"Dancing Script", cursive','"JetBrains Mono", monospace','"Inter", sans-serif'];
  for(const f of fonts.filter(Boolean))await ensureTemplateFonts({fontFamily:f});
- await ensureTemplateFonts({fontFamily:'"Noto Sans Telugu", sans-serif'});await document.fonts.ready;
+ await ensureTemplateFonts({fontFamily:'"Noto Sans Telugu", sans-serif'},telugu.map(w=>w.text).join(' '));await document.fonts.ready;
  const styles=[];
  for(const spec of referenceCatalogue.templates){await ensureTemplateFonts(referenceCatalogue.byId.get(spec.variantOf)||spec);await ensureTemplateFonts(spec);
   const marks=spec.wordFill||(spec.active&&(spec.active.color||spec.active.background||spec.active.backgroundImage));

@@ -110,7 +110,7 @@ exportVideo=async function(){
   const bitrate=Math.round(size.width*size.height*fps*({low:.055,medium:.10,high:.18}[exportChoice.quality]));
   const {container,codec,audioCodec}=await resolveFrameFormat(M,{size,fps,bitrate,hasAudio,audioRate,audioChannels});
   $('exportSummary').textContent=total.toFixed(1)+'s · '+(container==='mp4'?'MP4':'WebM');
-  for(const c of captions){const style={...settings,...c.style};await ensureTemplateFonts(referenceSpec(style));if(style.fontOverride&&style.font!=='CustomCaptionFont')await ensureTemplateFonts({fontFamily:style.font});}await document.fonts.ready;abort();
+  await loadCaptionFonts();abort();
   canvas.width=size.width;canvas.height=size.height;
   output=new M.Output({format:container==='mp4'?new M.Mp4OutputFormat({fastStart:'in-memory'}):new M.WebMOutputFormat(),target:new M.BufferTarget()});
   videoSource=new M.CanvasSource(canvas,{codec,bitrate,latencyMode:'quality',keyFrameInterval:2});output.addVideoTrack(videoSource,{frameRate:fps});
