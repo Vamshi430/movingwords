@@ -26,6 +26,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Face and background detection runs on the computer's graphics chip when it has one, so the processor stays free. Browsers with only software graphics keep the processor path, which is faster there.
 - The HEVC message says where HEVC plays: Safari, and Chrome or Edge on most Macs, Windows PCs and phones.
 - The Video and Cut pages have far fewer lines: space separates the sections, and buttons and rows are filled instead of outlined. The Video page's title now says Video, like its step.
+- The home page's Framing panel shows one real clip exported from Moving Words in 9:16, 1:1 and 16:9, with face tracking and safe captions on, instead of grey head shapes with boxed captions. The three play in step.
 
 ### Fixed
 

@@ -149,6 +149,27 @@
     tiles.forEach((video) => { if (video.dataset.src) { video.poster = video.dataset.poster; video.src = video.dataset.src; } });
   }
 
+  // Framing panel: one clip in three shapes. They wait for each other, play together while on screen
+  // and restart together, so the same caption shows in all three.
+  const framing = $('.frame-demo');
+  if (framing && !reduceMotion && 'IntersectionObserver' in window) {
+    const clips = $$('video', framing);
+    let visible = false;
+    const ready = () => Promise.all(clips.map((clip) => clip.readyState >= 3 ? null : new Promise((resolve) => clip.addEventListener('canplay', resolve, {once: true}))));
+    const playAll = () => ready().then(() => { if (visible) clips.forEach((clip) => clip.play().catch(() => {})); });
+    clips.forEach((clip) => clip.addEventListener('ended', () => {
+      if (!clips.every((other) => other.ended)) return;
+      clips.forEach((other) => { other.currentTime = 0; });
+      playAll();
+    }));
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) { clips.forEach((clip) => clip.pause()); return; }
+      clips.forEach((clip) => { if (clip.preload !== 'auto') { clip.preload = 'auto'; clip.load(); } });
+      playAll();
+    }, {threshold: 0.35}).observe(framing);
+  }
+
   // Styles page: filter by group and search by name.
   const grid = $('#styleGrid');
   const search = $('#styleSearch');
