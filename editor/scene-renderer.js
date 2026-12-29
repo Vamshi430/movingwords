@@ -5,8 +5,11 @@ function mediaPlacement(W,H,image,face){
  const fit=settings.faceTracking&&face?'cover':settings.mediaFit;
  const scale=(fit==='cover'?Math.max:Math.min)(W/iw,H/ih)*settings.mediaScale;
  const width=iw*scale*settings.mediaWidth,height=ih*scale*settings.mediaHeight;
- const dx=settings.faceTracking&&face?(.5-face.x-face.width/2)*width:0;
- const dy=settings.faceTracking&&face?(.4-face.y-face.height/2)*height:0;
+ // Reframing moves toward the face only as far as the picture still fills the frame, so no empty edge shows.
+ // A picture the user scaled smaller than the frame keeps the full move.
+ const keep=(shift,room)=>room<-.5?shift:Math.max(-Math.max(0,room),Math.min(Math.max(0,room),shift));
+ const dx=settings.faceTracking&&face?keep((.5-face.x-face.width/2)*width,(width-W)/2):0;
+ const dy=settings.faceTracking&&face?keep((.4-face.y-face.height/2)*height,(height-H)/2):0;
  return {width,height,dx,dy,x:W/2+settings.mediaX*W/100,y:H/2+settings.mediaY*H/100,angle:settings.mediaRotation*Math.PI/180};
 }
 function paintMediaImage(context,image,p){
