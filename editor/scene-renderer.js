@@ -38,8 +38,9 @@ function besideFacePlacement(W,H,caption,style,spec,face,p){
  const corner=(fx,fy)=>{const px=(fx-.5)*p.width+p.dx,py=(fy-.5)*p.height+p.dy;return {x:(p.x+px*Math.cos(p.angle)-py*Math.sin(p.angle))/W*100,y:(p.y+px*Math.sin(p.angle)+py*Math.cos(p.angle))/H*100};};
  const a=corner(face.x,face.y),b=corner(face.x+face.width,face.y+face.height),left=Math.max(0,Math.min(a.x,b.x)-3),right=Math.min(100,Math.max(a.x,b.x)+3),top=Math.min(a.y,b.y),bottom=Math.max(a.y,b.y);
  if(spec.overHead)return {textX:refClamp((left+right)/2,20,80),position:refClamp(top+(spec.headOverlapPct??-3)+offset,8,80)};
- const room={left,right:100-right};let side=prefer;if(room[side]<30&&room[other(side)]>room[side])side=other(side);
- if(room[side]<30)return {textX:50+(prefer==='left'?-1:1)*(spec.chestSwingPct??14),position:refClamp(bottom+12+offset,20,88),fitWidthPct:64};
+ // Beside needs about a third of the frame free, or the words get too small: then chest height.
+ const room={left,right:100-right},need=spec.besideRoomPct??36;let side=prefer;if(room[side]<need&&room[other(side)]>room[side])side=other(side);
+ if(room[side]<need)return {textX:50+(prefer==='left'?-1:1)*(spec.chestSwingPct??14),position:refClamp(bottom+12+offset,20,88),fitWidthPct:64};
  return {textX:side==='left'?left/2:(right+100)/2,position:refClamp((top+bottom)/2+offset,10,90),fitWidthPct:room[side]*.94};
 }
 function renderStudioFrame(context,W,H,image,at,subject,options={}){

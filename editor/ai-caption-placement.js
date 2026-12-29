@@ -65,9 +65,10 @@ function aiCaptionPlacementStyle(W,H,caption,style,face,p){
 }
 function captionRenderPlacement(W,H,caption,style,face,p){
  const placed=aiCaptionPlacementStyle(W,H,caption,style,face,p);
- // Styles made to sit behind the person (Behind You) overlap the head on purpose, so they are not moved off the face.
- const behindByStyle=typeof referenceSpec==='function'&&referenceSpec(style)?.behindSubject&&captionBehindSubject(caption);
- return safeCaptionPlacement(W,H,caption,placed,(caption.aiPlacement?.keyword&&style.behindSubject)||behindByStyle?null:face,p);
+ // Styles made to sit behind the person (Behind You) overlap the head on purpose, and styles placed beside the face
+ // (Small Big Small, Side Block) are already placed from it, so neither is moved off the face again; both stay in frame.
+ const spec=typeof referenceSpec==='function'?referenceSpec(style):null,placedFromFace=(spec?.behindSubject&&captionBehindSubject(caption))||(spec?.besideFace&&!caption.aiPlacement);
+ return safeCaptionPlacement(W,H,caption,placed,(caption.aiPlacement?.keyword&&style.behindSubject)||placedFromFace?null:face,p);
 }
 const placementSetStyle=setStyle;
 setStyle=function(key,value){

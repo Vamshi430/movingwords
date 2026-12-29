@@ -22,7 +22,7 @@ Made by **Vamshi** · follow along on Instagram for new styles and features.
 ## Features
 
 - **Captions in your language.** Transcribe with Sarvam in 22 Indian languages and English, or let it detect the language. Get native script, Roman letters like Tenglish or Hinglish, an English translation, or a natural mix. You can also import an SRT or paste a transcript.
-- **Caption styles.** 76 animated caption styles with 38 extra motion variants, 158 fonts loaded on demand, and your own font files. Highlight any word, and set colour, size, position, rotation, outline and spacing for every caption or just the selected ones.
+- **Caption styles.** 104 animated caption styles, 38 of them Moving Words' own (a big word behind you, words beside your face, a red line through a highlighted word), plus 38 extra motion variants, 158 fonts loaded on demand, and your own font files. Highlight any word, and set colour, size, position, rotation, outline and spacing for every caption or just the selected ones.
 - **Framing.** Portrait, original, square, 4:5 and landscape. Face tracking on your device can reframe the video, make captions follow a face, or put words behind the person.
 - **Safe captions.** Captions stay inside the frame and move off the speaker's face on their own.
 - **Timeline.** Video, caption and audio tracks. Split the video at the playhead, box-select or click video pieces and captions and delete them in one step, with trimming, silence detection, undo, redo and keyboard shortcuts.

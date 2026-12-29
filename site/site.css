@@ -207,10 +207,11 @@ em.serif,.serif{font-family:var(--serif);font-style:italic;font-weight:600;lette
 /* Styles gallery */
 .styles-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:48px}
 .style-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.style-card{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#111217;box-shadow:var(--shadow)}
-.style-card video,.style-card img{width:100%;height:100%;object-fit:cover}
-.style-card figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:28px 16px 14px;background:linear-gradient(transparent,rgb(0 0 0 / .65));color:#fff;font-size:14px;font-weight:600}
-.style-card figcaption small{color:rgb(255 255 255 / .7);font-weight:500;font-size:12px}
+.style-card{position:relative}
+.style-card video,.style-card img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:12px;background:#111217;box-shadow:var(--shadow)}
+/* The name sits under the clip, not over it, so nothing covers the captions. */
+.style-card figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 2px 0;color:var(--ink);font-size:15px;font-weight:600}
+.style-card figcaption small{color:var(--muted);font-weight:500;font-size:12.5px}
 figure.style-card{margin:0}
 .styles-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
 .styles-foot ul{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0;padding:0;list-style:none}
@@ -440,7 +441,7 @@ figure.style-card{margin:0}
  .script-demo .segmented{width:100%}
  .script-demo .segmented button{flex:1 1 auto;padding:0 8px}
  .script-line{min-height:5.6em;font-size:24px}
- .style-card figcaption{padding:24px 12px 10px;font-size:13px}
+ .style-card figcaption{padding-top:8px;font-size:14px}
  .style-card figcaption small{display:none}
 }
 .styles-more{display:flex;justify-content:center;margin-top:28px}

@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- The website's Styles page shows only Moving Words' own styles for now: 33 clips, each a real export on Vamshi's own video, grouped as Around you, Marked words, Big and bold and Clean lines. Names sit under the clips instead of over them, the home page leads with the new styles, and the copy says what the styles do.
 - Every catalogue style is restyled: each keeps its layout, sizes, spacing, motion and name, and only its fonts and colours change. Fonts are close cousins mixed across styles (League Gothic, Bebas Neue, Reddit Sans, Plus Jakarta Sans, Figtree, Outfit, Archivo, Playfair Display, Allura, Kaushan Script and others), picked so no style's words overlap more than before; neon greens and yellows move to our amber, coral and blue, and white glows take a blue tint. Projects keep their styles and open with the new look.
 - Wordroom is now called Moving Words, with a new logo and the address movingwords.pages.dev. Projects, settings and Sarvam keys saved in your browser carry over. Self-hosted servers read `MOVINGWORDS_PUBLIC_HOSTS`, and still accept the old `WORDROOM_PUBLIC_HOSTS`.
 - The editor sends your Sarvam key straight from the browser to Sarvam. No Moving Words server sees it, so Moving Words can be hosted as plain files. A self-hosted server with its own key is still used by visitors who have no key, and it uses the same requests (`editor/sarvam-api.mjs`); the `sarvamai` package is no longer needed.

@@ -1,401 +1,170 @@
 {
- "note": "Style tiles for the website. Rendered by tools/render-site-media.mjs; written into index.html and styles.html by tools/build-style-pages.mjs. wr-* are Moving Words originals; the rest come from template-specs.json.",
+ "note": "Style tiles for the website: Moving Words' own styles only (editor/movingwords-styles.json, mw-*, and the built-in styles, wr-*), each a 3.2 s slice of Vamshi's internships clip at 4:5 with its real word timings. Rendered by tools/render-site-media.mjs from workspace/personal/editing/wordroom-site/originals/tiles-config.json; written into index.html and styles.html by tools/build-style-pages.mjs.",
  "styles": [
+  {
+   "file": "mw-behind",
+   "name": "Behind You",
+   "group": "around"
+  },
+  {
+   "file": "mw-small-big-small",
+   "name": "Small Big Small",
+   "group": "around"
+  },
+  {
+   "file": "mw-side-block",
+   "name": "Side Block",
+   "group": "around"
+  },
+  {
+   "file": "mw-struck",
+   "name": "Struck Out",
+   "group": "marked"
+  },
+  {
+   "file": "mw-loop",
+   "name": "Red Loop",
+   "group": "marked"
+  },
+  {
+   "file": "mw-redacted",
+   "name": "Redacted",
+   "group": "marked"
+  },
+  {
+   "file": "mw-packed",
+   "name": "Packed",
+   "group": "bold"
+  },
+  {
+   "file": "mw-tall-caps",
+   "name": "Tall Caps",
+   "group": "bold"
+  },
+  {
+   "file": "mw-big-number",
+   "name": "Big Number",
+   "group": "bold"
+  },
+  {
+   "file": "mw-poster",
+   "name": "Poster Block",
+   "group": "bold"
+  },
+  {
+   "file": "mw-marker",
+   "name": "Marker",
+   "group": "marked"
+  },
+  {
+   "file": "mw-ruled",
+   "name": "Ruled",
+   "group": "marked"
+  },
+  {
+   "file": "mw-chest",
+   "name": "Chest Line",
+   "group": "bold"
+  },
+  {
+   "file": "mw-one-word",
+   "name": "One at a Time",
+   "group": "bold"
+  },
+  {
+   "file": "mw-word-mix",
+   "name": "Word Mix",
+   "group": "clean"
+  },
+  {
+   "file": "mw-one-line",
+   "name": "One Line",
+   "group": "clean"
+  },
+  {
+   "file": "mw-quiet",
+   "name": "Quiet Line",
+   "group": "clean"
+  },
+  {
+   "file": "mw-memoir",
+   "name": "Memoir",
+   "group": "clean"
+  },
+  {
+   "file": "mw-note-print",
+   "name": "Note and Print",
+   "group": "clean"
+  },
+  {
+   "file": "mw-chat",
+   "name": "Chat Bubble",
+   "group": "clean"
+  },
+  {
+   "file": "mw-two-voices",
+   "name": "Two Voices",
+   "group": "clean"
+  },
+  {
+   "file": "mw-blue-label",
+   "name": "Blue Label",
+   "group": "marked"
+  },
+  {
+   "file": "mw-tape",
+   "name": "Tape",
+   "group": "marked"
+  },
+  {
+   "file": "mw-echo",
+   "name": "Echo",
+   "group": "bold"
+  },
+  {
+   "file": "mw-light-heavy",
+   "name": "Light and Heavy",
+   "group": "bold"
+  },
+  {
+   "file": "mw-desi",
+   "name": "Desi Bold",
+   "group": "bold"
+  },
+  {
+   "file": "mw-slim",
+   "name": "Slim",
+   "group": "clean"
+  },
+  {
+   "file": "mw-name-tag",
+   "name": "Name Tag",
+   "group": "clean"
+  },
   {
    "file": "wr-stack",
    "name": "Impact stack",
-   "group": "original",
-   "motions": 1
+   "group": "bold"
   },
   {
    "file": "wr-duo",
    "name": "Script overlap",
-   "group": "original",
-   "motions": 1
+   "group": "clean"
   },
   {
    "file": "wr-glow",
    "name": "After hours",
-   "group": "original",
-   "motions": 1
+   "group": "bold"
   },
   {
    "file": "wr-editorial",
    "name": "Editorial",
-   "group": "original",
-   "motions": 1
+   "group": "clean"
   },
   {
    "file": "wr-pop",
    "name": "Colour pop",
-   "group": "original",
-   "motions": 1
-  },
-  {
-   "file": "viral-minimalist",
-   "name": "Plainspoken",
-   "group": "expressive",
-   "motions": 4
-  },
-  {
-   "file": "editorial",
-   "name": "Broadsheet",
-   "group": "expressive",
-   "motions": 5
-  },
-  {
-   "file": "magazine",
-   "name": "Cover Line",
-   "group": "expressive",
-   "motions": 5
-  },
-  {
-   "file": "ink-flow",
-   "name": "Inkwell",
-   "group": "expressive",
-   "motions": 3
-  },
-  {
-   "file": "zyada",
-   "name": "Overflow",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "neon-script",
-   "name": "Night Script",
-   "group": "expressive",
-   "motions": 5
-  },
-  {
-   "file": "kinetic-stack",
-   "name": "Stacked",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "ekdam",
-   "name": "All In",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "trio-lockup",
-   "name": "Three Up",
-   "group": "expressive",
-   "motions": 4
-  },
-  {
-   "file": "script-duo",
-   "name": "Pen Pair",
-   "group": "expressive",
-   "motions": 5
-  },
-  {
-   "file": "pop-viral",
-   "name": "Fizz",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "active-box",
-   "name": "Spoken Box",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "italic-glow",
-   "name": "Lean Glow",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "center-script",
-   "name": "Midline Script",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "script-lessons",
-   "name": "Notebook",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "hand-wiggle",
-   "name": "Doodle",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "hand-underline",
-   "name": "Marked Up",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "red-signature",
-   "name": "Red Ink",
-   "group": "expressive",
-   "motions": 3
-  },
-  {
-   "file": "glow-caps",
-   "name": "Lit Caps",
-   "group": "expressive",
-   "motions": 4
-  },
-  {
-   "file": "mint-pop",
-   "name": "Mint",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "paper-tags",
-   "name": "Torn Tags",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "typo-stairs",
-   "name": "Staircase",
-   "group": "expressive",
-   "motions": 4
-  },
-  {
-   "file": "word-stairs",
-   "name": "Landing",
-   "group": "expressive",
-   "motions": 5
-  },
-  {
-   "file": "word-scatter",
-   "name": "Confetti",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "slide-glow",
-   "name": "Glide Glow",
-   "group": "expressive",
-   "motions": 3
-  },
-  {
-   "file": "letter-slide",
-   "name": "Letterfall",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "punch-line",
-   "name": "Knockout",
-   "group": "expressive",
-   "motions": 1
-  },
-  {
-   "file": "bounce-up",
-   "name": "Hop Up",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "fade-up",
-   "name": "Rise",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "fade-down",
-   "name": "Settle",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "scale-fade",
-   "name": "Bloom",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "scale-rot-snap",
-   "name": "Twist Snap",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "blur-in-up",
-   "name": "Focus Up",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "blur-in-down",
-   "name": "Focus Down",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "color-slide-in",
-   "name": "Tint Slide",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "color-bounce-up",
-   "name": "Tint Hop Up",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "color-bounce-down",
-   "name": "Tint Hop Down",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "characters",
-   "name": "Letter by Letter",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "characters-snap",
-   "name": "Letter Snap",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "characters-snap-color",
-   "name": "Letter Snap Tint",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "type",
-   "name": "Typed Out",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "lyrical-pop",
-   "name": "Lyric",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "slide-up-words",
-   "name": "Word Lift",
-   "group": "motion",
-   "motions": 1
-  },
-  {
-   "file": "word-fill",
-   "name": "Fill",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "bold-pop",
-   "name": "Heavy Pop",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "shadow-fade",
-   "name": "Soft Shadow",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "pill-pop",
-   "name": "Capsule",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "bold-punch",
-   "name": "Hammer",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "karaoke",
-   "name": "Sing Along",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "minimal-clean",
-   "name": "Bare",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "neon-night",
-   "name": "Night Sign",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "beast-mode",
-   "name": "Shout",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "serif-story",
-   "name": "Storybook",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "typewriter",
-   "name": "Keys",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "outline-ghost",
-   "name": "Hollow",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "gradient-wave",
-   "name": "Spectrum",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "spotlight",
-   "name": "Stage Light",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "chip-box",
-   "name": "Tab",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "clean-sans",
-   "name": "Crisp",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "impact-stroke",
-   "name": "Poster",
-   "group": "subtitles",
-   "motions": 1
-  },
-  {
-   "file": "read-along",
-   "name": "Follow Along",
-   "group": "subtitles",
-   "motions": 1
+   "group": "bold"
   }
  ]
 }

@@ -41,12 +41,12 @@ The Noto fonts are cut down to the letters the website uses, by `tools/subset-si
 - `docs/demo.webp` (the editor demo at the top of the README)
 - `site/vamshi.jpg` (the author's photo)
 
-The talking-head footage in `site/media/hero-*.mp4`, `site/media/hero-poster.jpg`, `site/media/sarvam-key.mp4` and `docs/demo.webp`, and the photo in `site/vamshi.jpg`, are the author's own, copyright Bellam Vamshi Krishna.
+The talking-head footage in `site/media/hero-*.mp4`, `site/media/hero-poster.jpg`, `site/media/sarvam-key.mp4`, `site/media/styles/`, `site/media/framing-*` and `docs/demo.webp`, and the photo in `site/vamshi.jpg`, are the author's own, copyright Bellam Vamshi Krishna.
 They are not covered by this project's licence and may not be reused outside this project.
 `site/media/sarvam-key.mp4` also shows screens of Sarvam's dashboard, to explain how to get a key; those screens are Sarvam's.
 Its music and sound effects were synthesized for Moving Words by the author, with no samples from other works.
 The captions in every clip, and the style tiles in `site/media/styles/`, were rendered by Moving Words with `tools/render-site-media.mjs`.
-Most style tiles in `site/media/styles/`, and the hero's default Bare clip, show styles from the caption style catalogue described below, so the same terms apply to them; the tiles named `wr-*` and the hero's Impact stack and Script overlap clips use the built-in styles.
+The style tiles in `site/media/styles/` show only Moving Words' own styles (`mw-*` from `editor/movingwords-styles.json`, `wr-*` the built-in styles), on the author's own footage, which the paragraph above covers. The hero's default Bare clip and the Framing clips show a style from the caption style catalogue described below, so the same terms apply to them; the hero's Impact stack and Script overlap clips use the built-in styles.
 
 ### Caption style catalogue
 

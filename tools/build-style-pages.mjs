@@ -9,16 +9,17 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const {styles} = JSON.parse(await readFile(path.join(root, 'site/media/styles/styles.json'), 'utf8'));
 const groups = [
   ['all', 'All'],
-  ['original', 'Moving Words originals'],
-  ['expressive', 'Expressive'],
-  ['motion', 'Motion'],
-  ['subtitles', 'Subtitles'],
+  ['around', 'Around you'],
+  ['marked', 'Marked words'],
+  ['bold', 'Big and bold'],
+  ['clean', 'Clean lines'],
 ];
-// The home page shows a short mix; the Styles page shows everything.
-const preview = ['wr-stack', 'kinetic-stack', 'wr-duo', 'script-duo', 'ekdam', 'wr-glow', 'red-signature', 'pop-viral'];
+// The home page shows a short mix; the Styles page shows every Moving Words style.
+const preview = ['mw-behind', 'mw-struck', 'mw-small-big-small', 'mw-packed', 'mw-redacted', 'mw-word-mix', 'mw-loop', 'mw-big-number'];
 
 const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const label = (style) => style.group === 'original' ? 'Original' : style.motions > 1 ? `${style.motions} motions` : '';
+// Every style shown is Moving Words' own; the small label under the name is its group.
+const label = (style) => (groups.find(([group]) => group === style.group) || [])[1] || '';
 function card(style, {eager}) {
   const src = `/site/media/styles/${style.file}`;
   const small = label(style) ? ` <small>${label(style)}</small>` : '';
@@ -51,6 +52,6 @@ let page = await readFile(path.join(root, 'site/styles.html'), 'utf8');
 page = replaceBlock(page, 'filters', groups.map(([group, name], index) =>
   `    <button type="button" data-filter="${group}" aria-pressed="${index === 0}">${name} <span>${count(group)}</span></button>`).join('\n'));
 page = replaceBlock(page, 'grid', styles.map((style, index) => '   ' + card(style, {eager: index < 8})).join('\n'));
-page = page.replace(/Here are \d+ of them/g, `Here are ${styles.length} of them`);
+page = page.replace(/\b\d+ caption styles of our own/g, `${styles.length} caption styles of our own`);
 await writeFile(path.join(root, 'site/styles.html'), page);
 console.log(`Wrote ${preview.length} preview tiles and ${styles.length} styles.`);
