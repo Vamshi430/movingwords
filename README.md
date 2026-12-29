@@ -131,6 +131,6 @@ Email [bellamvamshi3@gmail.com](mailto:bellamvamshi3@gmail.com) to ask for one.
 - Transcription and AI features by [Sarvam AI](https://www.sarvam.ai).
 - Video encoding with [Mediabunny](https://mediabunny.dev), face tracking with Google's [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide).
 - Fonts from [Google Fonts](https://fonts.google.com), including the Noto family.
-- Many caption styles are based on the public catalogue of [Fluxocut](https://fluxocut.com), under names of its own. Moving Words is not affiliated with Fluxocut.
+- Many caption styles started from the layouts in the public catalogue of [Fluxocut](https://fluxocut.com); their fonts, colours and motion are Moving Words' own. Moving Words is not affiliated with Fluxocut.
 
 Bundled third-party files keep their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

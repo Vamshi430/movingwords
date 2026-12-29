@@ -101,11 +101,21 @@ function refFirstStop(gradient){const m=String(gradient||'').match(/(#[0-9a-fA-F
 function refBaseRole(spec){const base=String(spec.base?.color||'').trim(),dim=base.match(/^rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*([\d.]+)\s*\)$/);return /^#[0-9a-fA-F]{3,8}$/.test(base)?'{text}':dim?'{text@'+dim[1]+'}':base||'{text}';}
 function refColorRoles(css,spec,highlighted,isActive){
  css={...css};const boxed=refIsBoxed(css,spec);
+ // The box every word sits on (Keys) is not a highlight box: there the highlight colours the letters.
+ const sharedBox=boxed&&!spec.paperTag&&css.background===spec.base?.background;
  if(highlighted){
-  if(boxed){css.background='{accent}';return css;}
+  if(boxed&&!sharedBox){
+   css.background='{accent}';
+   // Letters never take the colour of their own box (Feed Bold's spoken word did).
+   if(String(css.color||'').includes('{accent}'))css.color=spec.highlight?.color&&!String(spec.highlight.color).includes('{accent}')?spec.highlight.color:'{text}';
+   return css;
+  }
   if(String(css.backgroundImage||'').includes('{accent}'))return css;
+  const outline=css.color==='transparent';
   css.color='{accent}';delete css.backgroundImage;delete css.WebkitBackgroundClip;delete css.backgroundClip;
-  if(css.WebkitTextStroke&&!/^0/.test(String(css.WebkitTextStroke)))css.WebkitTextStroke=String(css.WebkitTextStroke).replace(/(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)|\{\w+\})\s*$/,'{accent}');
+  // Only outline-only styles (Hollow) colour the outline; filled words keep their dark outline, or the letters and a
+  // thick outline in one colour merge into a blob (Heavy Pop, Shout, Poster).
+  if(outline&&css.WebkitTextStroke&&!/^0/.test(String(css.WebkitTextStroke)))css.WebkitTextStroke=String(css.WebkitTextStroke).replace(/(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)|\{\w+\})\s*$/,'{accent}');
   return css;
  }
  if(!spec.defaults?.secondary)for(const key of ['color','background','backgroundImage','textShadow','filter','WebkitTextStroke'])css[key]=refSwapAccent(css[key]);
@@ -133,7 +143,7 @@ function refRoleDefaults(spec){
  const d=spec.defaults||{},old={textColor:d.text||'#ffffff',accent:d.accent||d.highlight||'#22c55e',secondary:d.secondary||'#ff875d'};
  const literal=v=>{const t=String(v||'').trim();return REF_LITERAL_COLOR.test(t)?t:null;};
  const resolve=v=>{if(!v)return null;const t=String(v).trim();if(t==='{accent}')return old.accent;if(t==='{secondary}')return old.secondary;if(t==='{text}')return old.textColor;return literal(t);};
- const colourOf=item=>{if(!item)return null;const css=item.css||{};if(refIsBoxed(css,spec))return resolve(css.background);if(/gradient/.test(String(css.backgroundImage||'')))return String(css.backgroundImage).includes('{accent}')?old.accent:resolve(refFirstStop(css.backgroundImage));if(css.color==='transparent'&&css.WebkitTextStroke){const m=String(css.WebkitTextStroke).match(/(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)|\{\w+\})\s*$/);return resolve(m&&m[1]);}return resolve(css.color||'{text}');};
+ const colourOf=item=>{if(!item)return null;const css=item.css||{};if(refIsBoxed(css,spec)&&(spec.paperTag||css.background!==spec.base?.background))return resolve(css.background);if(/gradient/.test(String(css.backgroundImage||'')))return String(css.backgroundImage).includes('{accent}')?old.accent:resolve(refFirstStop(css.backgroundImage));if(css.color==='transparent'&&css.WebkitTextStroke){const m=String(css.WebkitTextStroke).match(/(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)|\{\w+\})\s*$/);return resolve(m&&m[1]);}return resolve(css.color||'{text}');};
  let hlColour=null;
  try{const context=document.createElement('canvas').getContext('2d'),words=['make','every','word','matter'].map((text,i)=>({text,start:i*.4,end:(i+1)*.4,highlight:i===1}));
   const layout=refLayoutUnanchored(context,360,240,{start:0,end:2,manualHighlights:true,words},spec,{...settings,...old,colorModel:1,size:56,textX:50,position:50,animation:'template',template:'ref:'+(spec.variantOf||spec.id),templateVariant:spec.id},1.9,true);

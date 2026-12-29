@@ -1,9 +1,7 @@
 {
   "source": {
-    "url": "https://fluxocut.com/_next/static/chunks/5376-fab7ad1b7b1ecaad.js",
-    "extractedAt": "2026-10-15T17:12:27.510Z",
-    "kind": "public declarative template specifications",
-    "notes": "Resolved declarative template definitions and animation variants. No third-party executable renderer included."
+    "name": "Moving Words caption styles",
+    "notes": "Layouts were first derived from the public Fluxocut caption-style catalogue (fetched 2026-10-15). Since 2026-12-29 every style uses Moving Words' own fonts, colours, shadows and motion timing."
   },
   "templates": [
     {
@@ -27,159 +25,165 @@
     {
       "id": "viral_minimalist",
       "name": "Plainspoken",
-      "variantName": "Basic",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#22C55E"
+        "accent": "#FFC21A"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 600,
-        "letterSpacing": "-0.01em",
-        "textShadow": "0 2px 14px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5)"
+        "letterSpacing": "0em",
+        "textShadow": "0 3px 14px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.45)"
       },
       "active": {
-        "fontWeight": 900,
+        "fontWeight": 800,
         "textTransform": "uppercase",
-        "letterSpacing": "-0.02em"
+        "letterSpacing": "0.01em"
       },
       "highlight": {
         "color": "{accent}"
       },
       "layout": "stack",
       "defaultMaxWords": 6,
+      "defaultFontScale": 2.2,
       "entrance": {
-        "kind": "fade",
-        "durationMs": 200,
+        "kind": "slide-up",
+        "durationMs": 220,
+        "distanceEm": 0.25,
+        "easing": "out",
         "blur": false
-      }
+      },
+      "variantName": "Basic"
     },
     {
       "id": "viral_minimalist_left",
       "name": "Plainspoken · Slide Left",
-      "variantOf": "viral_minimalist",
-      "variantName": "Slide Left",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#22C55E"
+        "accent": "#FFC21A"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 600,
-        "letterSpacing": "-0.01em",
-        "textShadow": "0 2px 14px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5)"
+        "letterSpacing": "0em",
+        "textShadow": "0 3px 14px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.45)"
       },
       "active": {
-        "fontWeight": 900,
+        "fontWeight": 800,
         "textTransform": "uppercase",
-        "letterSpacing": "-0.02em"
+        "letterSpacing": "0.01em"
       },
       "highlight": {
         "color": "{accent}"
       },
       "layout": "stack",
       "defaultMaxWords": 6,
+      "defaultFontScale": 2.2,
       "entrance": {
         "kind": "slide-left",
-        "durationMs": 240,
-        "distanceEm": 0.55,
+        "durationMs": 276,
+        "distanceEm": 0.63,
         "blur": false
-      }
+      },
+      "variantOf": "viral_minimalist",
+      "variantName": "Slide Left"
     },
     {
       "id": "viral_minimalist_up",
       "name": "Plainspoken · Slide Up",
-      "variantOf": "viral_minimalist",
-      "variantName": "Slide Up",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#22C55E"
+        "accent": "#FFC21A"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 600,
-        "letterSpacing": "-0.01em",
-        "textShadow": "0 2px 14px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5)"
+        "letterSpacing": "0em",
+        "textShadow": "0 3px 14px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.45)"
       },
       "active": {
-        "fontWeight": 900,
+        "fontWeight": 800,
         "textTransform": "uppercase",
-        "letterSpacing": "-0.02em"
+        "letterSpacing": "0.01em"
       },
       "highlight": {
         "color": "{accent}"
       },
       "layout": "stack",
       "defaultMaxWords": 6,
+      "defaultFontScale": 2.2,
       "entrance": {
         "kind": "slide-up",
-        "durationMs": 240,
-        "distanceEm": 0.55,
+        "durationMs": 276,
+        "distanceEm": 0.63,
         "blur": false
-      }
+      },
+      "variantOf": "viral_minimalist",
+      "variantName": "Slide Up"
     },
     {
       "id": "viral_minimalist_down",
       "name": "Plainspoken · Slide Down",
-      "variantOf": "viral_minimalist",
-      "variantName": "Slide Down",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#22C55E"
+        "accent": "#FFC21A"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 600,
-        "letterSpacing": "-0.01em",
-        "textShadow": "0 2px 14px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.5)"
+        "letterSpacing": "0em",
+        "textShadow": "0 3px 14px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.45)"
       },
       "active": {
-        "fontWeight": 900,
+        "fontWeight": 800,
         "textTransform": "uppercase",
-        "letterSpacing": "-0.02em"
+        "letterSpacing": "0.01em"
       },
       "highlight": {
         "color": "{accent}"
       },
       "layout": "stack",
       "defaultMaxWords": 6,
+      "defaultFontScale": 2.2,
       "entrance": {
         "kind": "slide-down",
-        "durationMs": 240,
-        "distanceEm": 0.55,
+        "durationMs": 276,
+        "distanceEm": 0.63,
         "blur": false
-      }
+      },
+      "variantOf": "viral_minimalist",
+      "variantName": "Slide Down"
     },
     {
       "id": "editorial",
       "name": "Broadsheet",
       "variantName": "None",
       "uppercase": false,
-      "fontFamily": "'Poppins', sans-serif",
+      "fontFamily": "'Bricolage Grotesque', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -232,7 +236,7 @@
       "variantOf": "editorial",
       "variantName": "Slide Down",
       "uppercase": false,
-      "fontFamily": "'Poppins', sans-serif",
+      "fontFamily": "'Bricolage Grotesque', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -249,10 +253,10 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-down",
-        "distanceEm": 0.35,
+        "distanceEm": 0.4,
         "easing": "out",
         "blur": false,
-        "durationMs": 300
+        "durationMs": 345
       },
       "splitTwoLines": true,
       "wordAlign": "justify",
@@ -288,7 +292,7 @@
       "variantOf": "editorial",
       "variantName": "Blur In",
       "uppercase": false,
-      "fontFamily": "'Poppins', sans-serif",
+      "fontFamily": "'Bricolage Grotesque', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -307,7 +311,7 @@
         "kind": "fade",
         "easing": "out",
         "blur": true,
-        "durationMs": 400
+        "durationMs": 460
       },
       "splitTwoLines": true,
       "wordAlign": "justify",
@@ -343,7 +347,7 @@
       "variantOf": "editorial",
       "variantName": "Slide Left",
       "uppercase": false,
-      "fontFamily": "'Poppins', sans-serif",
+      "fontFamily": "'Bricolage Grotesque', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -360,10 +364,10 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-left",
-        "distanceEm": 0.4,
+        "distanceEm": 0.46,
         "easing": "out",
         "blur": false,
-        "durationMs": 300
+        "durationMs": 345
       },
       "splitTwoLines": true,
       "wordAlign": "justify",
@@ -399,7 +403,7 @@
       "variantOf": "editorial",
       "variantName": "By Letter",
       "uppercase": false,
-      "fontFamily": "'Poppins', sans-serif",
+      "fontFamily": "'Bricolage Grotesque', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -450,55 +454,53 @@
     {
       "id": "magazine",
       "name": "Cover Line",
-      "variantName": "Pop",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
       "defaults": {
-        "text": "#ffffff"
+        "text": "#FFE7B0"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 700,
-        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+        "textShadow": "0 3px 14px rgba(0,0,0,0.5)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "fade",
-        "durationMs": 200,
-        "scaleFrom": 0.92,
+        "durationMs": 320,
         "easing": "out",
-        "blur": false
+        "blur": true
       },
       "lockupLongestMiddle": true,
       "lockupFourRows": true,
       "lockupRowCss": {
         "top": {
-          "fontFamily": "'Imperial Script', cursive",
-          "fontWeight": 700,
-          "textTransform": "capitalize",
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
           "letterSpacing": "0em"
         },
         "top2": {
           "textTransform": "uppercase",
           "fontWeight": 800,
-          "letterSpacing": "-0.055em"
+          "letterSpacing": "0.1em"
         },
         "middle": {
-          "fontFamily": "'Montserrat', sans-serif",
+          "fontFamily": "'Playfair Display', serif",
           "fontWeight": 700,
           "fontStyle": "italic",
-          "textTransform": "uppercase",
-          "letterSpacing": "-0.045em"
+          "textTransform": "lowercase",
+          "letterSpacing": "-0.02em"
         },
         "bottom": {
-          "fontFamily": "var(--font-instrument-serif), Georgia, serif",
-          "fontWeight": 400,
-          "fontStyle": "italic",
-          "letterSpacing": "0em"
+          "fontWeight": 500,
+          "textTransform": "uppercase",
+          "letterSpacing": "0.16em"
         }
       },
       "lockupRowSizeMul": [
@@ -521,6 +523,7 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "defaultHighlightRule": "longest3",
+      "variantName": "Pop",
       "previewWords": [
         "and",
         "then",
@@ -533,27 +536,25 @@
     {
       "id": "magazine_up",
       "name": "Cover Line · Slide Up",
-      "variantOf": "magazine",
-      "variantName": "Slide Up",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
       "defaults": {
-        "text": "#ffffff"
+        "text": "#FFE7B0"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 700,
-        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+        "textShadow": "0 3px 14px rgba(0,0,0,0.5)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "slide-up",
-        "durationMs": 300,
-        "distanceEm": 0.28,
+        "durationMs": 345,
+        "distanceEm": 0.32,
         "easing": "out",
         "blur": false
       },
@@ -561,28 +562,28 @@
       "lockupFourRows": true,
       "lockupRowCss": {
         "top": {
-          "fontFamily": "'Imperial Script', cursive",
-          "fontWeight": 700,
-          "textTransform": "capitalize",
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
           "letterSpacing": "0em"
         },
         "top2": {
           "textTransform": "uppercase",
           "fontWeight": 800,
-          "letterSpacing": "-0.055em"
+          "letterSpacing": "0.1em"
         },
         "middle": {
-          "fontFamily": "'Montserrat', sans-serif",
+          "fontFamily": "'Playfair Display', serif",
           "fontWeight": 700,
           "fontStyle": "italic",
-          "textTransform": "uppercase",
-          "letterSpacing": "-0.045em"
+          "textTransform": "lowercase",
+          "letterSpacing": "-0.02em"
         },
         "bottom": {
-          "fontFamily": "var(--font-instrument-serif), Georgia, serif",
-          "fontWeight": 400,
-          "fontStyle": "italic",
-          "letterSpacing": "0em"
+          "fontWeight": 500,
+          "textTransform": "uppercase",
+          "letterSpacing": "0.16em"
         }
       },
       "lockupRowSizeMul": [
@@ -605,6 +606,8 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "defaultHighlightRule": "longest3",
+      "variantOf": "magazine",
+      "variantName": "Slide Up",
       "previewWords": [
         "and",
         "then",
@@ -617,27 +620,25 @@
     {
       "id": "magazine_right",
       "name": "Cover Line · Slide Right",
-      "variantOf": "magazine",
-      "variantName": "Slide Right",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
       "defaults": {
-        "text": "#ffffff"
+        "text": "#FFE7B0"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 700,
-        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+        "textShadow": "0 3px 14px rgba(0,0,0,0.5)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "slide-right",
-        "durationMs": 300,
-        "distanceEm": 0.28,
+        "durationMs": 345,
+        "distanceEm": 0.32,
         "easing": "out",
         "blur": false
       },
@@ -645,28 +646,28 @@
       "lockupFourRows": true,
       "lockupRowCss": {
         "top": {
-          "fontFamily": "'Imperial Script', cursive",
-          "fontWeight": 700,
-          "textTransform": "capitalize",
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
           "letterSpacing": "0em"
         },
         "top2": {
           "textTransform": "uppercase",
           "fontWeight": 800,
-          "letterSpacing": "-0.055em"
+          "letterSpacing": "0.1em"
         },
         "middle": {
-          "fontFamily": "'Montserrat', sans-serif",
+          "fontFamily": "'Playfair Display', serif",
           "fontWeight": 700,
           "fontStyle": "italic",
-          "textTransform": "uppercase",
-          "letterSpacing": "-0.045em"
+          "textTransform": "lowercase",
+          "letterSpacing": "-0.02em"
         },
         "bottom": {
-          "fontFamily": "var(--font-instrument-serif), Georgia, serif",
-          "fontWeight": 400,
-          "fontStyle": "italic",
-          "letterSpacing": "0em"
+          "fontWeight": 500,
+          "textTransform": "uppercase",
+          "letterSpacing": "0.16em"
         }
       },
       "lockupRowSizeMul": [
@@ -689,6 +690,8 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "defaultHighlightRule": "longest3",
+      "variantOf": "magazine",
+      "variantName": "Slide Right",
       "previewWords": [
         "and",
         "then",
@@ -701,27 +704,25 @@
     {
       "id": "magazine_down",
       "name": "Cover Line · Slide Down",
-      "variantOf": "magazine",
-      "variantName": "Slide Down",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
       "defaults": {
-        "text": "#ffffff"
+        "text": "#FFE7B0"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 700,
-        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+        "textShadow": "0 3px 14px rgba(0,0,0,0.5)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "slide-down",
-        "durationMs": 300,
-        "distanceEm": 0.28,
+        "durationMs": 345,
+        "distanceEm": 0.32,
         "easing": "out",
         "blur": false
       },
@@ -729,28 +730,28 @@
       "lockupFourRows": true,
       "lockupRowCss": {
         "top": {
-          "fontFamily": "'Imperial Script', cursive",
-          "fontWeight": 700,
-          "textTransform": "capitalize",
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
           "letterSpacing": "0em"
         },
         "top2": {
           "textTransform": "uppercase",
           "fontWeight": 800,
-          "letterSpacing": "-0.055em"
+          "letterSpacing": "0.1em"
         },
         "middle": {
-          "fontFamily": "'Montserrat', sans-serif",
+          "fontFamily": "'Playfair Display', serif",
           "fontWeight": 700,
           "fontStyle": "italic",
-          "textTransform": "uppercase",
-          "letterSpacing": "-0.045em"
+          "textTransform": "lowercase",
+          "letterSpacing": "-0.02em"
         },
         "bottom": {
-          "fontFamily": "var(--font-instrument-serif), Georgia, serif",
-          "fontWeight": 400,
-          "fontStyle": "italic",
-          "letterSpacing": "0em"
+          "fontWeight": 500,
+          "textTransform": "uppercase",
+          "letterSpacing": "0.16em"
         }
       },
       "lockupRowSizeMul": [
@@ -773,6 +774,8 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "defaultHighlightRule": "longest3",
+      "variantOf": "magazine",
+      "variantName": "Slide Down",
       "previewWords": [
         "and",
         "then",
@@ -785,20 +788,18 @@
     {
       "id": "magazine_none",
       "name": "Cover Line · None",
-      "variantOf": "magazine",
-      "variantName": "None",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
       "defaults": {
-        "text": "#ffffff"
+        "text": "#FFE7B0"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 700,
-        "textShadow": "0 2px 12px rgba(0,0,0,0.5)"
+        "textShadow": "0 3px 14px rgba(0,0,0,0.5)"
       },
       "active": {},
       "highlight": {},
@@ -810,28 +811,28 @@
       "lockupFourRows": true,
       "lockupRowCss": {
         "top": {
-          "fontFamily": "'Imperial Script', cursive",
-          "fontWeight": 700,
-          "textTransform": "capitalize",
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
+          "textTransform": "lowercase",
           "letterSpacing": "0em"
         },
         "top2": {
           "textTransform": "uppercase",
           "fontWeight": 800,
-          "letterSpacing": "-0.055em"
+          "letterSpacing": "0.1em"
         },
         "middle": {
-          "fontFamily": "'Montserrat', sans-serif",
+          "fontFamily": "'Playfair Display', serif",
           "fontWeight": 700,
           "fontStyle": "italic",
-          "textTransform": "uppercase",
-          "letterSpacing": "-0.045em"
+          "textTransform": "lowercase",
+          "letterSpacing": "-0.02em"
         },
         "bottom": {
-          "fontFamily": "var(--font-instrument-serif), Georgia, serif",
-          "fontWeight": 400,
-          "fontStyle": "italic",
-          "letterSpacing": "0em"
+          "fontWeight": 500,
+          "textTransform": "uppercase",
+          "letterSpacing": "0.16em"
         }
       },
       "lockupRowSizeMul": [
@@ -854,6 +855,8 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "defaultHighlightRule": "longest3",
+      "variantOf": "magazine",
+      "variantName": "None",
       "previewWords": [
         "and",
         "then",
@@ -868,7 +871,7 @@
       "name": "Inkwell",
       "variantName": "Slide Right",
       "uppercase": false,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -886,8 +889,8 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-right",
-        "durationMs": 340,
-        "distanceEm": 0.3,
+        "durationMs": 391,
+        "distanceEm": 0.35,
         "easing": "out",
         "blur": false
       },
@@ -896,7 +899,7 @@
       "lockupRowCss": {
         "top": {},
         "middle": {
-          "fontFamily": "'Imperial Script', cursive",
+          "fontFamily": "'Mr Dafoe', cursive",
           "fontWeight": 400,
           "textTransform": "capitalize",
           "letterSpacing": "0em",
@@ -933,7 +936,7 @@
       "variantOf": "ink_flow",
       "variantName": "Slide Down",
       "uppercase": false,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -951,8 +954,8 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-down",
-        "durationMs": 340,
-        "distanceEm": 0.3,
+        "durationMs": 391,
+        "distanceEm": 0.35,
         "easing": "out",
         "blur": false
       },
@@ -961,7 +964,7 @@
       "lockupRowCss": {
         "top": {},
         "middle": {
-          "fontFamily": "'Imperial Script', cursive",
+          "fontFamily": "'Mr Dafoe', cursive",
           "fontWeight": 400,
           "textTransform": "capitalize",
           "letterSpacing": "0em",
@@ -998,7 +1001,7 @@
       "variantOf": "ink_flow",
       "variantName": "Blended",
       "uppercase": false,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -1016,7 +1019,7 @@
       "highlight": {},
       "entrance": {
         "kind": "fade",
-        "durationMs": 360,
+        "durationMs": 414,
         "easing": "out",
         "blur": false
       },
@@ -1026,7 +1029,7 @@
       "lockupRowCss": {
         "top": {},
         "middle": {
-          "fontFamily": "'Imperial Script', cursive",
+          "fontFamily": "'Mr Dafoe', cursive",
           "fontWeight": 400,
           "textTransform": "capitalize",
           "letterSpacing": "0em",
@@ -1061,7 +1064,7 @@
       "id": "zyada",
       "name": "Overflow",
       "uppercase": false,
-      "fontFamily": "'Goldman', sans-serif",
+      "fontFamily": "'Chakra Petch', sans-serif",
       "colorSlots": [
         "text",
         "accent",
@@ -1069,15 +1072,15 @@
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#86FF9E",
-        "secondary": "#0BFE34"
+        "accent": "#7CC4FF",
+        "secondary": "#FFC21A"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 700,
         "textTransform": "uppercase",
         "letterSpacing": "0.01em",
-        "textShadow": "0 0 0.12em rgba(255,255,255,0.55), 0 0.05em 0.12em rgba(0,0,0,0.55)"
+        "textShadow": "0 0 0.12em rgba(77,107,255,0.55), 0 0.05em 0.12em rgba(0,0,0,0.55)"
       },
       "active": {},
       "highlight": {},
@@ -1117,49 +1120,53 @@
     {
       "id": "neon_script",
       "name": "Night Script",
-      "variantName": "Slide Up",
       "uppercase": false,
-      "fontFamily": "'Alfa Slab One', serif",
+      "fontFamily": "'Inter', sans-serif",
       "colorSlots": [
         "text",
-        "accent"
+        "accent",
+        "secondary"
       ],
       "defaults": {
-        "text": "#6DFE2F",
-        "accent": "#ffffff"
+        "text": "#FFC21A",
+        "accent": "#ffffff",
+        "secondary": "#ffffff"
       },
       "base": {
         "color": "{text}",
-        "fontWeight": 400,
+        "fontWeight": 900,
         "textTransform": "lowercase",
-        "textShadow": "0 0 0.07em {text}, 0 0.05em 0.12em rgba(0,0,0,0.55)"
+        "letterSpacing": "-0.03em",
+        "textShadow": "0 4px 16px rgba(0,0,0,0.55)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "slide-up",
-        "durationMs": 300,
+        "durationMs": 320,
         "distanceEm": 0.16,
         "easing": "out",
-        "blur": false
+        "blur": true
       },
       "lockupLongestMiddle": true,
       "lockupOrder": "overlay",
       "lockupRowCss": {
-        "middle": {},
+        "middle": {
+          "color": "{secondary}"
+        },
         "bottom": {
-          "fontFamily": "'Mea Culpa', cursive",
-          "color": "{accent}",
+          "fontFamily": "'Allura', cursive",
+          "color": "{text}",
           "fontWeight": 400,
           "textTransform": "lowercase",
           "letterSpacing": "0em",
-          "textShadow": "0 0 0.1em {accent}, 0 0 0.28em {accent}, 0 0.04em 0.08em rgba(0,0,0,0.9)"
+          "textShadow": "0 0.04em 0.12em rgba(0,0,0,0.75)"
         }
       },
       "lockupRowSizeMul": [
         1,
         1.55,
-        1.31
+        1.45
       ],
       "lockupBotNestEm": 0.42,
       "defaultMaxWords": 2,
@@ -1167,6 +1174,7 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "fontSizeMul": 1.2,
+      "variantName": "Slide Up",
       "previewWords": [
         "glowing",
         "vibes"
@@ -1175,49 +1183,52 @@
     {
       "id": "neon_script_blur",
       "name": "Night Script · Blur In",
-      "variantOf": "neon_script",
-      "variantName": "Blur In",
       "uppercase": false,
-      "fontFamily": "'Alfa Slab One', serif",
+      "fontFamily": "'Inter', sans-serif",
       "colorSlots": [
         "text",
-        "accent"
+        "accent",
+        "secondary"
       ],
       "defaults": {
-        "text": "#6DFE2F",
-        "accent": "#ffffff"
+        "text": "#FFC21A",
+        "accent": "#ffffff",
+        "secondary": "#ffffff"
       },
       "base": {
         "color": "{text}",
-        "fontWeight": 400,
+        "fontWeight": 900,
         "textTransform": "lowercase",
-        "textShadow": "0 0 0.07em {text}, 0 0.05em 0.12em rgba(0,0,0,0.55)"
+        "letterSpacing": "-0.03em",
+        "textShadow": "0 4px 16px rgba(0,0,0,0.55)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "fade",
-        "durationMs": 380,
+        "durationMs": 437,
         "easing": "out",
         "blur": true
       },
       "lockupLongestMiddle": true,
       "lockupOrder": "overlay",
       "lockupRowCss": {
-        "middle": {},
+        "middle": {
+          "color": "{secondary}"
+        },
         "bottom": {
-          "fontFamily": "'Mea Culpa', cursive",
-          "color": "{accent}",
+          "fontFamily": "'Allura', cursive",
+          "color": "{text}",
           "fontWeight": 400,
           "textTransform": "lowercase",
           "letterSpacing": "0em",
-          "textShadow": "0 0 0.1em {accent}, 0 0 0.28em {accent}, 0 0.04em 0.08em rgba(0,0,0,0.9)"
+          "textShadow": "0 0.04em 0.12em rgba(0,0,0,0.75)"
         }
       },
       "lockupRowSizeMul": [
         1,
         1.55,
-        1.31
+        1.45
       ],
       "lockupBotNestEm": 0.42,
       "defaultMaxWords": 2,
@@ -1225,6 +1236,8 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "fontSizeMul": 1.2,
+      "variantOf": "neon_script",
+      "variantName": "Blur In",
       "previewWords": [
         "glowing",
         "vibes"
@@ -1233,50 +1246,53 @@
     {
       "id": "neon_script_right",
       "name": "Night Script · Slide Right",
-      "variantOf": "neon_script",
-      "variantName": "Slide Right",
       "uppercase": false,
-      "fontFamily": "'Alfa Slab One', serif",
+      "fontFamily": "'Inter', sans-serif",
       "colorSlots": [
         "text",
-        "accent"
+        "accent",
+        "secondary"
       ],
       "defaults": {
-        "text": "#6DFE2F",
-        "accent": "#ffffff"
+        "text": "#FFC21A",
+        "accent": "#ffffff",
+        "secondary": "#ffffff"
       },
       "base": {
         "color": "{text}",
-        "fontWeight": 400,
+        "fontWeight": 900,
         "textTransform": "lowercase",
-        "textShadow": "0 0 0.07em {text}, 0 0.05em 0.12em rgba(0,0,0,0.55)"
+        "letterSpacing": "-0.03em",
+        "textShadow": "0 4px 16px rgba(0,0,0,0.55)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "slide-right",
-        "durationMs": 300,
-        "distanceEm": 0.16,
+        "durationMs": 345,
+        "distanceEm": 0.18,
         "easing": "out",
         "blur": false
       },
       "lockupLongestMiddle": true,
       "lockupOrder": "overlay",
       "lockupRowCss": {
-        "middle": {},
+        "middle": {
+          "color": "{secondary}"
+        },
         "bottom": {
-          "fontFamily": "'Mea Culpa', cursive",
-          "color": "{accent}",
+          "fontFamily": "'Allura', cursive",
+          "color": "{text}",
           "fontWeight": 400,
           "textTransform": "lowercase",
           "letterSpacing": "0em",
-          "textShadow": "0 0 0.1em {accent}, 0 0 0.28em {accent}, 0 0.04em 0.08em rgba(0,0,0,0.9)"
+          "textShadow": "0 0.04em 0.12em rgba(0,0,0,0.75)"
         }
       },
       "lockupRowSizeMul": [
         1,
         1.55,
-        1.31
+        1.45
       ],
       "lockupBotNestEm": 0.42,
       "defaultMaxWords": 2,
@@ -1284,6 +1300,8 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "fontSizeMul": 1.2,
+      "variantOf": "neon_script",
+      "variantName": "Slide Right",
       "previewWords": [
         "glowing",
         "vibes"
@@ -1292,23 +1310,24 @@
     {
       "id": "neon_script_letter",
       "name": "Night Script · By Letter",
-      "variantOf": "neon_script",
-      "variantName": "By Letter",
       "uppercase": false,
-      "fontFamily": "'Alfa Slab One', serif",
+      "fontFamily": "'Inter', sans-serif",
       "colorSlots": [
         "text",
-        "accent"
+        "accent",
+        "secondary"
       ],
       "defaults": {
-        "text": "#6DFE2F",
-        "accent": "#ffffff"
+        "text": "#FFC21A",
+        "accent": "#ffffff",
+        "secondary": "#ffffff"
       },
       "base": {
         "color": "{text}",
-        "fontWeight": 400,
+        "fontWeight": 900,
         "textTransform": "lowercase",
-        "textShadow": "0 0 0.07em {text}, 0 0.05em 0.12em rgba(0,0,0,0.55)"
+        "letterSpacing": "-0.03em",
+        "textShadow": "0 4px 16px rgba(0,0,0,0.55)"
       },
       "active": {},
       "highlight": {},
@@ -1316,24 +1335,25 @@
         "kind": "cut",
         "blur": false
       },
-      "charReveal": "slide",
       "lockupLongestMiddle": true,
       "lockupOrder": "overlay",
       "lockupRowCss": {
-        "middle": {},
+        "middle": {
+          "color": "{secondary}"
+        },
         "bottom": {
-          "fontFamily": "'Mea Culpa', cursive",
-          "color": "{accent}",
+          "fontFamily": "'Allura', cursive",
+          "color": "{text}",
           "fontWeight": 400,
           "textTransform": "lowercase",
           "letterSpacing": "0em",
-          "textShadow": "0 0 0.1em {accent}, 0 0 0.28em {accent}, 0 0.04em 0.08em rgba(0,0,0,0.9)"
+          "textShadow": "0 0.04em 0.12em rgba(0,0,0,0.75)"
         }
       },
       "lockupRowSizeMul": [
         1,
         1.55,
-        1.31
+        1.45
       ],
       "lockupBotNestEm": 0.42,
       "defaultMaxWords": 2,
@@ -1341,6 +1361,9 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "fontSizeMul": 1.2,
+      "variantOf": "neon_script",
+      "variantName": "By Letter",
+      "charReveal": "slide",
       "previewWords": [
         "glowing",
         "vibes"
@@ -1349,23 +1372,24 @@
     {
       "id": "neon_script_none",
       "name": "Night Script · None",
-      "variantOf": "neon_script",
-      "variantName": "None",
       "uppercase": false,
-      "fontFamily": "'Alfa Slab One', serif",
+      "fontFamily": "'Inter', sans-serif",
       "colorSlots": [
         "text",
-        "accent"
+        "accent",
+        "secondary"
       ],
       "defaults": {
-        "text": "#6DFE2F",
-        "accent": "#ffffff"
+        "text": "#FFC21A",
+        "accent": "#ffffff",
+        "secondary": "#ffffff"
       },
       "base": {
         "color": "{text}",
-        "fontWeight": 400,
+        "fontWeight": 900,
         "textTransform": "lowercase",
-        "textShadow": "0 0 0.07em {text}, 0 0.05em 0.12em rgba(0,0,0,0.55)"
+        "letterSpacing": "-0.03em",
+        "textShadow": "0 4px 16px rgba(0,0,0,0.55)"
       },
       "active": {},
       "highlight": {},
@@ -1376,20 +1400,22 @@
       "lockupLongestMiddle": true,
       "lockupOrder": "overlay",
       "lockupRowCss": {
-        "middle": {},
+        "middle": {
+          "color": "{secondary}"
+        },
         "bottom": {
-          "fontFamily": "'Mea Culpa', cursive",
-          "color": "{accent}",
+          "fontFamily": "'Allura', cursive",
+          "color": "{text}",
           "fontWeight": 400,
           "textTransform": "lowercase",
           "letterSpacing": "0em",
-          "textShadow": "0 0 0.1em {accent}, 0 0 0.28em {accent}, 0 0.04em 0.08em rgba(0,0,0,0.9)"
+          "textShadow": "0 0.04em 0.12em rgba(0,0,0,0.75)"
         }
       },
       "lockupRowSizeMul": [
         1,
         1.55,
-        1.31
+        1.45
       ],
       "lockupBotNestEm": 0.42,
       "defaultMaxWords": 2,
@@ -1397,6 +1423,8 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "fontSizeMul": 1.2,
+      "variantOf": "neon_script",
+      "variantName": "None",
       "previewWords": [
         "glowing",
         "vibes"
@@ -1406,38 +1434,33 @@
       "id": "kinetic_stack",
       "name": "Stacked",
       "uppercase": false,
-      "fontFamily": "'Anton', sans-serif",
+      "fontFamily": "'League Gothic', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#D6FF3F"
+        "accent": "#FFC21A"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 400,
-        "letterSpacing": "0.01em",
+        "letterSpacing": "0.03em",
         "textTransform": "uppercase",
-        "textShadow": "0 3px 14px rgba(0,0,0,0.6)"
+        "textShadow": "0 5px 18px rgba(0,0,0,0.5)"
       },
       "active": {},
       "highlight": {
-        "color": "{accent}",
-        "textShadow": "0 0 14px {accent}, 0 3px 14px rgba(0,0,0,0.6)"
+        "color": "{accent}"
       },
       "entrance": {
-        "kind": "slide-right",
-        "durationMs": 360,
-        "distanceEm": 0.9,
-        "easing": "spring",
-        "blur": false
+        "kind": "slide-up",
+        "durationMs": 400,
+        "distanceEm": 0.35,
+        "easing": "out",
+        "blur": true
       },
-      "perWordEntranceKind": [
-        "slide-right",
-        "slide-left"
-      ],
       "oneWordPerLine": true,
       "perWordAlign": [
         "left",
@@ -1449,12 +1472,9 @@
         0.85
       ],
       "autoHighlightLongest": true,
-      "lineZoom": {
-        "to": 1.05
-      },
       "defaultMaxWords": 3,
       "defaultLineSpacing": 0.85,
-      "fontSizeMul": 1.6,
+      "fontSizeMul": 1.75,
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "defaultShadow": true,
@@ -1468,7 +1488,7 @@
       "id": "ekdam",
       "name": "All In",
       "uppercase": false,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text",
         "accent",
@@ -1476,8 +1496,8 @@
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#FFD84D",
-        "secondary": "#F25C05"
+        "accent": "#FFC94D",
+        "secondary": "#FF4D5E"
       },
       "base": {
         "color": "{text}",
@@ -1490,8 +1510,8 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-right",
-        "durationMs": 340,
-        "distanceEm": 0.5,
+        "durationMs": 391,
+        "distanceEm": 0.58,
         "easing": "out",
         "blur": false
       },
@@ -1507,7 +1527,7 @@
         "middle": {
           "fontWeight": 800,
           "letterSpacing": "-0.02em",
-          "backgroundImage": "linear-gradient(180deg, {accent} 0%, #FB8B24 55%, {secondary} 100%)",
+          "backgroundImage": "linear-gradient(180deg, {accent} 0%, #FF7A3D 55%, {secondary} 100%)",
           "WebkitBackgroundClip": "text",
           "backgroundClip": "text",
           "color": "transparent",
@@ -1540,46 +1560,52 @@
     {
       "id": "trio_lockup",
       "name": "Three Up",
-      "variantName": "None",
       "uppercase": false,
-      "fontFamily": "'Fira Sans', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
-        "text"
+        "text",
+        "accent"
       ],
       "defaults": {
-        "text": "#ffffff"
+        "text": "#ffffff",
+        "accent": "#FF5A6B"
       },
       "base": {
         "color": "{text}",
-        "fontWeight": 800,
-        "textShadow": "0 2px 10px rgba(0,0,0,0.55)"
+        "fontWeight": 700,
+        "textShadow": "0 3px 12px rgba(0,0,0,0.5)"
       },
       "active": {},
-      "highlight": {},
+      "highlight": {
+        "color": "{accent}"
+      },
       "entrance": {
-        "kind": "cut",
+        "kind": "slide-up",
+        "durationMs": 300,
+        "distanceEm": 0.25,
+        "easing": "out",
         "blur": false
       },
       "lockupLongestMiddle": true,
       "lockupPocketShift": true,
       "lockupRowCss": {
         "top": {
-          "fontFamily": "'Imperial Script', cursive",
-          "fontWeight": 700,
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
           "textTransform": "lowercase",
           "letterSpacing": "0em"
         },
         "middle": {
-          "fontFamily": "'Roboto', sans-serif",
-          "fontWeight": 700,
-          "textTransform": "capitalize",
-          "letterSpacing": "-0.08em"
+          "fontFamily": "'Inter', sans-serif",
+          "fontWeight": 900,
+          "textTransform": "lowercase",
+          "letterSpacing": "-0.05em"
         },
         "bottom": {
-          "fontWeight": 400,
-          "fontStyle": "italic",
+          "fontWeight": 600,
           "textTransform": "uppercase",
-          "letterSpacing": "0.4em"
+          "letterSpacing": "0.3em"
         }
       },
       "lockupRowSizeMul": [
@@ -1593,6 +1619,7 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "defaultHighlightRule": "longest",
+      "variantName": "None",
       "previewWords": [
         "just",
         "unbelievable",
@@ -1602,55 +1629,52 @@
     {
       "id": "trio_lockup_flow",
       "name": "Three Up · Mixed Flow",
-      "variantOf": "trio_lockup",
-      "variantName": "Mixed Flow",
       "uppercase": false,
-      "fontFamily": "'Fira Sans', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
-        "text"
+        "text",
+        "accent"
       ],
       "defaults": {
-        "text": "#ffffff"
+        "text": "#ffffff",
+        "accent": "#FF5A6B"
       },
       "base": {
         "color": "{text}",
-        "fontWeight": 800,
-        "textShadow": "0 2px 10px rgba(0,0,0,0.55)"
+        "fontWeight": 700,
+        "textShadow": "0 3px 12px rgba(0,0,0,0.5)"
       },
       "active": {},
-      "highlight": {},
+      "highlight": {
+        "color": "{accent}"
+      },
       "entrance": {
         "kind": "fade",
-        "durationMs": 380,
-        "distanceEm": 0.45,
+        "durationMs": 437,
+        "distanceEm": 0.52,
         "easing": "out",
         "blur": false
-      },
-      "lockupRowEntranceKind": {
-        "top": "slide-down",
-        "middle": "slide-right",
-        "bottom": "blur-in"
       },
       "lockupLongestMiddle": true,
       "lockupPocketShift": true,
       "lockupRowCss": {
         "top": {
-          "fontFamily": "'Imperial Script', cursive",
-          "fontWeight": 700,
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
           "textTransform": "lowercase",
           "letterSpacing": "0em"
         },
         "middle": {
-          "fontFamily": "'Roboto', sans-serif",
-          "fontWeight": 700,
-          "textTransform": "capitalize",
-          "letterSpacing": "-0.08em"
+          "fontFamily": "'Inter', sans-serif",
+          "fontWeight": 900,
+          "textTransform": "lowercase",
+          "letterSpacing": "-0.05em"
         },
         "bottom": {
-          "fontWeight": 400,
-          "fontStyle": "italic",
+          "fontWeight": 600,
           "textTransform": "uppercase",
-          "letterSpacing": "0.4em"
+          "letterSpacing": "0.3em"
         }
       },
       "lockupRowSizeMul": [
@@ -1664,6 +1688,13 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "defaultHighlightRule": "longest",
+      "variantOf": "trio_lockup",
+      "variantName": "Mixed Flow",
+      "lockupRowEntranceKind": {
+        "top": "slide-down",
+        "middle": "slide-right",
+        "bottom": "blur-in"
+      },
       "previewWords": [
         "just",
         "unbelievable",
@@ -1673,27 +1704,29 @@
     {
       "id": "trio_lockup_down",
       "name": "Three Up · Slide Down",
-      "variantOf": "trio_lockup",
-      "variantName": "Slide Down",
       "uppercase": false,
-      "fontFamily": "'Fira Sans', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
-        "text"
+        "text",
+        "accent"
       ],
       "defaults": {
-        "text": "#ffffff"
+        "text": "#ffffff",
+        "accent": "#FF5A6B"
       },
       "base": {
         "color": "{text}",
-        "fontWeight": 800,
-        "textShadow": "0 2px 10px rgba(0,0,0,0.55)"
+        "fontWeight": 700,
+        "textShadow": "0 3px 12px rgba(0,0,0,0.5)"
       },
       "active": {},
-      "highlight": {},
+      "highlight": {
+        "color": "{accent}"
+      },
       "entrance": {
         "kind": "slide-down",
-        "durationMs": 320,
-        "distanceEm": 0.4,
+        "durationMs": 368,
+        "distanceEm": 0.46,
         "easing": "out",
         "blur": false
       },
@@ -1701,22 +1734,22 @@
       "lockupPocketShift": true,
       "lockupRowCss": {
         "top": {
-          "fontFamily": "'Imperial Script', cursive",
-          "fontWeight": 700,
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
           "textTransform": "lowercase",
           "letterSpacing": "0em"
         },
         "middle": {
-          "fontFamily": "'Roboto', sans-serif",
-          "fontWeight": 700,
-          "textTransform": "capitalize",
-          "letterSpacing": "-0.08em"
+          "fontFamily": "'Inter', sans-serif",
+          "fontWeight": 900,
+          "textTransform": "lowercase",
+          "letterSpacing": "-0.05em"
         },
         "bottom": {
-          "fontWeight": 400,
-          "fontStyle": "italic",
+          "fontWeight": 600,
           "textTransform": "uppercase",
-          "letterSpacing": "0.4em"
+          "letterSpacing": "0.3em"
         }
       },
       "lockupRowSizeMul": [
@@ -1730,6 +1763,8 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "defaultHighlightRule": "longest",
+      "variantOf": "trio_lockup",
+      "variantName": "Slide Down",
       "previewWords": [
         "just",
         "unbelievable",
@@ -1739,59 +1774,52 @@
     {
       "id": "trio_lockup_zoom",
       "name": "Three Up · Zoom Flow",
-      "variantOf": "trio_lockup",
-      "variantName": "Zoom Flow",
       "uppercase": false,
-      "fontFamily": "'Fira Sans', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
-        "text"
+        "text",
+        "accent"
       ],
       "defaults": {
-        "text": "#ffffff"
+        "text": "#ffffff",
+        "accent": "#FF5A6B"
       },
       "base": {
         "color": "{text}",
-        "fontWeight": 800,
-        "textShadow": "0 2px 10px rgba(0,0,0,0.55)"
+        "fontWeight": 700,
+        "textShadow": "0 3px 12px rgba(0,0,0,0.5)"
       },
       "active": {},
-      "highlight": {},
+      "highlight": {
+        "color": "{accent}"
+      },
       "entrance": {
         "kind": "fade",
-        "durationMs": 400,
-        "distanceEm": 0.45,
+        "durationMs": 460,
+        "distanceEm": 0.52,
         "easing": "out",
         "blur": false
       },
-      "lockupRowEntranceKind": {
-        "top": "slide-right",
-        "middle": "slide-left",
-        "bottom": "fade"
-      },
-      "lineZoom": {
-        "to": 1.06
-      },
-      "lockupTrackBottomEm": 0.25,
       "lockupLongestMiddle": true,
       "lockupPocketShift": true,
       "lockupRowCss": {
         "top": {
-          "fontFamily": "'Imperial Script', cursive",
-          "fontWeight": 700,
+          "fontFamily": "'Playfair Display', serif",
+          "fontStyle": "italic",
+          "fontWeight": 400,
           "textTransform": "lowercase",
           "letterSpacing": "0em"
         },
         "middle": {
-          "fontFamily": "'Roboto', sans-serif",
-          "fontWeight": 700,
-          "textTransform": "capitalize",
-          "letterSpacing": "-0.08em"
+          "fontFamily": "'Inter', sans-serif",
+          "fontWeight": 900,
+          "textTransform": "lowercase",
+          "letterSpacing": "-0.05em"
         },
         "bottom": {
-          "fontWeight": 400,
-          "fontStyle": "italic",
+          "fontWeight": 600,
           "textTransform": "uppercase",
-          "letterSpacing": "0.4em"
+          "letterSpacing": "0.3em"
         }
       },
       "lockupRowSizeMul": [
@@ -1805,6 +1833,17 @@
       "defaultFontScale": 2.5,
       "defaultXPct": 0,
       "defaultHighlightRule": "longest",
+      "variantOf": "trio_lockup",
+      "variantName": "Zoom Flow",
+      "lockupRowEntranceKind": {
+        "top": "slide-right",
+        "middle": "slide-left",
+        "bottom": "fade"
+      },
+      "lineZoom": {
+        "to": 1.06
+      },
+      "lockupTrackBottomEm": 0.25,
       "previewWords": [
         "just",
         "unbelievable",
@@ -1817,14 +1856,14 @@
       "variantName": "None",
       "badge": "Popular",
       "uppercase": false,
-      "fontFamily": "'Bebas Neue', sans-serif",
+      "fontFamily": "'Barlow Condensed', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
-        "text": "#effe81",
-        "accent": "#fe2a2a"
+        "text": "#FFE08A",
+        "accent": "#FF4D5E"
       },
       "base": {
         "color": "{text}",
@@ -1843,7 +1882,7 @@
           "textTransform": "uppercase"
         },
         "bottom": {
-          "fontFamily": "'Alex Brush', cursive",
+          "fontFamily": "'Caveat', cursive",
           "color": "{accent}",
           "fontWeight": 900,
           "textTransform": "lowercase",
@@ -1871,14 +1910,14 @@
       "variantName": "Slide Up",
       "badge": "Popular",
       "uppercase": false,
-      "fontFamily": "'Bebas Neue', sans-serif",
+      "fontFamily": "'Barlow Condensed', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
-        "text": "#effe81",
-        "accent": "#fe2a2a"
+        "text": "#FFE08A",
+        "accent": "#FF4D5E"
       },
       "base": {
         "color": "{text}",
@@ -1889,10 +1928,10 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-up",
-        "distanceEm": 0.5,
+        "distanceEm": 0.58,
         "easing": "out",
         "blur": false,
-        "durationMs": 300
+        "durationMs": 345
       },
       "splitTwoLines": true,
       "splitRowCss": {
@@ -1900,7 +1939,7 @@
           "textTransform": "uppercase"
         },
         "bottom": {
-          "fontFamily": "'Alex Brush', cursive",
+          "fontFamily": "'Caveat', cursive",
           "color": "{accent}",
           "fontWeight": 900,
           "textTransform": "lowercase",
@@ -1928,14 +1967,14 @@
       "variantName": "Slide Left",
       "badge": "Popular",
       "uppercase": false,
-      "fontFamily": "'Bebas Neue', sans-serif",
+      "fontFamily": "'Barlow Condensed', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
-        "text": "#effe81",
-        "accent": "#fe2a2a"
+        "text": "#FFE08A",
+        "accent": "#FF4D5E"
       },
       "base": {
         "color": "{text}",
@@ -1946,10 +1985,10 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-left",
-        "distanceEm": 0.5,
+        "distanceEm": 0.58,
         "easing": "out",
         "blur": false,
-        "durationMs": 300
+        "durationMs": 345
       },
       "splitTwoLines": true,
       "splitRowCss": {
@@ -1957,7 +1996,7 @@
           "textTransform": "uppercase"
         },
         "bottom": {
-          "fontFamily": "'Alex Brush', cursive",
+          "fontFamily": "'Caveat', cursive",
           "color": "{accent}",
           "fontWeight": 900,
           "textTransform": "lowercase",
@@ -1985,14 +2024,14 @@
       "variantName": "Slide Right",
       "badge": "Popular",
       "uppercase": false,
-      "fontFamily": "'Bebas Neue', sans-serif",
+      "fontFamily": "'Barlow Condensed', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
-        "text": "#effe81",
-        "accent": "#fe2a2a"
+        "text": "#FFE08A",
+        "accent": "#FF4D5E"
       },
       "base": {
         "color": "{text}",
@@ -2003,10 +2042,10 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-right",
-        "distanceEm": 0.5,
+        "distanceEm": 0.58,
         "easing": "out",
         "blur": false,
-        "durationMs": 300
+        "durationMs": 345
       },
       "splitTwoLines": true,
       "splitRowCss": {
@@ -2014,7 +2053,7 @@
           "textTransform": "uppercase"
         },
         "bottom": {
-          "fontFamily": "'Alex Brush', cursive",
+          "fontFamily": "'Caveat', cursive",
           "color": "{accent}",
           "fontWeight": 900,
           "textTransform": "lowercase",
@@ -2042,14 +2081,14 @@
       "variantName": "Slide Down",
       "badge": "Popular",
       "uppercase": false,
-      "fontFamily": "'Bebas Neue', sans-serif",
+      "fontFamily": "'Barlow Condensed', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
-        "text": "#effe81",
-        "accent": "#fe2a2a"
+        "text": "#FFE08A",
+        "accent": "#FF4D5E"
       },
       "base": {
         "color": "{text}",
@@ -2060,10 +2099,10 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-down",
-        "distanceEm": 0.5,
+        "distanceEm": 0.58,
         "easing": "out",
         "blur": false,
-        "durationMs": 300
+        "durationMs": 345
       },
       "splitTwoLines": true,
       "splitRowCss": {
@@ -2071,7 +2110,7 @@
           "textTransform": "uppercase"
         },
         "bottom": {
-          "fontFamily": "'Alex Brush', cursive",
+          "fontFamily": "'Caveat', cursive",
           "color": "{accent}",
           "fontWeight": 900,
           "textTransform": "lowercase",
@@ -2096,7 +2135,7 @@
       "id": "pop_viral",
       "name": "Fizz",
       "uppercase": false,
-      "fontFamily": "'Anton', sans-serif",
+      "fontFamily": "'League Gothic', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -2116,14 +2155,14 @@
         "color": "{accent}"
       },
       "highlight": {
-        "color": "#99FF00"
+        "color": "#FFC21A"
       },
       "entrance": {
         "kind": "fade",
         "scaleFrom": 0.8,
         "easing": "bounce",
         "blur": false,
-        "durationMs": 260,
+        "durationMs": 299,
         "colorPop": true
       },
       "highlightSizeMul": 2,
@@ -2142,46 +2181,48 @@
       "id": "active_box",
       "name": "Spoken Box",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#F59E0B"
+        "accent": "#2F52FF"
       },
       "base": {
         "color": "{text}",
-        "fontWeight": 800,
-        "letterSpacing": "-0.02em",
-        "textTransform": "lowercase",
-        "textShadow": "1px 1px 2px rgba(0,0,0,0.6)"
+        "fontWeight": 700,
+        "letterSpacing": "-0.01em",
+        "textShadow": "0 2px 8px rgba(0,0,0,0.55)"
       },
       "active": {
-        "color": "#111111",
+        "color": "#ffffff",
         "background": "{accent}",
-        "borderRadius": "4px",
-        "padding": "0.1em 0.2em",
+        "borderRadius": "2px",
+        "padding": "0.04em 0.14em",
         "textShadow": "0 0 0 rgba(0,0,0,0)"
       },
-      "highlight": {},
+      "highlight": {
+        "color": "{accent}"
+      },
       "entrance": {
-        "kind": "fade",
-        "scaleFrom": 0.9,
-        "easing": "spring",
-        "blur": false,
-        "durationMs": 180
+        "kind": "slide-up",
+        "durationMs": 200,
+        "distanceEm": 0.2,
+        "easing": "out",
+        "blur": false
       },
       "growFromCenter": true,
-      "defaultMaxWords": 4
+      "defaultMaxWords": 4,
+      "defaultFontScale": 2.2
     },
     {
       "id": "italic_glow",
       "name": "Lean Glow",
       "badge": "New",
       "uppercase": false,
-      "fontFamily": "'Playfair Display', Georgia, serif",
+      "fontFamily": "'DM Serif Display', serif",
       "colorSlots": [
         "text",
         "accent"
@@ -2195,7 +2236,7 @@
         "fontWeight": 500,
         "fontStyle": "italic",
         "letterSpacing": "0.01em",
-        "textShadow": "0 0 0.35em rgba(255,255,255,0.45), 0 0 0.1em rgba(255,255,255,0.5)"
+        "textShadow": "0 0 0.35em rgba(77,107,255,0.45), 0 0 0.1em rgba(77,107,255,0.5)"
       },
       "active": {},
       "highlight": {
@@ -2204,7 +2245,7 @@
         "fontWeight": 600,
         "letterSpacing": "-0.01em"
       },
-      "highlightFontFamily": "'Poppins', sans-serif",
+      "highlightFontFamily": "'Bricolage Grotesque', sans-serif",
       "entrance": {
         "kind": "cut"
       },
@@ -2225,14 +2266,14 @@
       "name": "Midline Script",
       "badge": "New",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#E8222C"
+        "accent": "#FF4D5E"
       },
       "base": {
         "color": "{text}",
@@ -2245,7 +2286,7 @@
       "highlight": {},
       "entrance": {
         "kind": "fade",
-        "durationMs": 220,
+        "durationMs": 253,
         "blur": false,
         "easing": "out"
       },
@@ -2254,11 +2295,11 @@
       "lockupRowCss": {
         "middle": {
           "color": "{accent}",
-          "fontFamily": "'Satisfy', cursive",
+          "fontFamily": "'Kaushan Script', cursive",
           "fontWeight": 400,
           "textTransform": "lowercase",
           "letterSpacing": "0.01em",
-          "textShadow": "0 0 0.1em rgba(232,34,44,0.4), 0 0 0.32em rgba(232,34,44,0.22)"
+          "textShadow": "0 0 0.1em rgba(255,77,94,0.4), 0 0 0.32em rgba(255,77,94,0.22)"
         }
       },
       "lockupRowAlign": {
@@ -2297,14 +2338,14 @@
       "name": "Notebook",
       "badge": "New",
       "uppercase": false,
-      "fontFamily": "'Anton', sans-serif",
+      "fontFamily": "'League Gothic', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#E3141C"
+        "accent": "#FF4D5E"
       },
       "base": {
         "color": "{text}",
@@ -2315,7 +2356,7 @@
       "highlight": {},
       "entrance": {
         "kind": "fade",
-        "durationMs": 220,
+        "durationMs": 253,
         "blur": false,
         "easing": "out"
       },
@@ -2330,7 +2371,7 @@
       "splitRowCss": {
         "top": {
           "color": "{text}",
-          "fontFamily": "'Great Vibes', cursive",
+          "fontFamily": "'Kaushan Script', cursive",
           "fontWeight": 400,
           "textTransform": "capitalize",
           "letterSpacing": "0em",
@@ -2340,7 +2381,7 @@
           "color": "{accent}",
           "textTransform": "uppercase",
           "letterSpacing": "0.01em",
-          "textShadow": "0 0 0.08em rgba(227,20,28,0.55), 0 0.05em 0.14em rgba(0,0,0,0.85)"
+          "textShadow": "0 0 0.08em rgba(255,77,94,0.55), 0 0.05em 0.14em rgba(0,0,0,0.85)"
         }
       },
       "splitRowSizeMul": [
@@ -2365,14 +2406,14 @@
       "name": "Doodle",
       "badge": "New",
       "uppercase": false,
-      "fontFamily": "'Mansalva', cursive",
+      "fontFamily": "'Caveat', cursive",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#E8392B"
+        "accent": "#FF4D5E"
       },
       "base": {
         "color": "{text}",
@@ -2386,7 +2427,7 @@
       },
       "entrance": {
         "kind": "fade",
-        "durationMs": 160,
+        "durationMs": 184,
         "blur": false,
         "easing": "out"
       },
@@ -2410,14 +2451,14 @@
       "name": "Marked Up",
       "badge": "New",
       "uppercase": false,
-      "fontFamily": "'Mansalva', cursive",
+      "fontFamily": "'Caveat', cursive",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#E8392B"
+        "accent": "#FF4D5E"
       },
       "base": {
         "color": "{text}",
@@ -2431,7 +2472,7 @@
       },
       "entrance": {
         "kind": "fade",
-        "durationMs": 160,
+        "durationMs": 184,
         "blur": false,
         "easing": "out"
       },
@@ -2456,13 +2497,13 @@
       "variantName": "None",
       "badge": "New",
       "uppercase": false,
-      "fontFamily": "'Sofia Sans Extra Condensed', 'Anton', sans-serif",
+      "fontFamily": "'League Gothic', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
-        "text": "#FF1414",
+        "text": "#FF4D5E",
         "accent": "#ffffff"
       },
       "base": {
@@ -2483,11 +2524,11 @@
           "textTransform": "uppercase",
           "letterSpacing": "0em",
           "--fx-scale-y": 1.55,
-          "textShadow": "0 0 0.06em rgba(255,20,20,0.95), 0 0 0.22em rgba(255,0,0,0.55), 0 0.03em 0.12em rgba(0,0,0,0.35)"
+          "textShadow": "0 0 0.06em rgba(255,77,94,0.95), 0 0 0.22em rgba(255,77,94,0.55), 0 0.03em 0.12em rgba(0,0,0,0.35)"
         },
         "bottom": {
           "color": "{accent}",
-          "fontFamily": "'Allison', cursive",
+          "fontFamily": "'Mr Dafoe', cursive",
           "fontWeight": 400,
           "textTransform": "capitalize",
           "letterSpacing": "0.02em",
@@ -2521,13 +2562,13 @@
       "variantOf": "red_signature",
       "variantName": "Slide Up",
       "uppercase": false,
-      "fontFamily": "'Sofia Sans Extra Condensed', 'Anton', sans-serif",
+      "fontFamily": "'League Gothic', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
-        "text": "#FF1414",
+        "text": "#FF4D5E",
         "accent": "#ffffff"
       },
       "base": {
@@ -2539,8 +2580,8 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-up",
-        "distanceEm": 0.35,
-        "durationMs": 380,
+        "distanceEm": 0.4,
+        "durationMs": 437,
         "easing": "out",
         "blur": false
       },
@@ -2552,11 +2593,11 @@
           "textTransform": "uppercase",
           "letterSpacing": "0em",
           "--fx-scale-y": 1.55,
-          "textShadow": "0 0 0.06em rgba(255,20,20,0.95), 0 0 0.22em rgba(255,0,0,0.55), 0 0.03em 0.12em rgba(0,0,0,0.35)"
+          "textShadow": "0 0 0.06em rgba(255,77,94,0.95), 0 0 0.22em rgba(255,77,94,0.55), 0 0.03em 0.12em rgba(0,0,0,0.35)"
         },
         "bottom": {
           "color": "{accent}",
-          "fontFamily": "'Allison', cursive",
+          "fontFamily": "'Mr Dafoe', cursive",
           "fontWeight": 400,
           "textTransform": "capitalize",
           "letterSpacing": "0.02em",
@@ -2590,13 +2631,13 @@
       "variantOf": "red_signature",
       "variantName": "Slide Down",
       "uppercase": false,
-      "fontFamily": "'Sofia Sans Extra Condensed', 'Anton', sans-serif",
+      "fontFamily": "'League Gothic', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
-        "text": "#FF1414",
+        "text": "#FF4D5E",
         "accent": "#ffffff"
       },
       "base": {
@@ -2608,8 +2649,8 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-down",
-        "distanceEm": 0.35,
-        "durationMs": 380,
+        "distanceEm": 0.4,
+        "durationMs": 437,
         "easing": "out",
         "blur": false
       },
@@ -2621,11 +2662,11 @@
           "textTransform": "uppercase",
           "letterSpacing": "0em",
           "--fx-scale-y": 1.55,
-          "textShadow": "0 0 0.06em rgba(255,20,20,0.95), 0 0 0.22em rgba(255,0,0,0.55), 0 0.03em 0.12em rgba(0,0,0,0.35)"
+          "textShadow": "0 0 0.06em rgba(255,77,94,0.95), 0 0 0.22em rgba(255,77,94,0.55), 0 0.03em 0.12em rgba(0,0,0,0.35)"
         },
         "bottom": {
           "color": "{accent}",
-          "fontFamily": "'Allison', cursive",
+          "fontFamily": "'Mr Dafoe', cursive",
           "fontWeight": 400,
           "textTransform": "capitalize",
           "letterSpacing": "0.02em",
@@ -2659,7 +2700,7 @@
       "variantName": "Smooth Fade",
       "badge": "New",
       "uppercase": true,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -2671,13 +2712,13 @@
         "fontWeight": 700,
         "letterSpacing": "0.08em",
         "textTransform": "uppercase",
-        "textShadow": "0 0 0.3em rgba(255,255,255,0.5), 0 0 0.08em rgba(255,255,255,0.55)"
+        "textShadow": "0 0 0.3em rgba(77,107,255,0.5), 0 0 0.08em rgba(77,107,255,0.55)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "fade",
-        "durationMs": 320,
+        "durationMs": 368,
         "blur": false,
         "easing": "out"
       },
@@ -2703,7 +2744,7 @@
       "variantOf": "glow_caps",
       "variantName": "Blur In",
       "uppercase": true,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -2715,13 +2756,13 @@
         "fontWeight": 700,
         "letterSpacing": "0.08em",
         "textTransform": "uppercase",
-        "textShadow": "0 0 0.3em rgba(255,255,255,0.5), 0 0 0.08em rgba(255,255,255,0.55)"
+        "textShadow": "0 0 0.3em rgba(77,107,255,0.5), 0 0 0.08em rgba(77,107,255,0.55)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "fade",
-        "durationMs": 420,
+        "durationMs": 483,
         "blur": true,
         "easing": "out"
       },
@@ -2747,7 +2788,7 @@
       "variantOf": "glow_caps",
       "variantName": "Red Glow",
       "uppercase": true,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -2759,13 +2800,13 @@
         "fontWeight": 700,
         "letterSpacing": "0.08em",
         "textTransform": "uppercase",
-        "textShadow": "0 0 0.3em rgba(255,255,255,0.5), 0 0 0.08em rgba(255,255,255,0.55)"
+        "textShadow": "0 0 0.3em rgba(77,107,255,0.5), 0 0 0.08em rgba(77,107,255,0.55)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "fade",
-        "durationMs": 320,
+        "durationMs": 368,
         "blur": false,
         "easing": "out"
       },
@@ -2774,7 +2815,7 @@
       "autoHighlightLongest": true,
       "defaultHighlightRule": "longest",
       "randomGlowColors": [
-        "#FF3131"
+        "#FF4D5E"
       ],
       "splitTwoLines": true,
       "defaultMaxWords": 4,
@@ -2796,7 +2837,7 @@
       "variantOf": "glow_caps",
       "variantName": "Color Pop",
       "uppercase": true,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -2808,13 +2849,13 @@
         "fontWeight": 700,
         "letterSpacing": "0.08em",
         "textTransform": "uppercase",
-        "textShadow": "0 0 0.3em rgba(255,255,255,0.5), 0 0 0.08em rgba(255,255,255,0.55)"
+        "textShadow": "0 0 0.3em rgba(77,107,255,0.5), 0 0 0.08em rgba(77,107,255,0.55)"
       },
       "active": {},
       "highlight": {},
       "entrance": {
         "kind": "fade",
-        "durationMs": 320,
+        "durationMs": 368,
         "blur": false,
         "easing": "out"
       },
@@ -2823,11 +2864,11 @@
       "autoHighlightLongest": true,
       "defaultHighlightRule": "longest",
       "randomGlowColors": [
-        "#E8417F",
-        "#3D6BFF",
-        "#8B5CF6",
-        "#0EA5A0",
-        "#F2622E"
+        "#FF5A8A",
+        "#2F52FF",
+        "#7B61FF",
+        "#14B8A6",
+        "#FF4D5E"
       ],
       "splitTwoLines": true,
       "defaultMaxWords": 4,
@@ -2848,20 +2889,20 @@
       "name": "Mint",
       "badge": "New",
       "uppercase": false,
-      "fontFamily": "'Anton', sans-serif",
+      "fontFamily": "'League Gothic', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#67FFAF"
+        "accent": "#7CC4FF"
       },
       "base": {
         "color": "{text}",
         "fontWeight": 400,
         "letterSpacing": "0em",
-        "textShadow": "0 0 0.16em rgba(255,255,255,0.32), 0 0.05em 0.14em rgba(0,0,0,0.55)"
+        "textShadow": "0 0 0.16em rgba(77,107,255,0.32), 0 0.05em 0.14em rgba(0,0,0,0.55)"
       },
       "active": {},
       "highlight": {},
@@ -2949,14 +2990,14 @@
       "name": "Torn Tags",
       "badge": "New",
       "uppercase": false,
-      "fontFamily": "'FX Paper Tag', 'Fraunces', Georgia, serif",
+      "fontFamily": "'Special Elite', monospace",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#F2E6D6",
-        "accent": "#D06A45"
+        "accent": "#E07A52"
       },
       "base": {
         "color": "{text}",
@@ -2989,7 +3030,7 @@
       "name": "Staircase",
       "variantName": "Basic",
       "uppercase": false,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3009,20 +3050,20 @@
         "kind": "fade",
         "easing": "out",
         "blur": false,
-        "durationMs": 380
+        "durationMs": 437
       },
       "oneWordPerLine": true,
       "staircaseIndentEm": 0.9,
       "perWordCss": [
         {
-          "fontFamily": "'Playfair Display', serif",
+          "fontFamily": "'DM Serif Display', serif",
           "fontStyle": "italic",
           "fontWeight": 400,
           "letterSpacing": "0em"
         },
         {},
         {
-          "fontFamily": "'Playfair Display', serif",
+          "fontFamily": "'DM Serif Display', serif",
           "fontStyle": "italic",
           "fontWeight": 800,
           "letterSpacing": "0em"
@@ -3044,7 +3085,7 @@
       "variantOf": "typo_stairs",
       "variantName": "Blur Focus",
       "uppercase": false,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3064,20 +3105,20 @@
         "kind": "fade",
         "easing": "out",
         "blur": true,
-        "durationMs": 460
+        "durationMs": 529
       },
       "oneWordPerLine": true,
       "staircaseIndentEm": 0.9,
       "perWordCss": [
         {
-          "fontFamily": "'Playfair Display', serif",
+          "fontFamily": "'DM Serif Display', serif",
           "fontStyle": "italic",
           "fontWeight": 400,
           "letterSpacing": "0em"
         },
         {},
         {
-          "fontFamily": "'Playfair Display', serif",
+          "fontFamily": "'DM Serif Display', serif",
           "fontStyle": "italic",
           "fontWeight": 800,
           "letterSpacing": "0em"
@@ -3099,7 +3140,7 @@
       "variantOf": "typo_stairs",
       "variantName": "Drift Up",
       "uppercase": false,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3117,23 +3158,23 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-up",
-        "distanceEm": 0.22,
+        "distanceEm": 0.25,
         "easing": "out",
         "blur": false,
-        "durationMs": 400
+        "durationMs": 460
       },
       "oneWordPerLine": true,
       "staircaseIndentEm": 0.9,
       "perWordCss": [
         {
-          "fontFamily": "'Playfair Display', serif",
+          "fontFamily": "'DM Serif Display', serif",
           "fontStyle": "italic",
           "fontWeight": 400,
           "letterSpacing": "0em"
         },
         {},
         {
-          "fontFamily": "'Playfair Display', serif",
+          "fontFamily": "'DM Serif Display', serif",
           "fontStyle": "italic",
           "fontWeight": 800,
           "letterSpacing": "0em"
@@ -3155,7 +3196,7 @@
       "variantOf": "typo_stairs",
       "variantName": "Pop Bounce",
       "uppercase": false,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3176,20 +3217,20 @@
         "scaleFrom": 0.4,
         "easing": "bounce",
         "blur": false,
-        "durationMs": 420
+        "durationMs": 483
       },
       "oneWordPerLine": true,
       "staircaseIndentEm": 0.9,
       "perWordCss": [
         {
-          "fontFamily": "'Playfair Display', serif",
+          "fontFamily": "'DM Serif Display', serif",
           "fontStyle": "italic",
           "fontWeight": 400,
           "letterSpacing": "0em"
         },
         {},
         {
-          "fontFamily": "'Playfair Display', serif",
+          "fontFamily": "'DM Serif Display', serif",
           "fontStyle": "italic",
           "fontWeight": 800,
           "letterSpacing": "0em"
@@ -3210,7 +3251,7 @@
       "name": "Landing",
       "variantName": "Basic",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3230,7 +3271,7 @@
         "kind": "fade",
         "easing": "out",
         "blur": false,
-        "durationMs": 380
+        "durationMs": 437
       },
       "oneWordPerLine": true,
       "perWordAlign": [
@@ -3254,7 +3295,7 @@
       "variantOf": "word_stairs",
       "variantName": "Blur Focus",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3274,7 +3315,7 @@
         "kind": "fade",
         "easing": "out",
         "blur": true,
-        "durationMs": 460
+        "durationMs": 529
       },
       "oneWordPerLine": true,
       "perWordAlign": [
@@ -3298,7 +3339,7 @@
       "variantOf": "word_stairs",
       "variantName": "Drift Up",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3316,10 +3357,10 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-up",
-        "distanceEm": 0.22,
+        "distanceEm": 0.25,
         "easing": "out",
         "blur": false,
-        "durationMs": 400
+        "durationMs": 460
       },
       "oneWordPerLine": true,
       "perWordAlign": [
@@ -3343,7 +3384,7 @@
       "variantOf": "word_stairs",
       "variantName": "Pop Bounce",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3364,7 +3405,7 @@
         "scaleFrom": 0.4,
         "easing": "bounce",
         "blur": false,
-        "durationMs": 420
+        "durationMs": 483
       },
       "oneWordPerLine": true,
       "perWordAlign": [
@@ -3388,7 +3429,7 @@
       "variantOf": "word_stairs",
       "variantName": "Animated",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3406,10 +3447,10 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-down",
-        "distanceEm": 0.16,
+        "distanceEm": 0.18,
         "easing": "out",
         "blur": false,
-        "durationMs": 300
+        "durationMs": 345
       },
       "perWordEntranceKind": [
         "slide-down",
@@ -3436,7 +3477,7 @@
       "id": "word_scatter",
       "name": "Confetti",
       "uppercase": false,
-      "fontFamily": "'Bangers', cursive",
+      "fontFamily": "'Bungee', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3452,10 +3493,10 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-up",
-        "distanceEm": 0.25,
+        "distanceEm": 0.29,
         "easing": "out",
         "blur": true,
-        "durationMs": 380
+        "durationMs": 437
       },
       "layout": "scatter",
       "highlightSizeMul": 2.6,
@@ -3471,7 +3512,7 @@
       "name": "Glide Glow",
       "variantName": "By Word",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3488,18 +3529,18 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-left",
-        "distanceEm": 0.5,
+        "distanceEm": 0.58,
         "easing": "out",
         "blur": false,
-        "durationMs": 480
+        "durationMs": 552
       },
       "splitTwoLines": true,
       "sizeByLineLength": true,
       "autoHighlightLongest": true,
       "randomGlowColors": [
-        "#FFD400",
-        "#22C55E",
-        "#3B82F6"
+        "#FFB627",
+        "#FFC21A",
+        "#2F52FF"
       ],
       "activeScale": 1,
       "defaultMaxWords": 6,
@@ -3515,7 +3556,7 @@
       "variantOf": "slide_glow",
       "variantName": "By Letter",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3532,19 +3573,19 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-left",
-        "distanceEm": 0.5,
+        "distanceEm": 0.58,
         "easing": "out",
         "blur": false,
-        "durationMs": 480
+        "durationMs": 552
       },
       "charReveal": "slide",
       "splitTwoLines": true,
       "sizeByLineLength": true,
       "autoHighlightLongest": true,
       "randomGlowColors": [
-        "#FFD400",
-        "#22C55E",
-        "#3B82F6"
+        "#FFB627",
+        "#FFC21A",
+        "#2F52FF"
       ],
       "activeScale": 1,
       "defaultMaxWords": 6,
@@ -3560,7 +3601,7 @@
       "variantOf": "slide_glow",
       "variantName": "Altogether",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3577,19 +3618,19 @@
       "highlight": {},
       "entrance": {
         "kind": "slide-left",
-        "distanceEm": 0.5,
+        "distanceEm": 0.58,
         "easing": "out",
         "blur": false,
-        "durationMs": 480,
+        "durationMs": 552,
         "staggerMs": 50
       },
       "splitTwoLines": true,
       "sizeByLineLength": true,
       "autoHighlightLongest": true,
       "randomGlowColors": [
-        "#FFD400",
-        "#22C55E",
-        "#3B82F6"
+        "#FFB627",
+        "#FFC21A",
+        "#2F52FF"
       ],
       "activeScale": 1,
       "defaultMaxWords": 6,
@@ -3603,7 +3644,7 @@
       "id": "letter_slide",
       "name": "Letterfall",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3624,14 +3665,14 @@
       "id": "punch_line",
       "name": "Knockout",
       "uppercase": false,
-      "fontFamily": "'Chewy', cursive",
+      "fontFamily": "'Fredoka', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#FFD400"
+        "accent": "#FFB627"
       },
       "base": {
         "color": "{text}",
@@ -3651,7 +3692,7 @@
         "scaleFrom": 0.85,
         "easing": "spring",
         "blur": false,
-        "durationMs": 220
+        "durationMs": 253
       },
       "autoHighlightLast": true,
       "forceBreakOnHighlight": true,
@@ -3665,7 +3706,7 @@
       "id": "bounce_up",
       "name": "Hop Up",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3681,17 +3722,17 @@
       "activeScale": 1,
       "entrance": {
         "kind": "slide-up",
-        "distanceEm": 0.7,
+        "distanceEm": 0.81,
         "easing": "bounce",
         "blur": false,
-        "durationMs": 480
+        "durationMs": 552
       }
     },
     {
       "id": "fade_up",
       "name": "Rise",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3707,17 +3748,17 @@
       "activeScale": 1,
       "entrance": {
         "kind": "slide-up",
-        "distanceEm": 0.32,
+        "distanceEm": 0.37,
         "easing": "out",
         "blur": false,
-        "durationMs": 300
+        "durationMs": 345
       }
     },
     {
       "id": "fade_down",
       "name": "Settle",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3733,17 +3774,17 @@
       "activeScale": 1,
       "entrance": {
         "kind": "slide-down",
-        "distanceEm": 0.32,
+        "distanceEm": 0.37,
         "easing": "out",
         "blur": false,
-        "durationMs": 300
+        "durationMs": 345
       }
     },
     {
       "id": "scale_fade",
       "name": "Bloom",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3762,7 +3803,7 @@
         "scaleFrom": 0.7,
         "easing": "out",
         "blur": false,
-        "durationMs": 300,
+        "durationMs": 345,
         "unit": "line"
       }
     },
@@ -3770,7 +3811,7 @@
       "id": "scale_rot_snap",
       "name": "Twist Snap",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3790,7 +3831,7 @@
         "rotateFrom": -10,
         "easing": "spring",
         "blur": false,
-        "durationMs": 400,
+        "durationMs": 460,
         "unit": "line"
       }
     },
@@ -3798,7 +3839,7 @@
       "id": "blur_in_up",
       "name": "Focus Up",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3814,17 +3855,17 @@
       "activeScale": 1,
       "entrance": {
         "kind": "slide-up",
-        "distanceEm": 0.45,
+        "distanceEm": 0.52,
         "easing": "out",
         "blur": true,
-        "durationMs": 350
+        "durationMs": 402
       }
     },
     {
       "id": "blur_in_down",
       "name": "Focus Down",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3840,17 +3881,17 @@
       "activeScale": 1,
       "entrance": {
         "kind": "slide-down",
-        "distanceEm": 0.45,
+        "distanceEm": 0.52,
         "easing": "out",
         "blur": true,
-        "durationMs": 350
+        "durationMs": 402
       }
     },
     {
       "id": "color_slide_in",
       "name": "Tint Slide",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3876,12 +3917,12 @@
       "id": "color_bounce_up",
       "name": "Tint Hop Up",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
       "defaults": {
-        "text": "#FFDE00"
+        "text": "#FFB627"
       },
       "base": {
         "color": "{text}",
@@ -3892,22 +3933,22 @@
       "activeScale": 1,
       "entrance": {
         "kind": "slide-up",
-        "distanceEm": 0.7,
+        "distanceEm": 0.81,
         "easing": "bounce",
         "blur": false,
-        "durationMs": 480
+        "durationMs": 552
       }
     },
     {
       "id": "color_bounce_down",
       "name": "Tint Hop Down",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
       "defaults": {
-        "text": "#FFDE00"
+        "text": "#FFB627"
       },
       "base": {
         "color": "{text}",
@@ -3918,17 +3959,17 @@
       "activeScale": 1,
       "entrance": {
         "kind": "slide-down",
-        "distanceEm": 0.7,
+        "distanceEm": 0.81,
         "easing": "bounce",
         "blur": false,
-        "durationMs": 480
+        "durationMs": 552
       }
     },
     {
       "id": "characters",
       "name": "Letter by Letter",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3948,7 +3989,7 @@
       "id": "characters_snap",
       "name": "Letter Snap",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3968,7 +4009,7 @@
       "id": "characters_snap_color",
       "name": "Letter Snap Tint",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -3994,7 +4035,7 @@
       "id": "type",
       "name": "Typed Out",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -4015,7 +4056,7 @@
       "name": "Lyric",
       "badge": "New",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "text"
       ],
@@ -4052,14 +4093,14 @@
       "id": "slide_up_words",
       "name": "Word Lift",
       "uppercase": false,
-      "fontFamily": "'Poppins', sans-serif",
+      "fontFamily": "'Bricolage Grotesque', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#FFDE00"
+        "accent": "#FFB627"
       },
       "base": {
         "color": "{text}",
@@ -4076,8 +4117,8 @@
       },
       "entrance": {
         "kind": "slide-up",
-        "durationMs": 300,
-        "distanceEm": 0.7,
+        "durationMs": 345,
+        "distanceEm": 0.81,
         "blur": false
       },
       "activeScale": 1,
@@ -4087,14 +4128,14 @@
       "id": "word_fill",
       "name": "Fill",
       "uppercase": false,
-      "fontFamily": "'Poppins', sans-serif",
+      "fontFamily": "'Bricolage Grotesque', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#FFDE00"
+        "accent": "#FFB627"
       },
       "base": {
         "color": "{text}",
@@ -4117,14 +4158,14 @@
       "id": "bold_pop",
       "name": "Heavy Pop",
       "uppercase": false,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#F8F8F8",
-        "accent": "#FFDE00"
+        "accent": "#FFB627"
       },
       "base": {
         "color": "{text}",
@@ -4147,7 +4188,7 @@
       "name": "Halo",
       "badge": "Popular",
       "uppercase": true,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4171,7 +4212,7 @@
       "id": "shadow_fade",
       "name": "Soft Shadow",
       "uppercase": true,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "accent",
         "secondary"
@@ -4196,7 +4237,7 @@
       "id": "pill_pop",
       "name": "Capsule",
       "uppercase": false,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4214,7 +4255,7 @@
         "opacity": 1
       },
       "highlight": {
-        "color": "#052e16",
+        "color": "#0B1A3A",
         "background": "{accent}",
         "borderRadius": "6px",
         "padding": "0 6px",
@@ -4232,7 +4273,7 @@
       "id": "bold_punch",
       "name": "Hammer",
       "uppercase": true,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4248,7 +4289,7 @@
         "WebkitTextStroke": "1.5px rgba(0,0,0,0.9)"
       },
       "highlight": {
-        "color": "#facc15"
+        "color": "#FFB627"
       },
       "activeScale": 1.18
     },
@@ -4256,7 +4297,7 @@
       "id": "karaoke",
       "name": "Sing Along",
       "uppercase": false,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4281,7 +4322,7 @@
       "id": "minimal_clean",
       "name": "Bare",
       "uppercase": false,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4305,7 +4346,7 @@
       "id": "neon_night",
       "name": "Night Sign",
       "uppercase": true,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4313,7 +4354,7 @@
       "base": {
         "color": "{text}",
         "fontWeight": 800,
-        "textShadow": "0 0 4px rgba(255,255,255,0.5), 0 0 14px {accent}"
+        "textShadow": "0 0 4px rgba(77,107,255,0.5), 0 0 14px {accent}"
       },
       "active": {
         "color": "{accent}",
@@ -4321,7 +4362,7 @@
       },
       "highlight": {
         "color": "#fff",
-        "textShadow": "0 0 10px #fff"
+        "textShadow": "0 0 10px rgba(77,107,255,0.85)"
       },
       "activeScale": 1.1
     },
@@ -4329,7 +4370,7 @@
       "id": "beast_mode",
       "name": "Shout",
       "uppercase": true,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4352,7 +4393,7 @@
       "id": "serif_story",
       "name": "Storybook",
       "uppercase": false,
-      "fontFamily": "var(--font-instrument-serif), Georgia, serif",
+      "fontFamily": "'Playfair Display', serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4377,7 +4418,7 @@
       "id": "typewriter",
       "name": "Keys",
       "uppercase": false,
-      "fontFamily": "var(--font-jetbrains-mono), monospace",
+      "fontFamily": "'Space Mono', monospace",
       "colorSlots": [
         "text",
         "accent"
@@ -4389,7 +4430,7 @@
         "padding": "0 3px"
       },
       "active": {
-        "color": "#052e16",
+        "color": "#0B1A3A",
         "background": "{accent}"
       },
       "highlight": {
@@ -4401,7 +4442,7 @@
       "id": "outline_ghost",
       "name": "Hollow",
       "uppercase": true,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "accent"
       ],
@@ -4424,7 +4465,7 @@
       "id": "gradient_wave",
       "name": "Spectrum",
       "uppercase": true,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "accent",
         "secondary"
@@ -4441,7 +4482,7 @@
         "backgroundImage": "linear-gradient(90deg,#ffffff,#ffffff)"
       },
       "highlight": {
-        "backgroundImage": "linear-gradient(90deg,#facc15,#f97316)"
+        "backgroundImage": "linear-gradient(90deg,#FFB627,#FF7A3D)"
       },
       "activeScale": 1.08
     },
@@ -4449,7 +4490,7 @@
       "id": "spotlight",
       "name": "Stage Light",
       "uppercase": true,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4474,7 +4515,7 @@
       "id": "chip_box",
       "name": "Tab",
       "uppercase": false,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4487,11 +4528,11 @@
         "padding": "1px 6px"
       },
       "active": {
-        "color": "#052e16",
+        "color": "#0B1A3A",
         "background": "{accent}"
       },
       "highlight": {
-        "color": "#052e16",
+        "color": "#0B1A3A",
         "background": "{accent}"
       },
       "activeScale": 1.05
@@ -4500,7 +4541,7 @@
       "id": "clean_sans",
       "name": "Crisp",
       "uppercase": false,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4515,7 +4556,8 @@
       },
       "highlight": {
         "color": "{accent}",
-        "fontStyle": "italic"
+        "fontStyle": "italic",
+        "fontFamily": "'Plus Jakarta Sans', sans-serif"
       },
       "activeScale": 1.03
     },
@@ -4523,7 +4565,7 @@
       "id": "impact_stroke",
       "name": "Poster",
       "uppercase": true,
-      "fontFamily": "var(--font-geist), system-ui, sans-serif",
+      "fontFamily": "'Outfit', sans-serif",
       "colorSlots": [
         "text",
         "accent"
@@ -4539,7 +4581,7 @@
         "WebkitTextStroke": "2.4px #000"
       },
       "highlight": {
-        "color": "#facc15",
+        "color": "#FFB627",
         "WebkitTextStroke": "2.4px #000"
       },
       "activeScale": 1.14
@@ -4549,14 +4591,14 @@
       "name": "Thumbnail",
       "badge": "Viral",
       "uppercase": true,
-      "fontFamily": "'Luckiest Guy', cursive",
+      "fontFamily": "'Titan One', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#FFD700"
+        "accent": "#FFB627"
       },
       "base": {
         "color": "{text}",
@@ -4568,7 +4610,7 @@
         "color": "{accent}"
       },
       "highlight": {
-        "color": "#FF3B30"
+        "color": "#FF4D5E"
       },
       "activeScale": 1.25
     },
@@ -4577,14 +4619,14 @@
       "name": "Headline",
       "badge": "Viral",
       "uppercase": true,
-      "fontFamily": "'Anton', sans-serif",
+      "fontFamily": "'League Gothic', sans-serif",
       "colorSlots": [
         "accent",
         "secondary"
       ],
       "defaults": {
-        "accent": "#a5fd4b",
-        "secondary": "#5f8f38"
+        "accent": "#FFC21A",
+        "secondary": "#3A5BD9"
       },
       "base": {
         "fontWeight": 400,
@@ -4598,7 +4640,7 @@
         "backgroundImage": "linear-gradient(to bottom,#ffffff,#ffffff)"
       },
       "highlight": {
-        "backgroundImage": "linear-gradient(to bottom,#FFD700,#FFA500)"
+        "backgroundImage": "linear-gradient(to bottom,#FFB627,#FF7A3D)"
       },
       "activeScale": 1.2
     },
@@ -4606,12 +4648,12 @@
       "id": "read_along",
       "name": "Follow Along",
       "uppercase": false,
-      "fontFamily": "'Inter', sans-serif",
+      "fontFamily": "'Reddit Sans', sans-serif",
       "colorSlots": [
         "accent"
       ],
       "defaults": {
-        "accent": "#22C55E"
+        "accent": "#FFC21A"
       },
       "base": {
         "color": "#9CA3AF",
@@ -4643,14 +4685,14 @@
       "name": "Feed Bold",
       "badge": "Clean",
       "uppercase": false,
-      "fontFamily": "'Montserrat', sans-serif",
+      "fontFamily": "'Archivo', sans-serif",
       "colorSlots": [
         "text",
         "accent"
       ],
       "defaults": {
         "text": "#ffffff",
-        "accent": "#22C55E"
+        "accent": "#FFC21A"
       },
       "base": {
         "color": "{text}",
@@ -4664,7 +4706,7 @@
       },
       "highlight": {
         "background": "{accent}",
-        "color": "#052e16",
+        "color": "#0B1A3A",
         "borderRadius": "8px",
         "padding": "2px 8px"
       },

@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Every catalogue style is restyled: each keeps its layout and name, with new fonts (League Gothic, Reddit Sans, Outfit, Archivo, Playfair Display and others in place of Anton, Inter, Geist, Montserrat and Imperial Script), our own colours instead of neon greens and yellows, softer shadows and slightly calmer motion. Projects keep their styles and open with the new look.
 - Wordroom is now called Moving Words, with a new logo and the address movingwords.pages.dev. Projects, settings and Sarvam keys saved in your browser carry over. Self-hosted servers read `MOVINGWORDS_PUBLIC_HOSTS`, and still accept the old `WORDROOM_PUBLIC_HOSTS`.
 - The editor sends your Sarvam key straight from the browser to Sarvam. No Moving Words server sees it, so Moving Words can be hosted as plain files. A self-hosted server with its own key is still used by visitors who have no key, and it uses the same requests (`editor/sarvam-api.mjs`); the `sarvamai` package is no longer needed.
 - The Current word colour works in the 10 built-in styles too: the word being spoken takes that colour. It starts the same as the Words colour, so nothing looks different until you pick one, and older projects keep their look.
@@ -30,6 +31,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- A highlighted word stays readable in every style. Outlined styles (Heavy Pop, Shout, Poster, Hammer) gave the outline the highlight colour too, so the word turned into a solid blob; Keys took its shared dark box as the highlight colour, so the word was dark on dark; and Feed Bold's spoken word took the colour of its own box. Filled words now keep their outline, a shared box stays a box, and letters never match their box.
+- Caption fonts load in the weights and italics a style uses. Before, most Google fonts came in their regular face only, so bold and italic words were drawn with a faked weight or slant.
 - On phones, the key button in the project library header no longer spills its text over the buttons beside it.
 - Exported MP4 sound is no longer 21 ms behind the picture when the browser has no AAC encoder of its own (the bundled encoder's start-up delay is now trimmed in the file).
 - A video the browser can't play, such as HEVC from an iPhone, is named straight away in New project, the Video page and the export dialog, with how to fix it, instead of importing as a black picture and failing at export. Captions-only export still works for it.
