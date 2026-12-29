@@ -54,7 +54,7 @@ Most style tiles in `site/media/styles/`, and the hero's default Bare clip, show
 
 The layouts of the styles in this file (how the words of a caption are arranged into rows, their relative sizes and alignment) were first derived from the caption-style catalogue publicly served by [Fluxocut](https://fluxocut.com), fetched on 2026-10-15.
 Those original layouts belong to their owners and are not covered by this project's licence.
-Since 2026-12-29 every style uses Moving Words' own fonts, colours, shadows and motion timing, and is shown under its own name.
+Since 2026-12-29 every style uses Moving Words' own fonts and colours, and is shown under its own name.
 Moving Words is an independent project and is not affiliated with or endorsed by Fluxocut.
 The Canvas renderer that draws these styles (`editor/template-renderer.js`) is this project's own code.
 
