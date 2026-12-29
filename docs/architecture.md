@@ -54,6 +54,7 @@ Preview, style thumbnails and export all draw through the same functions, so wha
 `vision-effects.js` runs Google's MediaPipe face landmarker and selfie segmenter from `assets/models/` in a web worker (`vision-worker.js`).
 They power face reframing, captions that follow a face, words behind the person and safe placement.
 Nothing is sent to a server, and export waits for each frame's analysis.
+The worker runs both on the graphics chip when the browser has a real one, and on the processor when it only has software graphics (SwiftShader or llvmpipe, where the graphics path is about three times slower) or when the graphics path fails.
 
 ## Transcription
 
@@ -72,6 +73,7 @@ These timings are estimates, which is why every caption stays editable.
 ## Export
 
 `frame-export.js` exports frame by frame with [Mediabunny](https://mediabunny.dev) and WebCodecs: decode a source frame, draw it with `renderStudioFrame`, encode it with an exact timestamp, and write the source audio in blocks through the same gain and limiter used for playback.
+Decoding and encoding use the browser's default, which picks the computer's hardware video engine first and falls back to the browser's own software codec only when there is none. A video the browser can't decode at all (most often HEVC on Linux, or on PCs without HEVC hardware) is named at import instead of importing as a black picture; Wordroom bundles no software HEVC decoder.
 SRT export retimes captions onto the kept timeline.
 Export choices live in `export-options.js`.
 

@@ -22,6 +22,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Export has one way to render: every frame is drawn at its exact time and encoded in the browser. The Rendering choice and the old live-recording export are gone, so nothing depends on playback speed or the tab staying in front.
 - The editor's panels are frames with small gaps between them, like Premiere Pro and After Effects, so no lines are needed between or inside them. The panel you're working in gets a faint outline, and the resize handles sit in the gaps.
 - The Captions page lists captions as rows: each line shows its start time and its words, with highlighted words in colour. Only the selected row opens, with its text, word chips, Behind, its times as "1.26 → 2.52" and its buttons. Transcribe is a plain section, and the transcript folds into "Paste a transcript".
+- Face and background detection runs on the computer's graphics chip when it has one, so the processor stays free. Browsers with only software graphics keep the processor path, which is faster there.
+- The HEVC message says where HEVC plays: Safari, and Chrome or Edge on most Macs, Windows PCs and phones.
 - The Video and Cut pages have far fewer lines: space separates the sections, and buttons and rows are filled instead of outlined. The Video page's title now says Video, like its step.
 
 ### Fixed

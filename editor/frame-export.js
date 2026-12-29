@@ -28,7 +28,7 @@ async function measureFrameRate(M,track){
 const CODEC_NAMES={hevc:'HEVC (H.265)',av1:'AV1',vp9:'VP9',vp8:'VP8',avc:'H.264'};
 function unplayableMessage(codec){
  const name=CODEC_NAMES[codec]||(codec?codec.toUpperCase():'this');
- return codec==='hevc'?`This browser can't play HEVC (H.265) video, the format iPhones record by default, so it can't show or export the picture. Convert it to MP4 (H.264) first, or set your iPhone's Camera › Formats to Most Compatible.`
+ return codec==='hevc'?`This browser can't play HEVC (H.265) video, the format iPhones record by default, so it can't show or export the picture. Safari plays it, and so do Chrome and Edge on most Macs, Windows PCs and phones. Or convert it to MP4 (H.264), or set your iPhone's Camera › Formats to Most Compatible.`
   :`This browser can't play ${name} video, so it can't show or export the picture. Convert it to MP4 (H.264) first.`;
 }
 async function inspectSource(file){
