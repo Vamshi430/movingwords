@@ -37,6 +37,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- Shared links to the website now show the Moving Words picture in WhatsApp and other apps. The picture's address in the page was a short path, which link previews ignore; it is now the full address, and the Styles, Docs and editor pages have their own title, description and picture too.
 - A highlighted word stays readable in every style. Outlined styles (Heavy Pop, Shout, Poster, Hammer) gave the outline the highlight colour too, so the word turned into a solid blob; Keys took its shared dark box as the highlight colour, so the word was dark on dark; and Feed Bold's spoken word took the colour of its own box. Filled words now keep their outline, a shared box stays a box, and letters never match their box.
 - Caption fonts load in the weights and italics a style uses. Before, most Google fonts came in their regular face only, so bold and italic words were drawn with a faked weight or slant.
 - On phones, the key button in the project library header no longer spills its text over the buttons beside it.
