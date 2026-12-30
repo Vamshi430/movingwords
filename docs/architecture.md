@@ -46,6 +46,7 @@ Preview, style thumbnails and export all draw through the same functions, so wha
 
 - `scene-renderer.js` (`renderStudioFrame`) draws one output frame: the source frame with its transform, then the captions.
 - `template-renderer.js` lays out and animates a caption on a Canvas from a declarative style in `movingwords-styles.json` (Moving Words' own styles, listed first) or `template-specs.json` (the catalogue).
+  The style list opens on Best styles: the originals with `BEST_CATALOGUE_STYLES` (`template-library.js`) mixed in between.
   Highlight marks (`highlightFx`: strike, loop, bar, marker, echo) and redaction (`wordFx`) are drawn here; `besideFace` and `overHead` styles are placed from the face box in `scene-renderer.js`, and `behindSubject` styles go behind the person by default (`captionBehindSubject`).
   `refColorRoles` maps the three colour controls onto every style: Words, Highlighted words and Current word.
 - `studio.js` (`paintCaption`) draws the ten Moving Words original styles.

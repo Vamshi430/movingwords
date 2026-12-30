@@ -420,3 +420,6 @@ html body #editor .effect-grid{display:grid;grid-template-columns:repeat(3,minma
 html body #editor .effect-chip{min-height:34px;padding:4px 6px;border:0;border-radius:8px;background:var(--fill-button);color:var(--text-secondary);font-size:var(--ui-12);font-weight:500;line-height:1.2}
 html body #editor .effect-chip:hover{background:var(--surface-hover);color:var(--text-primary)}
 html body #editor .effect-chip[aria-pressed=true]{background:var(--accent-fill);color:#fff}
+/* Style cards in one row share a height; a card with less text keeps its picture at the top, not centred. */
+html body #editor #templates .template{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+html body #editor #templates .template canvas{flex:none}

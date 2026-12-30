@@ -6,13 +6,20 @@ async () => {
  const words=(list,step=.4)=>list.map((text,i)=>({text,start:i*step,end:(i+1)*step}));
  const ctx2d=()=>document.createElement('canvas').getContext('2d');
  try{
-  // Listed first, in their own group, and the editor opens on them.
+  // Listed first, in their own group, and the editor opens on them with the best catalogue styles mixed in.
   check(own.length>=25,'Expected at least 25 own styles, got '+own.length);
   check(referenceCatalogue.bases.slice(0,own.length).every(s=>s.collection==='movingwords'),'Own styles are not listed first');
   check(own.every(s=>referenceGroup(s)==='original'),'Own styles are not in the originals group');
   check(new Set(own.map(s=>s.id)).size===own.length&&own.every(s=>s.id.startsWith('mw_')),'Own style ids must be unique and start with mw_');
-  check($('templateCollection').value==='originals','The style list does not open on the originals');
-  renderTemplates();const names=[...$('templates').querySelectorAll('.template b')].map(b=>b.textContent);
+  check($('templateCollection').value==='best'&&templateLibraryFilter==='best','The style list does not open on Best styles');
+  const shown=()=>[...$('templates').querySelectorAll('.template')].map(b=>b.dataset.templateId);
+  gallerySignature='';renderTemplates();const best=shown(),picks=BEST_CATALOGUE_STYLES.map(id=>'ref:'+id);
+  check(picks.every(id=>referenceCatalogue.byId.has(id.slice(4))),'A best style is not in the catalogue');
+  check(best.length===own.length+legacyTemplateList.length+picks.length&&new Set(best).size===best.length,'Best styles has missing or repeated cards: '+best.length);
+  check(best[0]==='ref:'+own[0].id&&best[2]===picks[0]&&best[5]===picks[1],'Catalogue picks are not mixed in between: '+best.slice(0,6).join(', '));
+  check(own.every(s=>best.includes('ref:'+s.id))&&picks.every(id=>best.includes(id)),'Best styles left a style out');
+  $('templateSearch').value='halo';$('templateSearch').oninput();check(shown().join()==='ref:flux_glow','Search in Best styles found '+shown().join());
+  $('templateSearch').value='';$('templateCollection').value='originals';$('templateCollection').onchange();const names=[...$('templates').querySelectorAll('.template b')].map(b=>b.textContent);
   check(names[0]===own[0].name&&names.includes('Impact stack')&&!names.includes('Stacked'),'Originals list shows the wrong styles: '+names.slice(0,4).join(', '));
   for(const spec of own){const fonts=fontFamiliesFor(spec);check(fonts.every(f=>f==='Moving Words Paper'||TEMPLATE_FONT_AXES[f]||f==='League Gothic'),'Font without weights listed in '+spec.name+': '+fonts.join(', '));}
 
@@ -51,6 +58,6 @@ async () => {
    check(Math.abs(a.position-40)<8,'Block not at face height: '+a.position);
    const none=besideFacePlacement(720,1280,captions[1],style,spec,null,null);check(none.textX===72,'No face: expected the right swing, got '+none.textX);}
 
-  return {ownStyles:own.length,listedFirst:true,numberHighlight:true,oneWordAtATime:true,posterRowsJustified:true,redaction:true,behindByStyle:true,besideFace:true};
- }finally{restoreSnapshot(original);renderTemplates();}
+  return {ownStyles:own.length,bestStylesMixedIn:true,listedFirst:true,numberHighlight:true,oneWordAtATime:true,posterRowsJustified:true,redaction:true,behindByStyle:true,besideFace:true};
+ }finally{$('templateSearch').value='';$('templateCollection').value=templateLibraryFilter='best';gallerySignature='';restoreSnapshot(original);renderTemplates();}
 }
