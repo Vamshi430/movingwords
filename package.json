@@ -27,7 +27,7 @@
   "dependencies": {
     "@mediabunny/aac-encoder": "1.61.5",
     "@mediapipe/tasks-vision": "^1.1.1",
-    "mediabunny": "^1.61.5"
+    "mediabunny": "^1.66.8"
   },
   "scripts": {
     "start": "node server/server.mjs",
