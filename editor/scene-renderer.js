@@ -49,7 +49,9 @@ function renderStudioFrame(context,W,H,image,at,subject,options={}){
  const showImage=image&&mediaActive(at)&&settings.mediaVisible&&!options.captionsOnly;
  const p=image?mediaPlacement(W,H,image,subject?.box):null;
  if(showImage)paintMediaImage(context,image,p);
- const captionTime=at-captionDelay(),caption=captions.find(c=>captionTime>=c.start&&captionTime<c.end);
+ // While an animation is being tried out, its caption plays over the paused picture.
+ const trial=context===ctx?textMotionTrial():null;
+ const captionTime=trial?trial.at:at-captionDelay(),caption=trial?trial.caption:captions.find(c=>captionTime>=c.start&&captionTime<c.end);
  if(caption){const style={...settings,...caption.style};
   if(settings.textTracking&&!caption.aiPlacement&&subject?.box&&p){const face=subject.box,px=(face.x+face.width/2-.5)*p.width+p.dx,py=(face.y+face.height+.07-.5)*p.height+p.dy;
    style.textX=Math.max(5,Math.min(95,(p.x+px*Math.cos(p.angle)-py*Math.sin(p.angle))/W*100+(style.textX-50)));
@@ -58,7 +60,7 @@ function renderStudioFrame(context,W,H,image,at,subject,options={}){
   const sideSpec=typeof referenceSpec==='function'?referenceSpec(style):null;
   if((sideSpec?.besideFace||sideSpec?.overHead)&&!caption.aiPlacement)Object.assign(style,besideFacePlacement(W,H,caption,style,sideSpec,showImage&&!(subject?.heldFace&&subject.at-(subject.faceSeenAt??subject.at)>.6)?subject?.box:null,p));
   const placement=(typeof captionRenderPlacement==='function'?captionRenderPlacement:safeCaptionPlacement)(W,H,caption,style,(showImage||options.captionsOnly)&&!(subject?.heldFace&&subject.at-(subject.faceSeenAt??subject.at)>.6)?subject?.box:null,p);
-  paintCaption(context,W,H,caption,placement.style,captionTime,options.animate??playing);
+  paintCaption(context,W,H,caption,placement.style,captionTime,trial?true:options.animate??playing);
   if(context===ctx){const indicator=$('captionSafetyStatus');if(indicator)indicator.textContent=!settings.safeCaptions?'':placement.unresolved?'Face overlap · adjust manually':placement.faceAvoided?'Moved off face':placement.adjusted?'Fitted to frame':'';}
 
  }

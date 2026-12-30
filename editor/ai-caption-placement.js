@@ -3,6 +3,7 @@
 let captionPlacementBusy=false,captionPlacementDraft=null;
 const placementBox=create('div',{className:'ai-caption-placement'});
 placementBox.innerHTML='<div class="sectionhead"><h3>AI placement</h3></div><button id="generatePlacement" class="wide" title="Sends caption text and timing to Sarvam">Generate · uses credits</button><button id="applyPlacement" class="wide" hidden>Apply placement</button><span id="placementStatus" role="status" aria-live="polite"></span>';
+placementBox.querySelector('.sectionhead').after(sarvamKeyHelp());updateSarvamKeyUI();
 $('panel-captions').insertBefore(placementBox,$('panel-captions').querySelector('.caption-sync'));
 function captionPlacementSignature(){return JSON.stringify([studioId,sourceFile?.name,sourceDuration(),captions]);}
 function captionPlacementInput(){
@@ -41,7 +42,7 @@ async function generateCaptionPlacement(){
  if(input.words.length<3){$('placementStatus').textContent='Add at least three caption words.';return;}
  captionPlacementBusy=true;$('generatePlacement').disabled=true;$('generatePlacement').textContent='Analyzing…';$('placementStatus').classList.add('working');$('placementStatus').textContent='Finding keywords…';$('applyPlacement').hidden=true;
  try{
-  if(!await ensureSarvamKey('Add your Sarvam API key to use AI placement.'))throw Error('Add your Sarvam key to use AI placement.');
+  if(!await ensureSarvamKey('AI placement needs a Sarvam key. Watch the video to get one for free, then paste it here.'))throw Error('Add your Sarvam key to use AI placement.');
   let result;try{result=await sarvamPlacement(input.words,input.duration);}catch(error){throw Error((error.message||'Placement failed.')+' Existing captions are unchanged.');}
   const ids=new Set(input.words.map(w=>w.id));
   if(!Array.isArray(result.keywords)||result.keywords.length>Math.ceil(input.words.length*.2)||result.keywords.some(id=>!ids.has(id)))throw Error('Invalid keyword plan. Existing captions are unchanged.');

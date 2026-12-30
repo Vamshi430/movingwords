@@ -2,7 +2,9 @@
 Object.assign(studioDefaults,{safeCaptions:true});settings.safeCaptions??=true;
 const captionSafetyCanvas=document.createElement('canvas'),captionSafetyCache=new Map();
 function captionEnvelope(caption,style,W,H){
- const scale=W/320,h=Math.round(H/scale),probe={...style,textX:50,position:50,textScale:1,preview:false};
+ const scale=W/320,h=Math.round(H/scale),probe={...style,textX:50,position:50,textScale:1,preview:false,animationOut:'none',
+  // A soft or far shadow must not push the words around, so only the words are measured.
+  shadow:style.shadow==='custom'?'none':style.shadow};
  const geometry=Object.fromEntries([...styleKeys,'textScale','preview'].map(key=>[key,probe[key]]));
  const key=JSON.stringify([h,geometry,{start:caption.start,end:caption.end,words:caption.words.map(w=>[w.text,w.start,w.end,w.highlight]),manualHighlights:caption.manualHighlights,highlightLayout:caption.highlightLayout}]);if(captionSafetyCache.has(key))return captionSafetyCache.get(key);
  captionSafetyCanvas.width=960;captionSafetyCanvas.height=h*3;

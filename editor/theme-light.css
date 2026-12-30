@@ -27,7 +27,7 @@ html[data-theme=light] body #editor #transcribe.working:disabled{color:#fff!impo
 html[data-theme=light] body #editor #transcribe.working::before{border-color:rgb(255 255 255/.4);border-top-color:#fff}
 html[data-theme=light] body #editor .rail button.active .step-no{color:#fff}
 html[data-theme=light] body #editor .rail button .step-done{border-color:#1b8a4b}
-[data-theme=light] .key-steps li>span,[data-theme=light] .key-dialog .key-video-toggle span{color:#fff}
+[data-theme=light] .key-steps li>span{color:#fff}
 [data-theme=light] .setup-pick-icon{color:#fff}
 
 /* Selected and active states: soft blue with ink type, blue edges */

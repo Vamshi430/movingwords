@@ -41,14 +41,24 @@ async () => {
   results.rejectedKeyReopensDialog=handleSarvamKeyError({code:'KEY_REJECTED'})&&dialog.open&&$('sarvamKeyMessage').textContent.includes('did not accept');
   dialog.close();
   results.unrelatedErrorIgnored=handleSarvamKeyError({code:'TIMEOUT'})===false&&!dialog.open;
-  // The how-to video opens inline from the dialog and is hidden and paused again when the dialog closes.
-  openSarvamKeyDialog();const video=$('sarvamKeyVideo'),toggle=$('sarvamKeyVideoToggle');
-  results.videoStartsHidden=video.hidden&&toggle.getAttribute('aria-expanded')==='false'&&video.preload==='none';
-  toggle.click();
-  results.videoOpens=!video.hidden&&toggle.getAttribute('aria-expanded')==='true'&&toggle.textContent.includes('Hide the video')&&video.getAttribute('src')==='site/media/sarvam-key.mp4';
-  results.videoHasSound=!video.muted&&!video.hasAttribute('muted');
-  const closed=new Promise(r=>dialog.addEventListener('close',r,{once:true}));dialog.close();await closed;
-  results.videoClosesWithDialog=video.hidden&&video.paused&&toggle.getAttribute('aria-expanded')==='false'&&toggle.textContent.includes('Watch how');
+  // The how-to video is in the dialog from the start, plays on a click, and is back to its poster when the dialog closes.
+  openSarvamKeyDialog();const video=$('sarvamKeyVideo'),play=video.parentElement.querySelector('.key-card-play');
+  results.dialogShowsVideo=video.getBoundingClientRect().height>100&&!play.hidden&&play.textContent.includes('Watch how')&&video.paused&&video.getAttribute('src')==='site/media/sarvam-key.mp4';
+  results.dialogFitsWithoutScrolling=dialog.scrollHeight<=dialog.clientHeight+1;
+  results.dialogSaysFree=$('sarvamKeyTitle').textContent.includes('free')&&dialog.textContent.includes('100 free credits');
+  play.click();
+  results.dialogVideoPlays=play.hidden&&video.controls&&!video.muted&&!video.hasAttribute('muted');
+  let closed=new Promise(r=>dialog.addEventListener('close',r,{once:true}));dialog.close();await closed;
+  results.videoClosesWithDialog=!play.hidden&&video.paused&&!video.controls;
+  // Both features that need the key carry the same line, which opens the dialog with the video playing.
+  const helps=[...document.querySelectorAll('.key-help')];
+  results.helpWhereKeyIsNeeded=helps.length===2&&!!helps.find(h=>h.closest('.transcription-controls'))&&!!helps.find(h=>h.closest('.ai-caption-placement'))&&helps.every(h=>!h.hidden&&h.textContent.includes('free key'));
+  helps[0].click();
+  results.helpPlaysVideo=dialog.open&&play.hidden&&video.controls;
+  closed=new Promise(r=>dialog.addEventListener('close',r,{once:true}));dialog.close();await closed;
+  writeSarvamKey('sk_test_movingwords_1234567890',true);
+  results.helpHidesWithKey=helps.every(h=>h.hidden);
+  writeSarvamKey('',false);
  }finally{
   window.fetch=originalFetch;if(dialog.open)dialog.close();
   sessionStorage.removeItem('wordroom:key-card-hidden');const cv=$('sarvamKeyCard').querySelector('video');cv.pause();cv.controls=false;$('sarvamKeyCard').querySelector('.key-card-play').hidden=false;

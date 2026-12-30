@@ -91,7 +91,7 @@ function syncScope(){
 }
 scope.addEventListener('change',syncScope);
 
-// 6. Text: three groups (Colours, Font and size, Position), spacing and motion in one closed section,
+// 6. Text: groups (Colours, Font and size, Position; text-effects-panel.js adds Animation and Shadow), spacing in a closed section,
 // plain names for the colours, and a number beside every slider.
 const textPanel=$('inspector-text');
 const field=id=>$(id)?.closest('label');
@@ -99,13 +99,12 @@ const head=text=>create('h3',{className:'group-head',textContent:text});
 const colourRow=create('div',{className:'colour-row'});
 for(const [id,name] of [['textColor','Words'],['accent','Highlighted words'],['secondary','Current word']]){const label=field(id);if(!label)continue;rename(label,name);label.classList.add('colour-field');colourRow.append(label);}
 const spacing=create('details',{className:'more-options text-more'});
-spacing.innerHTML='<summary>Spacing and motion</summary>';
-spacing.append(...['lineSpacing','letterSpacing','wordSpacing','animation'].map(field).filter(Boolean));
+spacing.innerHTML='<summary>Spacing</summary>';
+spacing.append(...['lineSpacing','letterSpacing','wordSpacing'].map(field).filter(Boolean));
 rememberOpen(spacing,'textSpacingOpen');
 const fontGroup=[field('fontSearch'),field('font'),$('fontSample'),$('resetTemplateFont'),$('fontFile')?.closest('label'),field('size'),field('outline')].filter(Boolean);
 const positionGroup=['textX','position','textRotation'].map(field).filter(Boolean);
 textPanel.prepend(head('Colours'),colourRow,head('Font and size'),...fontGroup,head('Position'),...positionGroup,spacing);
-const animationLabel=field('animation');if(animationLabel)rename(animationLabel,'Animation');
 const sliderNumbers=[];
 for(const range of textPanel.querySelectorAll('input[type=range]')){
  const label=range.closest('label');if(!label||label.classList.contains('slider-field'))continue;

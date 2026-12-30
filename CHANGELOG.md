@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- An Animation section in Text, for every style: Fade in, Slide up, down, left and right, Blur in, Blur up, Pop and Shrink in. Words come in one by one or together, with a choice of easing (out, in and out, in, bounce, steady) and speed, and captions can fade, slide, blur or shrink away at the end. Picking one plays it over the paused picture.
+- A Shadow section in Text, for every style: keep the style's own shadow, remove it, or start from Soft, Drop, Hard or Glow and set the colour, strength, softness, distance and direction. A word's shadow never falls on the letters beside it.
+- The 30-second video on getting a free Sarvam key now shows wherever a key is needed: beside the steps in the key window, and as a "How to get a free key" line in Transcribe and AI placement.
 - 28 new Moving Words original styles, made from Vamshi's own reel typography, and the editor now opens on them (with the ten built-in styles; the catalogue styles are under All styles and More styles).
   Behind You puts one big word over the speaker's head so the head covers its lower edge, and cuts the person out by itself. Small Big Small and Side Block sit in the space beside the face, alternating sides, or at chest height when a 9:16 crop leaves no room.
   Struck Out, Red Loop and Ruled draw a red line through, a hand-drawn ring around or a thick bar under the highlighted word; Marker swipes a highlighter behind it; Echo stacks outline copies above it; Redacted starts every word under a white bar that wipes away as it is said.
@@ -20,6 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- Word pop, Word fade and Slide up in the built-in styles now ease to a stop over a slightly longer time, the same as in the other styles.
 - The website's Styles page shows only Moving Words' own styles for now: 33 clips, each a real export on Vamshi's own video, grouped as Around you, Marked words, Big and bold and Clean lines. Names sit under the clips instead of over them, the home page leads with the new styles, and the copy says what the styles do.
 - Every catalogue style is restyled: each keeps its layout, sizes, spacing, motion and name, and only its fonts and colours change. Fonts are close cousins mixed across styles (League Gothic, Bebas Neue, Reddit Sans, Plus Jakarta Sans, Figtree, Outfit, Archivo, Playfair Display, Allura, Kaushan Script and others), picked so no style's words overlap more than before; neon greens and yellows move to our amber, coral and blue, and white glows take a blue tint. Projects keep their styles and open with the new look.
 - Wordroom is now called Moving Words, with a new logo and the address movingwords.pages.dev. Projects, settings and Sarvam keys saved in your browser carry over. Self-hosted servers read `MOVINGWORDS_PUBLIC_HOSTS`, and still accept the old `WORDROOM_PUBLIC_HOSTS`.

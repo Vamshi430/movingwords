@@ -49,6 +49,7 @@ Preview, style thumbnails and export all draw through the same functions, so wha
   Highlight marks (`highlightFx`: strike, loop, bar, marker, echo) and redaction (`wordFx`) are drawn here; `besideFace` and `overHead` styles are placed from the face box in `scene-renderer.js`, and `behindSubject` styles go behind the person by default (`captionBehindSubject`).
   `refColorRoles` maps the three colour controls onto every style: Words, Highlighted words and Current word.
 - `studio.js` (`paintCaption`) draws the ten Moving Words original styles.
+- `text-effects.js` holds the animations, easing, exits and shadows that every style shares; `text-effects-panel.js` is their controls in Text.
 - `caption-safety.js` measures the space a caption actually covers, across its animation, and moves it inside the frame and off the detected face.
 
 ## Face tracking and masks
